@@ -1,0 +1,10 @@
+{
+  "name": "Premium by region",
+  "status": "done",
+  "wall_seconds": 22.44390360000034,
+  "mode": "single",
+  "steps": [
+    "data_analyst"
+  ],
+  "intent": "data_analysis"
+}

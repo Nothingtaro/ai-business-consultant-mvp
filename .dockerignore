@@ -1,0 +1,54 @@
+# The image needs the code, prompts, knowledge, report assets and recorded
+# examples. Everything else stays out, above all secrets and local data.
+
+# Secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Local data: runs, history, checkpoints, evaluation output
+state
+logs
+outputs
+eval_outputs
+local_outputs
+*.db
+*.sqlite
+*.log
+
+# Build and tool output (the web app is built inside the image)
+.git
+.venv
+venv
+env
+**/__pycache__
+**/*.py[cod]
+.pytest_cache
+.mypy_cache
+.ruff_cache
+web/node_modules
+web/dist
+web/*.tsbuildinfo
+
+# Not used at runtime
+tests
+docs
+reports
+research_notes
+.impeccable
+.vscode
+.idea
+Dockerfile
+.dockerignore
+docker-compose.yml
+
+# Local working notes
+CLAUDE.md
+PRODUCT.md
+DESIGN.md
+ARCHITECTURE_V2.md
+AUDIT_FINDINGS.md
+ENHANCEMENT_PLAN.md
+HARNESS_ENGINEERING_PLAN.md
+consulting_report_review.md

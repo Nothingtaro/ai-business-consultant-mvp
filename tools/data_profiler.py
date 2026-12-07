@@ -12,15 +12,42 @@ from core.schemas import DataProfile
 MAX_SAMPLE_ROWS = 5
 MAX_CATEGORICAL_VALUES = 5
 
+# What one upload may load into memory. The byte limit alone does not bound
+# it: a 20 MB .xlsx is compressed and can expand many times over, and every
+# analysis runs over the whole frame in the server process. Rows past the cap
+# are not read at all; the profile says what was left out.
+MAX_UPLOAD_ROWS = 200_000
+MAX_UPLOAD_COLUMNS = 200
+TRUNCATION_NOTES = "upload_truncation_notes"
+
 
 def load_uploaded_dataset(file: BinaryIO, file_name: str) -> pd.DataFrame:
     extension = file_name.rsplit(".", 1)[-1].lower()
     if extension == "csv":
-        return pd.read_csv(file)
-    if extension in {"xlsx", "xls"}:
+        frame = pd.read_csv(file, nrows=MAX_UPLOAD_ROWS + 1)
+    elif extension in {"xlsx", "xls"}:
         content = file.read()
-        return pd.read_excel(BytesIO(content))
-    raise ValueError("Unsupported file type. Please upload a CSV or XLSX file.")
+        frame = pd.read_excel(BytesIO(content), nrows=MAX_UPLOAD_ROWS + 1)
+    else:
+        raise ValueError("Unsupported file type. Please upload a CSV or XLSX file.")
+    return _apply_upload_caps(frame)
+
+
+def _apply_upload_caps(frame: pd.DataFrame) -> pd.DataFrame:
+    notes = []
+    if len(frame) > MAX_UPLOAD_ROWS:
+        frame = frame.iloc[:MAX_UPLOAD_ROWS]
+        notes.append(
+            f"Only the first {MAX_UPLOAD_ROWS:,} rows were loaded; the file has more. "
+            "Results describe those rows, not the whole file."
+        )
+    if len(frame.columns) > MAX_UPLOAD_COLUMNS:
+        dropped = len(frame.columns) - MAX_UPLOAD_COLUMNS
+        frame = frame.iloc[:, :MAX_UPLOAD_COLUMNS]
+        notes.append(f"Only the first {MAX_UPLOAD_COLUMNS} columns were loaded; {dropped:,} more were left out.")
+    frame = frame.copy() if notes else frame
+    frame.attrs[TRUNCATION_NOTES] = notes
+    return frame
 
 
 def build_data_profile(dataframe: pd.DataFrame, file_name: str) -> DataProfile:
@@ -113,7 +140,7 @@ def _sample_rows(dataframe: pd.DataFrame) -> list[dict[str, object]]:
 
 
 def _data_quality_notes(dataframe: pd.DataFrame, missing_percentages: dict[object, float]) -> list[str]:
-    notes = []
+    notes = list(dataframe.attrs.get(TRUNCATION_NOTES, []))
     if dataframe.empty:
         notes.append("Dataset is empty.")
     duplicate_count = int(dataframe.duplicated().sum())

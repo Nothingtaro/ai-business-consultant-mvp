@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+{# The decision memo. Every value below comes from agent output or the brief:
+   autoescaped, never marked safe, except the SVG charts that pdf_exporter.py
+   builds from engine numbers with their labels escaped. #}
+{% macro cell(c) -%}
+  {%- if c.illustrative %}<span class="illus">{{ c.text }}</span>{% else %}{{ c.text }}{% endif -%}
+{%- endmacro %}
+{% macro block(b) %}
+  {% if b.kind == "p" %}
+    <p>{{ b.text }}</p>
+  {% elif b.kind == "subhead" %}
+    <h3>{{ b.text }}</h3>
+  {% elif b.kind == "list" and b.items %}
+    {% if b.ordered %}<ol>{% else %}<ul>{% endif %}
+      {% for item in b.items %}<li>{{ item }}</li>{% endfor %}
+    {% if b.ordered %}</ol>{% else %}</ul>{% endif %}
+  {% elif b.kind in ("table", "chart") %}
+    {# Charts and short tables stay on one page; a long table may continue on the next, its header row repeated. #}
+    <figure class="exhibit{% if b.wide %} wide{% endif %}{% if b.kind == "chart" or b.rows|length <= 4 %} keep{% endif %}">
+      <figcaption>
+        <span class="exhibit-no">Exhibit {{ b.number }}{% if b.sticker %}<span class="sticker">{{ b.sticker }}</span>{% endif %}</span>
+        {{ b.title }}{% if b.unit %}<span class="unit">{{ b.unit }}</span>{% endif %}
+      </figcaption>
+      {% if b.kind == "chart" %}
+        {{ b.svg }}
+      {% else %}
+        <table>
+          <thead><tr>{% for h in b.headers %}<th{% if loop.index0 in b.numeric_columns %} class="num"{% endif %}>{{ h }}</th>{% endfor %}</tr></thead>
+          <tbody>
+            {% for row in b.rows %}
+              <tr>{% for c in row %}<td{% if c.numeric %} class="num"{% endif %}>{{ cell(c) }}</td>{% endfor %}</tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% endif %}
+      {% if b.source %}<p class="source">Source: {{ b.source }}</p>{% endif %}
+      {% if b.note %}<p class="source">Note: {{ b.note }}</p>{% endif %}
+    </figure>
+  {% endif %}
+{% endmacro %}
+{% macro section(s, kind) %}
+  <section class="{{ kind }}" id="{{ s.key }}">
+    {# The number and the running-header label travel with the heading, so they
+       never stay behind on the previous page when the heading moves on. #}
+    <h2 data-label="{% if kind == "appendix" %}Appendix {{ s.number }} · {% endif %}{{ s.label }}"><span class="sec-no">{{ s.number }}</span>
+      {{ s.heading }}</h2>
+    {% if s.standfirst %}<p class="standfirst">{{ s.standfirst }}</p>{% endif %}
+    {% for b in s.blocks %}{{ block(b) }}{% endfor %}
+  </section>
+{% endmacro %}
+<html lang="{{ doc.lang }}">
+<head>
+<meta charset="utf-8">
+<title>{{ doc.title }}</title>
+<meta name="author" content="AI Consulting OS">
+<meta name="description" content="{{ doc.ai_statement }}">
+<meta name="keywords" content="decision memo, {{ doc.status }}">
+<meta name="dcterms.created" content="{{ doc.created }}">
+<style>{{ css }}</style>
+</head>
+<body>
+
+<section class="cover">
+  <p class="cover-kicker"><span class="status">{{ doc.status }}</span>Decision memo · {{ doc.date }} · Confidential</p>
+  <h1 class="cover-title">{{ doc.title }}</h1>
+  {% if doc.question != doc.title %}<p class="cover-question">{{ doc.question }}</p>{% endif %}
+  {% if doc.brief %}
+    <dl class="cover-brief">
+      {% for label, value in doc.brief %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}
+    </dl>
+  {% endif %}
+  <div class="cover-foot">
+    <h3>Use of this document</h3>
+    {% for line in doc.use_note %}<p>{{ line }}</p>{% endfor %}
+  </div>
+</section>
+
+<section class="summary" id="summary">
+  <h2 data-label="Summary">Summary</h2>
+  {% if doc.figures %}
+    <aside class="figures">
+      {% for f in doc.figures %}
+        <div class="figure"><p class="figure-value">{% if f.illustrative %}<span class="illus">{{ f.value }}</span>{% else %}{{ f.value }}{% endif %}</p>
+          <p class="figure-label">{{ f.label }}</p></div>
+      {% endfor %}
+    </aside>
+  {% endif %}
+  {% if doc.lead %}<p class="lead">{{ doc.lead }}</p>{% endif %}
+  {% if doc.points %}
+    <ul class="points">
+      {% for p in doc.points %}<li><strong>{{ p.claim }}.</strong>{% if p.text %} {{ p.text }}{% endif %}</li>{% endfor %}
+    </ul>
+  {% endif %}
+  {% if doc.decisions %}
+    <h3>Decisions requested</h3>
+    <ol class="decisions">{% for d in doc.decisions %}<li>{{ d }}</li>{% endfor %}</ol>
+  {% endif %}
+</section>
+
+{% for s in doc.sections %}{{ section(s, "body") }}{% endfor %}
+
+{% if doc.appendices %}
+  <div class="appendix-start"></div>
+  {% for s in doc.appendices %}{{ section(s, "appendix") }}{% endfor %}
+{% endif %}
+
+</body>
+</html>

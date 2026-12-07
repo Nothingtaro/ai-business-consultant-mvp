@@ -41,3 +41,30 @@ local_outputs/
 Thumbs.db
 .vscode/
 .idea/
+
+# React workspace
+web/node_modules/
+web/dist/
+web/*.tsbuildinfo
+
+
+# Workspace database (api/store.py)
+state/
+
+# Local working notes: plans, audits, reviews, decision records and AI-tooling
+# context. They stay on the developer's machine; the published record is
+# README.md and the docs it links.
+/docs/adr/
+/CLAUDE.md
+/PRODUCT.md
+/DESIGN.md
+/ARCHITECTURE_V2.md
+/AUDIT_FINDINGS.md
+/ENHANCEMENT_PLAN.md
+/HARNESS_ENGINEERING_PLAN.md
+/consulting_report_review.md
+/docs/improvement-plan-v3.md
+/docs/chat-ui-clarification-plan.md
+/docs/tool-calling-plan.md
+/docs/claude-api-notes.md
+.impeccable/

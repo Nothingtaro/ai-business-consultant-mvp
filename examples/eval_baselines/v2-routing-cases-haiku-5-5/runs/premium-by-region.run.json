@@ -1,0 +1,1292 @@
+{
+  "name": "Premium by region",
+  "report": {
+    "action_plan": {
+      "next_30_days": [],
+      "next_60_days": [],
+      "next_90_days": [],
+      "priority_actions": []
+    },
+    "advisor_answer": null,
+    "analysis_plan": null,
+    "analytics_plan": null,
+    "assumption_register": [],
+    "business_input": {
+      "budget": "Not specified",
+      "constraints": "Not specified",
+      "economics": null,
+      "expected_output": "Not specified",
+      "geography": "Not specified",
+      "problem": "Compare the average annual premium across regions in the uploaded data.",
+      "target_customers": "Not specified"
+    },
+    "capacity_model": null,
+    "consulting_work_automated": [
+      "Problem framing and decision-question sharpening",
+      "Issue tree and hypothesis tree generation",
+      "Analytics plan and data request drafting",
+      "Assumption-led KPI, driver, scenario, and sensitivity structure",
+      "Strategic option comparison and recommendation drafting",
+      "Executive memo, slide storyline, and partner-style critique"
+    ],
+    "critic": null,
+    "data_analysis_results": [
+      {
+        "analysis_type": "segmentation",
+        "input_columns_used": [
+          "region",
+          "annual_premium_thb"
+        ],
+        "key_metrics": {
+          "bottom_segments_by_performance": [
+            {
+              "attractiveness_score": 3,
+              "average_index_vs_overall": 92.873,
+              "interpretation_label": "low priority",
+              "metric_average": 35959.016393442624,
+              "metric_max": 170500,
+              "metric_median": 22300.0,
+              "metric_min": 6500,
+              "metric_share_pct": 42.49,
+              "metric_total": 6580500,
+              "missing_metric_count": 0,
+              "rank": 2,
+              "region": "Bangkok",
+              "row_share_pct": 45.75,
+              "rows": 183,
+              "segment_name": "Bangkok"
+            },
+            {
+              "attractiveness_score": 3,
+              "average_index_vs_overall": 96.402,
+              "interpretation_label": "low priority",
+              "metric_average": 37325.39682539683,
+              "metric_max": 152500,
+              "metric_median": 22500.0,
+              "metric_min": 8600,
+              "metric_share_pct": 15.18,
+              "metric_total": 2351500,
+              "missing_metric_count": 0,
+              "rank": 3,
+              "region": "North",
+              "row_share_pct": 15.75,
+              "rows": 63,
+              "segment_name": "North"
+            },
+            {
+              "attractiveness_score": 3,
+              "average_index_vs_overall": 102.2854,
+              "interpretation_label": "low priority",
+              "metric_average": 39603.38983050847,
+              "metric_max": 159400,
+              "metric_median": 23100.0,
+              "metric_min": 10900,
+              "metric_share_pct": 15.09,
+              "metric_total": 2336600,
+              "missing_metric_count": 0,
+              "rank": 4,
+              "region": "South",
+              "row_share_pct": 14.75,
+              "rows": 59,
+              "segment_name": "South"
+            },
+            {
+              "attractiveness_score": 4,
+              "average_index_vs_overall": 114.6956,
+              "interpretation_label": "low priority",
+              "metric_average": 44408.42105263158,
+              "metric_max": 184300,
+              "metric_median": 29600.0,
+              "metric_min": 11600,
+              "metric_share_pct": 27.24,
+              "metric_total": 4218800,
+              "missing_metric_count": 0,
+              "rank": 1,
+              "region": "Central",
+              "row_share_pct": 23.75,
+              "rows": 95,
+              "segment_name": "Central"
+            }
+          ],
+          "business_interpretation": {
+            "attractive_segments": [
+              "No segment clearly over-indexed above the minimum size threshold of 5 rows."
+            ],
+            "business_actions_to_consider": [
+              "Use Central as the first candidate for deeper customer/product/channel diagnostics.",
+              "Review whether Bangkok is attractive because of true performance or simply because it is large.",
+              "Validate profitability, acquisition cost, operational fit, and repeatability before prioritizing investment."
+            ],
+            "data_limitations": [
+              "Segmentation is descriptive and does not explain causality.",
+              "Small segments can look attractive due to noise; use the minimum-size threshold to avoid overreacting.",
+              "A segment can have high total contribution because it is large, even if average performance is weak."
+            ],
+            "segments_requiring_validation": [
+              "No segments fell below the minimum sample threshold."
+            ],
+            "underperforming_segments": [
+              "No large underperforming segment was clearly detected."
+            ]
+          },
+          "excluded_metric_rows": 0,
+          "highest_average_segment_min_size": "Central",
+          "metric_total": 15487400,
+          "minimum_segment_size": 5,
+          "overall_average": 38718.5,
+          "recommended_actions": [
+            "Prioritize the highest-scoring region segments for deeper validation against profitability and operational feasibility.",
+            "Investigate large underperforming region segments to identify whether mix, pricing, conversion, or service model explains lower annual_premium_thb.",
+            "Run a small A/B test or targeted campaign before scaling spend based on segment differences.",
+            "Improve data collection for segments flagged as insufficient sample or high-cardinality.",
+            "Validate segment profitability before treating high metric performance as strategic attractiveness.",
+            "Use attractive segments as candidates for hypothesis refinement and insight synthesis."
+          ],
+          "scoring_logic": "1-5 score based on performance index vs overall average, segment row share, sample reliability, and concentration risk. Scores are directional and intended for prioritization.",
+          "segment_count": 4,
+          "segments_with_insufficient_sample": [],
+          "top_3_metric_share_pct": 84.91,
+          "top_segment_by_total": "Bangkok",
+          "top_segments_by_performance": [
+            {
+              "attractiveness_score": 4,
+              "average_index_vs_overall": 114.6956,
+              "interpretation_label": "low priority",
+              "metric_average": 44408.42105263158,
+              "metric_max": 184300,
+              "metric_median": 29600.0,
+              "metric_min": 11600,
+              "metric_share_pct": 27.24,
+              "metric_total": 4218800,
+              "missing_metric_count": 0,
+              "rank": 1,
+              "region": "Central",
+              "row_share_pct": 23.75,
+              "rows": 95,
+              "segment_name": "Central"
+            },
+            {
+              "attractiveness_score": 3,
+              "average_index_vs_overall": 102.2854,
+              "interpretation_label": "low priority",
+              "metric_average": 39603.38983050847,
+              "metric_max": 159400,
+              "metric_median": 23100.0,
+              "metric_min": 10900,
+              "metric_share_pct": 15.09,
+              "metric_total": 2336600,
+              "missing_metric_count": 0,
+              "rank": 4,
+              "region": "South",
+              "row_share_pct": 14.75,
+              "rows": 59,
+              "segment_name": "South"
+            },
+            {
+              "attractiveness_score": 3,
+              "average_index_vs_overall": 96.402,
+              "interpretation_label": "low priority",
+              "metric_average": 37325.39682539683,
+              "metric_max": 152500,
+              "metric_median": 22500.0,
+              "metric_min": 8600,
+              "metric_share_pct": 15.18,
+              "metric_total": 2351500,
+              "missing_metric_count": 0,
+              "rank": 3,
+              "region": "North",
+              "row_share_pct": 15.75,
+              "rows": 63,
+              "segment_name": "North"
+            },
+            {
+              "attractiveness_score": 3,
+              "average_index_vs_overall": 92.873,
+              "interpretation_label": "low priority",
+              "metric_average": 35959.016393442624,
+              "metric_max": 170500,
+              "metric_median": 22300.0,
+              "metric_min": 6500,
+              "metric_share_pct": 42.49,
+              "metric_total": 6580500,
+              "missing_metric_count": 0,
+              "rank": 2,
+              "region": "Bangkok",
+              "row_share_pct": 45.75,
+              "rows": 183,
+              "segment_name": "Bangkok"
+            }
+          ],
+          "top_segments_by_total_contribution": [
+            {
+              "attractiveness_score": 3,
+              "average_index_vs_overall": 92.873,
+              "interpretation_label": "low priority",
+              "metric_average": 35959.016393442624,
+              "metric_max": 170500,
+              "metric_median": 22300.0,
+              "metric_min": 6500,
+              "metric_share_pct": 42.49,
+              "metric_total": 6580500,
+              "missing_metric_count": 0,
+              "rank": 2,
+              "region": "Bangkok",
+              "row_share_pct": 45.75,
+              "rows": 183,
+              "segment_name": "Bangkok"
+            },
+            {
+              "attractiveness_score": 4,
+              "average_index_vs_overall": 114.6956,
+              "interpretation_label": "low priority",
+              "metric_average": 44408.42105263158,
+              "metric_max": 184300,
+              "metric_median": 29600.0,
+              "metric_min": 11600,
+              "metric_share_pct": 27.24,
+              "metric_total": 4218800,
+              "missing_metric_count": 0,
+              "rank": 1,
+              "region": "Central",
+              "row_share_pct": 23.75,
+              "rows": 95,
+              "segment_name": "Central"
+            },
+            {
+              "attractiveness_score": 3,
+              "average_index_vs_overall": 96.402,
+              "interpretation_label": "low priority",
+              "metric_average": 37325.39682539683,
+              "metric_max": 152500,
+              "metric_median": 22500.0,
+              "metric_min": 8600,
+              "metric_share_pct": 15.18,
+              "metric_total": 2351500,
+              "missing_metric_count": 0,
+              "rank": 3,
+              "region": "North",
+              "row_share_pct": 15.75,
+              "rows": 63,
+              "segment_name": "North"
+            },
+            {
+              "attractiveness_score": 3,
+              "average_index_vs_overall": 102.2854,
+              "interpretation_label": "low priority",
+              "metric_average": 39603.38983050847,
+              "metric_max": 159400,
+              "metric_median": 23100.0,
+              "metric_min": 10900,
+              "metric_share_pct": 15.09,
+              "metric_total": 2336600,
+              "missing_metric_count": 0,
+              "rank": 4,
+              "region": "South",
+              "row_share_pct": 14.75,
+              "rows": 59,
+              "segment_name": "South"
+            }
+          ],
+          "usable_row_count": 400,
+          "weight_column": "None"
+        },
+        "limitations": [
+          "Segmentation is descriptive and may reflect customer mix, channel mix, seasonality, or operational differences.",
+          "Attractiveness scores are simple directional heuristics, not a substitute for profitability, capacity, or causal analysis.",
+          "Use this as a prioritization lens; validate root causes with deeper cuts or additional evidence before making major decisions."
+        ],
+        "result_table": [
+          {
+            "attractiveness_score": 3,
+            "average_index_vs_overall": 92.873,
+            "interpretation_label": "low priority",
+            "metric_average": 35959.016393442624,
+            "metric_max": 170500,
+            "metric_median": 22300.0,
+            "metric_min": 6500,
+            "metric_share_pct": 42.49,
+            "metric_total": 6580500,
+            "missing_metric_count": 0,
+            "rank": 2,
+            "region": "Bangkok",
+            "row_share_pct": 45.75,
+            "rows": 183,
+            "segment_name": "Bangkok"
+          },
+          {
+            "attractiveness_score": 4,
+            "average_index_vs_overall": 114.6956,
+            "interpretation_label": "low priority",
+            "metric_average": 44408.42105263158,
+            "metric_max": 184300,
+            "metric_median": 29600.0,
+            "metric_min": 11600,
+            "metric_share_pct": 27.24,
+            "metric_total": 4218800,
+            "missing_metric_count": 0,
+            "rank": 1,
+            "region": "Central",
+            "row_share_pct": 23.75,
+            "rows": 95,
+            "segment_name": "Central"
+          },
+          {
+            "attractiveness_score": 3,
+            "average_index_vs_overall": 96.402,
+            "interpretation_label": "low priority",
+            "metric_average": 37325.39682539683,
+            "metric_max": 152500,
+            "metric_median": 22500.0,
+            "metric_min": 8600,
+            "metric_share_pct": 15.18,
+            "metric_total": 2351500,
+            "missing_metric_count": 0,
+            "rank": 3,
+            "region": "North",
+            "row_share_pct": 15.75,
+            "rows": 63,
+            "segment_name": "North"
+          },
+          {
+            "attractiveness_score": 3,
+            "average_index_vs_overall": 102.2854,
+            "interpretation_label": "low priority",
+            "metric_average": 39603.38983050847,
+            "metric_max": 159400,
+            "metric_median": 23100.0,
+            "metric_min": 10900,
+            "metric_share_pct": 15.09,
+            "metric_total": 2336600,
+            "missing_metric_count": 0,
+            "rank": 4,
+            "region": "South",
+            "row_share_pct": 14.75,
+            "rows": 59,
+            "segment_name": "South"
+          }
+        ],
+        "suggested_next_steps": [
+          "Prioritize the highest-scoring region segments for deeper validation against profitability and operational feasibility.",
+          "Investigate large underperforming region segments to identify whether mix, pricing, conversion, or service model explains lower annual_premium_thb.",
+          "Run a small A/B test or targeted campaign before scaling spend based on segment differences.",
+          "Improve data collection for segments flagged as insufficient sample or high-cardinality.",
+          "Validate segment profitability before treating high metric performance as strategic attractiveness.",
+          "Use attractive segments as candidates for hypothesis refinement and insight synthesis."
+        ],
+        "summary": "Segmentation compared annual_premium_thb across 4 region segment(s). The largest contributor is Bangkok, and the highest-performing segment above the minimum size threshold is Central.",
+        "title": "Segmentation Analysis: annual_premium_thb by region",
+        "warnings": []
+      }
+    ],
+    "data_gaps": [],
+    "data_insight": {
+      "business_implications": [
+        "Interpretation: Regional average premium differences are a weak basis for pricing or expansion decisions on their own. Central's lead rests on a high tail, so price changes or sales targets based on the regional average could over-serve a few high-premium accounts.",
+        "Interpretation: Bangkok matters more for total premium volume (42.49% of metric_total) than for average premium per customer. Retention and volume levers there should be assessed on total contribution, not on average premium.",
+        "Interpretation: Before shifting resources toward Central, leadership should confirm that its higher average is not explained by segment, channel, tenure, or claims mix. Without that check, a Central-led strategy could rest on customer composition rather than regional performance.",
+        "Interpretation: Premium levels alone do not indicate profitability. The analysis does not include claims cost, acquisition cost, or margin, so premium ranking should not be treated as a value ranking."
+      ],
+      "data_limitations": [
+        "Sample: 400 usable rows, with no missing values and 0 duplicate rows. The smallest region has 59 rows (South), above the minimum segment size of 5, so no segment was excluded for sample size.",
+        "Period: The file has no detected date columns, so the period covered and any trend over time cannot be assessed.",
+        "Scope: The analysis is a region-only segmentation of annual_premium_thb. It does not control for segment, channel, tenure_months, or claims_last_year, so customer and channel mix may explain the differences.",
+        "Selection effects: The dataset is labelled synthetic (renewals_synthetic.csv), so results describe this file and may not reflect real market behaviour.",
+        "Correlation is not causation: The segmentation is descriptive and does not establish why Central's premium is higher.",
+        "Metric definition: Results rely on mean values that are sensitive to the Central tail (max 184300 THB). Median and distribution checks are needed before drawing conclusions.",
+        "Analysis warnings: None reported. The analysis itself notes that the attractiveness scores are heuristics, and that segments with large totals may look attractive only because they are large.",
+        "Labelling inconsistency: Central's attractiveness_score of 4 sits alongside an 'low priority' label, and the business_interpretation reports no clearly over- or under-indexing segment. These conflicting outputs reduce confidence in the scoring."
+      ],
+      "findings": [
+        "Data shows: Central has the highest metric_average at 44408.42105263158 THB (average_index_vs_overall 114.6956) across 95 rows, which is 23.75% of rows and 27.24% of metric_total.",
+        "Data shows: Central's metric_median is 29600 THB versus its mean of 44408.42105263158 THB, and its metric_max is 184300 THB. The mean-to-median gap suggests a high-premium tail drives much of the average.",
+        "Data shows: Bangkok is the largest segment with 183 rows (45.75% of rows) and metric_total 6580500 THB (42.49% of metric_total), but its metric_average of 35959.016393442624 THB is below the overall average (index 92.873). Its median of 22300 THB is the lowest of the four regions.",
+        "Data shows: South (metric_average 39603.38983050847 THB, index 102.2854, 59 rows) and North (metric_average 37325.39682539683 THB, index 96.402, 63 rows) sit close to the overall average, and their medians (23100 and 22500 THB) are close to Bangkok's.",
+        "Data shows: The top three segments hold 84.91% of the total metric (15487400 THB across 400 usable rows). The region averages are close together relative to the spread between min and max values.",
+        "Interpretation: Central's premium advantage looks concentrated in a subset of high-premium customers rather than a uniform shift across the region, but the file does not confirm this. The attractiveness score gives Central 4 and the others 3, yet every segment is labelled 'low priority', so the score should be read as directional only."
+      ],
+      "headline": "Central has the highest average annual premium at 44408.42105263158 THB, index 114.6956 against an overall average of 38718.5 THB, while Bangkok (45.75% of rows) averages 35959.016393442624 THB, index 92.873. The gap is visible in this file, but the analysis does not show whether it reflects customer mix or pricing.",
+      "recommended_next_analyses": [
+        "Mix-adjusted premium comparison by region: compare annual_premium_thb across regions within each segment and channel, and check tenure_months and claims_last_year by region. This tests whether Central's 114.6956 index survives after controlling for customer and channel mix. Data needed: segment, channel, tenure_months, claims_last_year, region, annual_premium_thb (all present in the current file).",
+        "Tail and distribution review for Central: examine the premium distribution, the top-end accounts (including the 184300 THB maximum), and the mean-to-median gap by region. This shows whether the Central lead depends on a small group. Data needed: row-level annual_premium_thb with customer_id and region (present in the current file).",
+        "Retention and value view by region: compare the renewed rate with annual_premium_thb and claims_last_year by region to link premium levels to retention. Profitability cannot be judged until claims cost, acquisition cost, and margin data are added. Data needed: renewed, region, annual_premium_thb, claims_last_year (present), plus claims cost and acquisition cost by customer (not in the file)."
+      ]
+    },
+    "data_profile": {
+      "categorical_summary": {
+        "channel": {
+          "top_values": {
+            "Agent": 156,
+            "Bank partner": 86,
+            "Online": 158
+          },
+          "unique_count": 3
+        },
+        "customer_id": {
+          "top_values": {
+            "C1000": 1,
+            "C1001": 1,
+            "C1002": 1,
+            "C1003": 1,
+            "C1004": 1
+          },
+          "unique_count": 400
+        },
+        "region": {
+          "top_values": {
+            "Bangkok": 183,
+            "Central": 95,
+            "North": 63,
+            "South": 59
+          },
+          "unique_count": 4
+        },
+        "segment": {
+          "top_values": {
+            "Enterprise": 53,
+            "Mid-market": 131,
+            "SME": 216
+          },
+          "unique_count": 3
+        }
+      },
+      "column_count": 8,
+      "column_names": [
+        "customer_id",
+        "segment",
+        "region",
+        "channel",
+        "tenure_months",
+        "annual_premium_thb",
+        "claims_last_year",
+        "renewed"
+      ],
+      "data_quality_notes": [
+        "No obvious structural quality issues detected from metadata profiling."
+      ],
+      "date_columns_detected": [],
+      "duplicate_row_count": 0,
+      "file_name": "renewals_synthetic.csv",
+      "inferred_dtypes": {
+        "annual_premium_thb": "int64",
+        "channel": "str",
+        "claims_last_year": "int64",
+        "customer_id": "str",
+        "region": "str",
+        "renewed": "int64",
+        "segment": "str",
+        "tenure_months": "int64"
+      },
+      "missing_percentages": {
+        "annual_premium_thb": 0.0,
+        "channel": 0.0,
+        "claims_last_year": 0.0,
+        "customer_id": 0.0,
+        "region": 0.0,
+        "renewed": 0.0,
+        "segment": 0.0,
+        "tenure_months": 0.0
+      },
+      "missing_values": {
+        "annual_premium_thb": 0,
+        "channel": 0,
+        "claims_last_year": 0,
+        "customer_id": 0,
+        "region": 0,
+        "renewed": 0,
+        "segment": 0,
+        "tenure_months": 0
+      },
+      "numeric_summary": {
+        "annual_premium_thb": {
+          "count": 400.0,
+          "max": 184300.0,
+          "mean": 38718.5,
+          "median": 23000,
+          "min": 6500.0,
+          "p25": 17275,
+          "p75": 43400,
+          "std": 35739.3223
+        },
+        "claims_last_year": {
+          "count": 400.0,
+          "max": 5.0,
+          "mean": 0.57,
+          "median": 0,
+          "min": 0.0,
+          "p25": 0,
+          "p75": 1,
+          "std": 0.7916
+        },
+        "renewed": {
+          "count": 400.0,
+          "max": 1.0,
+          "mean": 0.7025,
+          "median": 1,
+          "min": 0.0,
+          "p25": 0,
+          "p75": 1,
+          "std": 0.4577
+        },
+        "tenure_months": {
+          "count": 400.0,
+          "max": 95.0,
+          "mean": 47.74,
+          "median": 46,
+          "min": 1.0,
+          "p25": 23,
+          "p75": 73.25,
+          "std": 27.9817
+        }
+      },
+      "possible_analysis_suggestions": [
+        "Compare numeric KPIs across customer, product, geography, or segment dimensions.",
+        "Profile categorical distributions and identify high-volume or high-value segments.",
+        "Check correlations or driver relationships across numeric fields."
+      ],
+      "row_count": 400,
+      "sample_rows": [
+        {
+          "annual_premium_thb": 31400,
+          "channel": "Online",
+          "claims_last_year": 3,
+          "customer_id": "C1000",
+          "region": "Bangkok",
+          "renewed": 0,
+          "segment": "Mid-market",
+          "tenure_months": 1
+        },
+        {
+          "annual_premium_thb": 21700,
+          "channel": "Agent",
+          "claims_last_year": 1,
+          "customer_id": "C1001",
+          "region": "South",
+          "renewed": 0,
+          "segment": "SME",
+          "tenure_months": 54
+        },
+        {
+          "annual_premium_thb": 152500,
+          "channel": "Bank partner",
+          "claims_last_year": 0,
+          "customer_id": "C1002",
+          "region": "North",
+          "renewed": 1,
+          "segment": "Enterprise",
+          "tenure_months": 71
+        },
+        {
+          "annual_premium_thb": 32500,
+          "channel": "Online",
+          "claims_last_year": 1,
+          "customer_id": "C1003",
+          "region": "Bangkok",
+          "renewed": 0,
+          "segment": "Mid-market",
+          "tenure_months": 53
+        },
+        {
+          "annual_premium_thb": 16500,
+          "channel": "Agent",
+          "claims_last_year": 0,
+          "customer_id": "C1004",
+          "region": "South",
+          "renewed": 1,
+          "segment": "SME",
+          "tenure_months": 37
+        }
+      ]
+    },
+    "data_request_list": [],
+    "decision_roadmap": [
+      "Align on the decision question, success criteria, and non-negotiable constraints.",
+      "Validate the highest-risk assumptions with the requested data and targeted analysis.",
+      "Compare strategic options using expected impact, investment, risk, and confidence.",
+      "Make a stage-gate decision: proceed, pilot, defer, or stop."
+    ],
+    "deck_outline": null,
+    "evidence_register": [],
+    "execution_plan": {
+      "decision": {
+        "archetype": "other",
+        "capabilities": [
+          "data_analyst"
+        ],
+        "complexity": "low",
+        "confidence": "high",
+        "expected_output": "data_readout",
+        "intent": "data_analysis",
+        "is_diagnostic": false,
+        "needs_economics": false,
+        "rationale": "The request asks for a comparison of average annual premium across regions in the uploaded 400-row dataset, which is a direct data exploration task answered by what the data shows."
+      },
+      "layers": [
+        [
+          "data_analyst"
+        ]
+      ],
+      "mode": "single",
+      "notes": [],
+      "source": "router",
+      "steps": [
+        "data_analyst"
+      ]
+    },
+    "executive_memo": null,
+    "expected_impact": [
+      "Expected impact is assumption-led until operating, customer, and financial data are uploaded."
+    ],
+    "experiment_design": null,
+    "financial_assumptions": null,
+    "financial_model": null,
+    "human_judgment_needed": [
+      "Validate market, customer, operational, and financial facts with real data.",
+      "Challenge assumptions, confidence levels, and risks before committing resources.",
+      "Apply executive judgment on timing, organizational appetite, politics, and tradeoffs.",
+      "Approve the final recommendation and accountability for execution."
+    ],
+    "hypotheses": null,
+    "insight_synthesis": null,
+    "intermediate_results": [
+      {
+        "content": "<untrusted_uploaded_data>\n## Uploaded Data Profile\n\n**File:** renewals_synthetic.csv\n\n**Shape:** 400 rows x 8 columns\n\n**Columns:** customer_id, segment, region, channel, tenure_months, annual_premium_thb, claims_last_year, renewed\n\n**Numeric columns summarized:** tenure_months, annual_premium_thb, claims_last_year, renewed\n\n**Categorical columns summarized:** customer_id, segment, region, channel\n\n**Missing-value summary:** No missing values detected.\n\n**Duplicate rows:** 0\n\n**Detected date columns:** None detected.\n\n**Data quality notes:** No obvious structural quality issues detected from metadata profiling.\n\n**Possible analyses:** Compare numeric KPIs across customer, product, geography, or segment dimensions.; Profile categorical distributions and identify high-volume or high-value segments.; Check correlations or driver relationships across numeric fields.\n</untrusted_uploaded_data>",
+        "data": {
+          "categorical_summary": {
+            "channel": {
+              "top_values": {
+                "Agent": 156,
+                "Bank partner": 86,
+                "Online": 158
+              },
+              "unique_count": 3
+            },
+            "customer_id": {
+              "top_values": {
+                "C1000": 1,
+                "C1001": 1,
+                "C1002": 1,
+                "C1003": 1,
+                "C1004": 1
+              },
+              "unique_count": 400
+            },
+            "region": {
+              "top_values": {
+                "Bangkok": 183,
+                "Central": 95,
+                "North": 63,
+                "South": 59
+              },
+              "unique_count": 4
+            },
+            "segment": {
+              "top_values": {
+                "Enterprise": 53,
+                "Mid-market": 131,
+                "SME": 216
+              },
+              "unique_count": 3
+            }
+          },
+          "column_count": 8,
+          "column_names": [
+            "customer_id",
+            "segment",
+            "region",
+            "channel",
+            "tenure_months",
+            "annual_premium_thb",
+            "claims_last_year",
+            "renewed"
+          ],
+          "data_quality_notes": [
+            "No obvious structural quality issues detected from metadata profiling."
+          ],
+          "date_columns_detected": [],
+          "duplicate_row_count": 0,
+          "file_name": "renewals_synthetic.csv",
+          "inferred_dtypes": {
+            "annual_premium_thb": "int64",
+            "channel": "str",
+            "claims_last_year": "int64",
+            "customer_id": "str",
+            "region": "str",
+            "renewed": "int64",
+            "segment": "str",
+            "tenure_months": "int64"
+          },
+          "missing_percentages": {
+            "annual_premium_thb": 0.0,
+            "channel": 0.0,
+            "claims_last_year": 0.0,
+            "customer_id": 0.0,
+            "region": 0.0,
+            "renewed": 0.0,
+            "segment": 0.0,
+            "tenure_months": 0.0
+          },
+          "missing_values": {
+            "annual_premium_thb": 0,
+            "channel": 0,
+            "claims_last_year": 0,
+            "customer_id": 0,
+            "region": 0,
+            "renewed": 0,
+            "segment": 0,
+            "tenure_months": 0
+          },
+          "numeric_summary": {
+            "annual_premium_thb": {
+              "count": 400.0,
+              "max": 184300.0,
+              "mean": 38718.5,
+              "median": 23000,
+              "min": 6500.0,
+              "p25": 17275,
+              "p75": 43400,
+              "std": 35739.3223
+            },
+            "claims_last_year": {
+              "count": 400.0,
+              "max": 5.0,
+              "mean": 0.57,
+              "median": 0,
+              "min": 0.0,
+              "p25": 0,
+              "p75": 1,
+              "std": 0.7916
+            },
+            "renewed": {
+              "count": 400.0,
+              "max": 1.0,
+              "mean": 0.7025,
+              "median": 1,
+              "min": 0.0,
+              "p25": 0,
+              "p75": 1,
+              "std": 0.4577
+            },
+            "tenure_months": {
+              "count": 400.0,
+              "max": 95.0,
+              "mean": 47.74,
+              "median": 46,
+              "min": 1.0,
+              "p25": 23,
+              "p75": 73.25,
+              "std": 27.9817
+            }
+          },
+          "possible_analysis_suggestions": [
+            "Compare numeric KPIs across customer, product, geography, or segment dimensions.",
+            "Profile categorical distributions and identify high-volume or high-value segments.",
+            "Check correlations or driver relationships across numeric fields."
+          ],
+          "row_count": 400,
+          "sample_rows": [
+            {
+              "annual_premium_thb": 31400,
+              "channel": "Online",
+              "claims_last_year": 3,
+              "customer_id": "C1000",
+              "region": "Bangkok",
+              "renewed": 0,
+              "segment": "Mid-market",
+              "tenure_months": 1
+            },
+            {
+              "annual_premium_thb": 21700,
+              "channel": "Agent",
+              "claims_last_year": 1,
+              "customer_id": "C1001",
+              "region": "South",
+              "renewed": 0,
+              "segment": "SME",
+              "tenure_months": 54
+            },
+            {
+              "annual_premium_thb": 152500,
+              "channel": "Bank partner",
+              "claims_last_year": 0,
+              "customer_id": "C1002",
+              "region": "North",
+              "renewed": 1,
+              "segment": "Enterprise",
+              "tenure_months": 71
+            },
+            {
+              "annual_premium_thb": 32500,
+              "channel": "Online",
+              "claims_last_year": 1,
+              "customer_id": "C1003",
+              "region": "Bangkok",
+              "renewed": 0,
+              "segment": "Mid-market",
+              "tenure_months": 53
+            },
+            {
+              "annual_premium_thb": 16500,
+              "channel": "Agent",
+              "claims_last_year": 0,
+              "customer_id": "C1004",
+              "region": "South",
+              "renewed": 1,
+              "segment": "SME",
+              "tenure_months": 37
+            }
+          ]
+        },
+        "key": "data_profile",
+        "title": "Uploaded Data Profile"
+      },
+      {
+        "content": "```json\n{\n  \"headline\": \"Central has the highest average annual premium at 44408.42105263158 THB, index 114.6956 against an overall average of 38718.5 THB, while Bangkok (45.75% of rows) averages 35959.016393442624 THB, index 92.873. The gap is visible in this file, but the analysis does not show whether it reflects customer mix or pricing.\",\n  \"findings\": [\n    \"Data shows: Central has the highest metric_average at 44408.42105263158 THB (average_index_vs_overall 114.6956) across 95 rows, which is 23.75% of rows and 27.24% of metric_total.\",\n    \"Data shows: Central's metric_median is 29600 THB versus its mean of 44408.42105263158 THB, and its metric_max is 184300 THB. The mean-to-median gap suggests a high-premium tail drives much of the average.\",\n    \"Data shows: Bangkok is the largest segment with 183 rows (45.75% of rows) and metric_total 6580500 THB (42.49% of metric_total), but its metric_average of 35959.016393442624 THB is below the overall average (index 92.873). Its median of 22300 THB is the lowest of the four regions.\",\n    \"Data shows: South (metric_average 39603.38983050847 THB, index 102.2854, 59 rows) and North (metric_average 37325.39682539683 THB, index 96.402, 63 rows) sit close to the overall average, and their medians (23100 and 22500 THB) are close to Bangkok's.\",\n    \"Data shows: The top three segments hold 84.91% of the total metric (15487400 THB across 400 usable rows). The region averages are close together relative to the spread between min and max values.\",\n    \"Interpretation: Central's premium advantage looks concentrated in a subset of high-premium customers rather than a uniform shift across the region, but the file does not confirm this. The attractiveness score gives Central 4 and the others 3, yet every segment is labelled 'low priority', so the score should be read as directional only.\"\n  ],\n  \"business_implications\": [\n    \"Interpretation: Regional average premium differences are a weak basis for pricing or expansion decisions on their own. Central's lead rests on a high tail, so price changes or sales targets based on the regional average could over-serve a few high-premium accounts.\",\n    \"Interpretation: Bangkok matters more for total premium volume (42.49% of metric_total) than for average premium per customer. Retention and volume levers there should be assessed on total contribution, not on average premium.\",\n    \"Interpretation: Before shifting resources toward Central, leadership should confirm that its higher average is not explained by segment, channel, tenure, or claims mix. Without that check, a Central-led strategy could rest on customer composition rather than regional performance.\",\n    \"Interpretation: Premium levels alone do not indicate profitability. The analysis does not include claims cost, acquisition cost, or margin, so premium ranking should not be treated as a value ranking.\"\n  ],\n  \"data_limitations\": [\n    \"Sample: 400 usable rows, with no missing values and 0 duplicate rows. The smallest region has 59 rows (South), above the minimum segment size of 5, so no segment was excluded for sample size.\",\n    \"Period: The file has no detected date columns, so the period covered and any trend over time cannot be assessed.\",\n    \"Scope: The analysis is a region-only segmentation of annual_premium_thb. It does not control for segment, channel, tenure_months, or claims_last_year, so customer and channel mix may explain the differences.\",\n    \"Selection effects: The dataset is labelled synthetic (renewals_synthetic.csv), so results describe this file and may not reflect real market behaviour.\",\n    \"Correlation is not causation: The segmentation is descriptive and does not establish why Central's premium is higher.\",\n    \"Metric definition: Results rely on mean values that are sensitive to the Central tail (max 184300 THB). Median and distribution checks are needed before drawing conclusions.\",\n    \"Analysis warnings: None reported. The analysis itself notes that the attractiveness scores are heuristics, and that segments with large totals may look attractive only because they are large.\",\n    \"Labelling inconsistency: Central's attractiveness_score of 4 sits alongside an 'low priority' label, and the business_interpretation reports no clearly over- or under-indexing segment. These conflicting outputs reduce confidence in the scoring.\"\n  ],\n  \"recommended_next_analyses\": [\n    \"Mix-adjusted premium comparison by region: compare annual_premium_thb across regions within each segment and channel, and check tenure_months and claims_last_year by region. This tests whether Central's 114.6956 index survives after controlling for customer and channel mix. Data needed: segment, channel, tenure_months, claims_last_year, region, annual_premium_thb (all present in the current file).\",\n    \"Tail and distribution review for Central: examine the premium distribution, the top-end accounts (including the 184300 THB maximum), and the mean-to-median gap by region. This shows whether the Central lead depends on a small group. Data needed: row-level annual_premium_thb with customer_id and region (present in the current file).\",\n    \"Retention and value view by region: compare the renewed rate with annual_premium_thb and claims_last_year by region to link premium levels to retention. Profitability cannot be judged until claims cost, acquisition cost, and margin data are added. Data needed: renewed, region, annual_premium_thb, claims_last_year (present), plus claims cost and acquisition cost by customer (not in the file).\"\n  ]\n}\n```",
+        "data": {
+          "analysis_choice": {
+            "analysis_type": "segmentation",
+            "metric_column": "annual_premium_thb",
+            "rationale": "The request asks to compare average annual premium across regions, which maps directly to segmenting the numeric annual_premium_thb column by the categorical region column.",
+            "segment_column": "region",
+            "weight_column": ""
+          },
+          "analysis_result": {
+            "analysis_type": "segmentation",
+            "input_columns_used": [
+              "region",
+              "annual_premium_thb"
+            ],
+            "key_metrics": {
+              "bottom_segments_by_performance": [
+                {
+                  "attractiveness_score": 3,
+                  "average_index_vs_overall": 92.873,
+                  "interpretation_label": "low priority",
+                  "metric_average": 35959.016393442624,
+                  "metric_max": 170500,
+                  "metric_median": 22300.0,
+                  "metric_min": 6500,
+                  "metric_share_pct": 42.49,
+                  "metric_total": 6580500,
+                  "missing_metric_count": 0,
+                  "rank": 2,
+                  "region": "Bangkok",
+                  "row_share_pct": 45.75,
+                  "rows": 183,
+                  "segment_name": "Bangkok"
+                },
+                {
+                  "attractiveness_score": 3,
+                  "average_index_vs_overall": 96.402,
+                  "interpretation_label": "low priority",
+                  "metric_average": 37325.39682539683,
+                  "metric_max": 152500,
+                  "metric_median": 22500.0,
+                  "metric_min": 8600,
+                  "metric_share_pct": 15.18,
+                  "metric_total": 2351500,
+                  "missing_metric_count": 0,
+                  "rank": 3,
+                  "region": "North",
+                  "row_share_pct": 15.75,
+                  "rows": 63,
+                  "segment_name": "North"
+                },
+                {
+                  "attractiveness_score": 3,
+                  "average_index_vs_overall": 102.2854,
+                  "interpretation_label": "low priority",
+                  "metric_average": 39603.38983050847,
+                  "metric_max": 159400,
+                  "metric_median": 23100.0,
+                  "metric_min": 10900,
+                  "metric_share_pct": 15.09,
+                  "metric_total": 2336600,
+                  "missing_metric_count": 0,
+                  "rank": 4,
+                  "region": "South",
+                  "row_share_pct": 14.75,
+                  "rows": 59,
+                  "segment_name": "South"
+                },
+                {
+                  "attractiveness_score": 4,
+                  "average_index_vs_overall": 114.6956,
+                  "interpretation_label": "low priority",
+                  "metric_average": 44408.42105263158,
+                  "metric_max": 184300,
+                  "metric_median": 29600.0,
+                  "metric_min": 11600,
+                  "metric_share_pct": 27.24,
+                  "metric_total": 4218800,
+                  "missing_metric_count": 0,
+                  "rank": 1,
+                  "region": "Central",
+                  "row_share_pct": 23.75,
+                  "rows": 95,
+                  "segment_name": "Central"
+                }
+              ],
+              "business_interpretation": {
+                "attractive_segments": [
+                  "No segment clearly over-indexed above the minimum size threshold of 5 rows."
+                ],
+                "business_actions_to_consider": [
+                  "Use Central as the first candidate for deeper customer/product/channel diagnostics.",
+                  "Review whether Bangkok is attractive because of true performance or simply because it is large.",
+                  "Validate profitability, acquisition cost, operational fit, and repeatability before prioritizing investment."
+                ],
+                "data_limitations": [
+                  "Segmentation is descriptive and does not explain causality.",
+                  "Small segments can look attractive due to noise; use the minimum-size threshold to avoid overreacting.",
+                  "A segment can have high total contribution because it is large, even if average performance is weak."
+                ],
+                "segments_requiring_validation": [
+                  "No segments fell below the minimum sample threshold."
+                ],
+                "underperforming_segments": [
+                  "No large underperforming segment was clearly detected."
+                ]
+              },
+              "excluded_metric_rows": 0,
+              "highest_average_segment_min_size": "Central",
+              "metric_total": 15487400,
+              "minimum_segment_size": 5,
+              "overall_average": 38718.5,
+              "recommended_actions": [
+                "Prioritize the highest-scoring region segments for deeper validation against profitability and operational feasibility.",
+                "Investigate large underperforming region segments to identify whether mix, pricing, conversion, or service model explains lower annual_premium_thb.",
+                "Run a small A/B test or targeted campaign before scaling spend based on segment differences.",
+                "Improve data collection for segments flagged as insufficient sample or high-cardinality.",
+                "Validate segment profitability before treating high metric performance as strategic attractiveness.",
+                "Use attractive segments as candidates for hypothesis refinement and insight synthesis."
+              ],
+              "scoring_logic": "1-5 score based on performance index vs overall average, segment row share, sample reliability, and concentration risk. Scores are directional and intended for prioritization.",
+              "segment_count": 4,
+              "segments_with_insufficient_sample": [],
+              "top_3_metric_share_pct": 84.91,
+              "top_segment_by_total": "Bangkok",
+              "top_segments_by_performance": [
+                {
+                  "attractiveness_score": 4,
+                  "average_index_vs_overall": 114.6956,
+                  "interpretation_label": "low priority",
+                  "metric_average": 44408.42105263158,
+                  "metric_max": 184300,
+                  "metric_median": 29600.0,
+                  "metric_min": 11600,
+                  "metric_share_pct": 27.24,
+                  "metric_total": 4218800,
+                  "missing_metric_count": 0,
+                  "rank": 1,
+                  "region": "Central",
+                  "row_share_pct": 23.75,
+                  "rows": 95,
+                  "segment_name": "Central"
+                },
+                {
+                  "attractiveness_score": 3,
+                  "average_index_vs_overall": 102.2854,
+                  "interpretation_label": "low priority",
+                  "metric_average": 39603.38983050847,
+                  "metric_max": 159400,
+                  "metric_median": 23100.0,
+                  "metric_min": 10900,
+                  "metric_share_pct": 15.09,
+                  "metric_total": 2336600,
+                  "missing_metric_count": 0,
+                  "rank": 4,
+                  "region": "South",
+                  "row_share_pct": 14.75,
+                  "rows": 59,
+                  "segment_name": "South"
+                },
+                {
+                  "attractiveness_score": 3,
+                  "average_index_vs_overall": 96.402,
+                  "interpretation_label": "low priority",
+                  "metric_average": 37325.39682539683,
+                  "metric_max": 152500,
+                  "metric_median": 22500.0,
+                  "metric_min": 8600,
+                  "metric_share_pct": 15.18,
+                  "metric_total": 2351500,
+                  "missing_metric_count": 0,
+                  "rank": 3,
+                  "region": "North",
+                  "row_share_pct": 15.75,
+                  "rows": 63,
+                  "segment_name": "North"
+                },
+                {
+                  "attractiveness_score": 3,
+                  "average_index_vs_overall": 92.873,
+                  "interpretation_label": "low priority",
+                  "metric_average": 35959.016393442624,
+                  "metric_max": 170500,
+                  "metric_median": 22300.0,
+                  "metric_min": 6500,
+                  "metric_share_pct": 42.49,
+                  "metric_total": 6580500,
+                  "missing_metric_count": 0,
+                  "rank": 2,
+                  "region": "Bangkok",
+                  "row_share_pct": 45.75,
+                  "rows": 183,
+                  "segment_name": "Bangkok"
+                }
+              ],
+              "top_segments_by_total_contribution": [
+                {
+                  "attractiveness_score": 3,
+                  "average_index_vs_overall": 92.873,
+                  "interpretation_label": "low priority",
+                  "metric_average": 35959.016393442624,
+                  "metric_max": 170500,
+                  "metric_median": 22300.0,
+                  "metric_min": 6500,
+                  "metric_share_pct": 42.49,
+                  "metric_total": 6580500,
+                  "missing_metric_count": 0,
+                  "rank": 2,
+                  "region": "Bangkok",
+                  "row_share_pct": 45.75,
+                  "rows": 183,
+                  "segment_name": "Bangkok"
+                },
+                {
+                  "attractiveness_score": 4,
+                  "average_index_vs_overall": 114.6956,
+                  "interpretation_label": "low priority",
+                  "metric_average": 44408.42105263158,
+                  "metric_max": 184300,
+                  "metric_median": 29600.0,
+                  "metric_min": 11600,
+                  "metric_share_pct": 27.24,
+                  "metric_total": 4218800,
+                  "missing_metric_count": 0,
+                  "rank": 1,
+                  "region": "Central",
+                  "row_share_pct": 23.75,
+                  "rows": 95,
+                  "segment_name": "Central"
+                },
+                {
+                  "attractiveness_score": 3,
+                  "average_index_vs_overall": 96.402,
+                  "interpretation_label": "low priority",
+                  "metric_average": 37325.39682539683,
+                  "metric_max": 152500,
+                  "metric_median": 22500.0,
+                  "metric_min": 8600,
+                  "metric_share_pct": 15.18,
+                  "metric_total": 2351500,
+                  "missing_metric_count": 0,
+                  "rank": 3,
+                  "region": "North",
+                  "row_share_pct": 15.75,
+                  "rows": 63,
+                  "segment_name": "North"
+                },
+                {
+                  "attractiveness_score": 3,
+                  "average_index_vs_overall": 102.2854,
+                  "interpretation_label": "low priority",
+                  "metric_average": 39603.38983050847,
+                  "metric_max": 159400,
+                  "metric_median": 23100.0,
+                  "metric_min": 10900,
+                  "metric_share_pct": 15.09,
+                  "metric_total": 2336600,
+                  "missing_metric_count": 0,
+                  "rank": 4,
+                  "region": "South",
+                  "row_share_pct": 14.75,
+                  "rows": 59,
+                  "segment_name": "South"
+                }
+              ],
+              "usable_row_count": 400,
+              "weight_column": "None"
+            },
+            "limitations": [
+              "Segmentation is descriptive and may reflect customer mix, channel mix, seasonality, or operational differences.",
+              "Attractiveness scores are simple directional heuristics, not a substitute for profitability, capacity, or causal analysis.",
+              "Use this as a prioritization lens; validate root causes with deeper cuts or additional evidence before making major decisions."
+            ],
+            "result_table": [
+              {
+                "attractiveness_score": 3,
+                "average_index_vs_overall": 92.873,
+                "interpretation_label": "low priority",
+                "metric_average": 35959.016393442624,
+                "metric_max": 170500,
+                "metric_median": 22300.0,
+                "metric_min": 6500,
+                "metric_share_pct": 42.49,
+                "metric_total": 6580500,
+                "missing_metric_count": 0,
+                "rank": 2,
+                "region": "Bangkok",
+                "row_share_pct": 45.75,
+                "rows": 183,
+                "segment_name": "Bangkok"
+              },
+              {
+                "attractiveness_score": 4,
+                "average_index_vs_overall": 114.6956,
+                "interpretation_label": "low priority",
+                "metric_average": 44408.42105263158,
+                "metric_max": 184300,
+                "metric_median": 29600.0,
+                "metric_min": 11600,
+                "metric_share_pct": 27.24,
+                "metric_total": 4218800,
+                "missing_metric_count": 0,
+                "rank": 1,
+                "region": "Central",
+                "row_share_pct": 23.75,
+                "rows": 95,
+                "segment_name": "Central"
+              },
+              {
+                "attractiveness_score": 3,
+                "average_index_vs_overall": 96.402,
+                "interpretation_label": "low priority",
+                "metric_average": 37325.39682539683,
+                "metric_max": 152500,
+                "metric_median": 22500.0,
+                "metric_min": 8600,
+                "metric_share_pct": 15.18,
+                "metric_total": 2351500,
+                "missing_metric_count": 0,
+                "rank": 3,
+                "region": "North",
+                "row_share_pct": 15.75,
+                "rows": 63,
+                "segment_name": "North"
+              },
+              {
+                "attractiveness_score": 3,
+                "average_index_vs_overall": 102.2854,
+                "interpretation_label": "low priority",
+                "metric_average": 39603.38983050847,
+                "metric_max": 159400,
+                "metric_median": 23100.0,
+                "metric_min": 10900,
+                "metric_share_pct": 15.09,
+                "metric_total": 2336600,
+                "missing_metric_count": 0,
+                "rank": 4,
+                "region": "South",
+                "row_share_pct": 14.75,
+                "rows": 59,
+                "segment_name": "South"
+              }
+            ],
+            "suggested_next_steps": [
+              "Prioritize the highest-scoring region segments for deeper validation against profitability and operational feasibility.",
+              "Investigate large underperforming region segments to identify whether mix, pricing, conversion, or service model explains lower annual_premium_thb.",
+              "Run a small A/B test or targeted campaign before scaling spend based on segment differences.",
+              "Improve data collection for segments flagged as insufficient sample or high-cardinality.",
+              "Validate segment profitability before treating high metric performance as strategic attractiveness.",
+              "Use attractive segments as candidates for hypothesis refinement and insight synthesis."
+            ],
+            "summary": "Segmentation compared annual_premium_thb across 4 region segment(s). The largest contributor is Bangkok, and the highest-performing segment above the minimum size threshold is Central.",
+            "title": "Segmentation Analysis: annual_premium_thb by region",
+            "warnings": []
+          },
+          "business_implications": [
+            "Interpretation: Regional average premium differences are a weak basis for pricing or expansion decisions on their own. Central's lead rests on a high tail, so price changes or sales targets based on the regional average could over-serve a few high-premium accounts.",
+            "Interpretation: Bangkok matters more for total premium volume (42.49% of metric_total) than for average premium per customer. Retention and volume levers there should be assessed on total contribution, not on average premium.",
+            "Interpretation: Before shifting resources toward Central, leadership should confirm that its higher average is not explained by segment, channel, tenure, or claims mix. Without that check, a Central-led strategy could rest on customer composition rather than regional performance.",
+            "Interpretation: Premium levels alone do not indicate profitability. The analysis does not include claims cost, acquisition cost, or margin, so premium ranking should not be treated as a value ranking."
+          ],
+          "data_limitations": [
+            "Sample: 400 usable rows, with no missing values and 0 duplicate rows. The smallest region has 59 rows (South), above the minimum segment size of 5, so no segment was excluded for sample size.",
+            "Period: The file has no detected date columns, so the period covered and any trend over time cannot be assessed.",
+            "Scope: The analysis is a region-only segmentation of annual_premium_thb. It does not control for segment, channel, tenure_months, or claims_last_year, so customer and channel mix may explain the differences.",
+            "Selection effects: The dataset is labelled synthetic (renewals_synthetic.csv), so results describe this file and may not reflect real market behaviour.",
+            "Correlation is not causation: The segmentation is descriptive and does not establish why Central's premium is higher.",
+            "Metric definition: Results rely on mean values that are sensitive to the Central tail (max 184300 THB). Median and distribution checks are needed before drawing conclusions.",
+            "Analysis warnings: None reported. The analysis itself notes that the attractiveness scores are heuristics, and that segments with large totals may look attractive only because they are large.",
+            "Labelling inconsistency: Central's attractiveness_score of 4 sits alongside an 'low priority' label, and the business_interpretation reports no clearly over- or under-indexing segment. These conflicting outputs reduce confidence in the scoring."
+          ],
+          "findings": [
+            "Data shows: Central has the highest metric_average at 44408.42105263158 THB (average_index_vs_overall 114.6956) across 95 rows, which is 23.75% of rows and 27.24% of metric_total.",
+            "Data shows: Central's metric_median is 29600 THB versus its mean of 44408.42105263158 THB, and its metric_max is 184300 THB. The mean-to-median gap suggests a high-premium tail drives much of the average.",
+            "Data shows: Bangkok is the largest segment with 183 rows (45.75% of rows) and metric_total 6580500 THB (42.49% of metric_total), but its metric_average of 35959.016393442624 THB is below the overall average (index 92.873). Its median of 22300 THB is the lowest of the four regions.",
+            "Data shows: South (metric_average 39603.38983050847 THB, index 102.2854, 59 rows) and North (metric_average 37325.39682539683 THB, index 96.402, 63 rows) sit close to the overall average, and their medians (23100 and 22500 THB) are close to Bangkok's.",
+            "Data shows: The top three segments hold 84.91% of the total metric (15487400 THB across 400 usable rows). The region averages are close together relative to the spread between min and max values.",
+            "Interpretation: Central's premium advantage looks concentrated in a subset of high-premium customers rather than a uniform shift across the region, but the file does not confirm this. The attractiveness score gives Central 4 and the others 3, yet every segment is labelled 'low priority', so the score should be read as directional only."
+          ],
+          "headline": "Central has the highest average annual premium at 44408.42105263158 THB, index 114.6956 against an overall average of 38718.5 THB, while Bangkok (45.75% of rows) averages 35959.016393442624 THB, index 92.873. The gap is visible in this file, but the analysis does not show whether it reflects customer mix or pricing.",
+          "recommended_next_analyses": [
+            "Mix-adjusted premium comparison by region: compare annual_premium_thb across regions within each segment and channel, and check tenure_months and claims_last_year by region. This tests whether Central's 114.6956 index survives after controlling for customer and channel mix. Data needed: segment, channel, tenure_months, claims_last_year, region, annual_premium_thb (all present in the current file).",
+            "Tail and distribution review for Central: examine the premium distribution, the top-end accounts (including the 184300 THB maximum), and the mean-to-median gap by region. This shows whether the Central lead depends on a small group. Data needed: row-level annual_premium_thb with customer_id and region (present in the current file).",
+            "Retention and value view by region: compare the renewed rate with annual_premium_thb and claims_last_year by region to link premium levels to retention. Profitability cannot be judged until claims cost, acquisition cost, and margin data are added. Data needed: renewed, region, annual_premium_thb, claims_last_year (present), plus claims cost and acquisition cost by customer (not in the file)."
+          ]
+        },
+        "key": "data_analyst",
+        "title": "Data Analysis"
+      }
+    ],
+    "issue_tree": null,
+    "key_business_objective": "Clarify the decision and identify the highest-value path forward.",
+    "kpi_driver_tree": [],
+    "market_customer_competitor_considerations": [
+      "Market / geography: Not specified",
+      "Customer segment: Not specified"
+    ],
+    "options_evaluation": null,
+    "problem_framing": null,
+    "root_cause": null,
+    "situation_context": [
+      "Business problem: Compare the average annual premium across regions in the uploaded data.",
+      "Geography: Not specified",
+      "Target customers: Not specified",
+      "Budget: Not specified",
+      "Constraints: Not specified"
+    ],
+    "stakeholder_lens": {
+      "CEO": [
+        "Strategic fit, growth upside, competitive timing, and decision clarity."
+      ],
+      "CFO": [
+        "Investment required, downside exposure, payback logic, and assumption sensitivity."
+      ],
+      "COO": [
+        "Operational feasibility, execution capacity, process change, and near-term risks."
+      ],
+      "Data Team": [
+        "Data availability, metric definitions, instrumentation gaps, and validation plan."
+      ]
+    },
+    "strategic_options": [],
+    "usage": {
+      "steps": [
+        {
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1455,
+          "cost_usd": 0.00016,
+          "input_tokens": 771,
+          "latency_seconds": 1.083,
+          "model": "claude-haiku-5-5",
+          "output_tokens": 137,
+          "step_key": "router",
+          "step_title": "Request Routing"
+        },
+        {
+          "cache_creation_input_tokens": 10103,
+          "cache_read_input_tokens": 0,
+          "cost_usd": 0.003285,
+          "input_tokens": 602,
+          "latency_seconds": 21.261,
+          "model": "claude-haiku-5-5",
+          "output_tokens": 3923,
+          "step_key": "data_analyst",
+          "step_title": "Data Analysis"
+        }
+      ]
+    }
+  }
+}

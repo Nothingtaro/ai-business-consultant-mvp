@@ -4,19 +4,15 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from core.orchestrator import V2_PROMPT_FILES
+from core.workflow import STEP_PROMPT_FILES
 
-REQUIRED_PROMPTS = (
-    "system.md",
-    "problem_framing.md",
-    "issue_tree.md",
-    "hypotheses.md",
-    "analytics_planner.md",
-    "analysis_plan.md",
-    "insight_synthesizer.md",
-    "financial_assumptions.md",
-    "executive_memo.md",
-    "deck_outline.md",
-    "critic.md",
+# Derived from core/workflow.py's STEP_PROMPT_FILES rather than hand-listed,
+# so an added or renamed workflow step can't silently go unchecked by startup
+# validation - see AUDIT_FINDINGS.md finding M3, which found this list missing
+# capacity_model.md and experiment_design.md after those steps were added.
+REQUIRED_PROMPTS = tuple(
+    f"{name}.md" for name in dict.fromkeys(("system", *STEP_PROMPT_FILES.values(), *V2_PROMPT_FILES))
 )
 
 

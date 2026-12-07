@@ -1,0 +1,1264 @@
+{
+  "name": "Board deck from findings",
+  "report": {
+    "action_plan": {
+      "next_30_days": [
+        "Confirm the decision owner and success criteria with the CEO, CFO, and Chief Customer Officer.",
+        "Pull churn by cohort, plan, tenure, and price exposure for the 6 months before and after March.",
+        "Size the actual price increase by segment and whether it applied to all customers or only renewals.",
+        "Diagnose the top three support ticket drivers by volume and root cause.",
+        "Establish the cost per win-back offer and 90-day retention of recovered accounts."
+      ],
+      "next_60_days": [
+        "Launch targeted retention offers for the highest-risk exposed segments with a capped budget.",
+        "Fix the top one or two support drivers identified in the first 30 days, such as billing clarity or onboarding.",
+        "Run a holdout or staggered test on any new offer to measure causal effect.",
+        "Review interim cohort results at the day 60 gate against the net churn target."
+      ],
+      "next_90_days": [
+        "Decide keep, modify, grandfather, or reverse for each segment using the net revenue comparison.",
+        "Confirm whether net churn is at or below 2.5% and support tickets per customer are trending toward baseline.",
+        "Document the pricing and retention measurement standard for future price changes.",
+        "Report net revenue impact, win-back economics, and support results to the board."
+      ],
+      "priority_actions": [
+        {
+          "action": "Build a cohort churn analysis separating price-exposed from non-exposed customers by segment, plan, and tenure, with a pre-March counterfactual.",
+          "addresses": "Unproven attribution of the churn increase to the March price change; this test decides whether to keep, modify, or reverse.",
+          "effort": "medium",
+          "impact": "high",
+          "owner": "Data Team lead with CFO sign-off",
+          "priority": "P1",
+          "success_metric": "Segment-level attribution of churn delivered and reviewed by the decision owner within 30 days",
+          "timing": "Within 30 days"
+        },
+        {
+          "action": "Diagnose the top three support ticket drivers by volume and root cause, linking each to churn where possible.",
+          "addresses": "Support tickets per customer roughly doubled; cause (billing, product, or onboarding friction) is undiagnosed and may be driving churn.",
+          "effort": "low",
+          "impact": "high",
+          "owner": "COO with Chief Customer Officer",
+          "priority": "P1",
+          "success_metric": "Ranked ticket driver list with churn linkage for each, agreed by the decision owner",
+          "timing": "Within 30 days"
+        },
+        {
+          "action": "Launch capped, targeted win-back and retention offers for the highest-risk price-exposed segments with holdout groups.",
+          "addresses": "Win-back recovers only about 20% of churned accounts and its cost and durability are unknown.",
+          "effort": "low",
+          "impact": "medium",
+          "owner": "Chief Customer Officer",
+          "priority": "P2",
+          "success_metric": "Recovery rate of at least 35% of churned accounts and at least 80% still active 90 days after recovery (proposed targets)",
+          "timing": "Within 60 days"
+        },
+        {
+          "action": "Fix the one or two highest-volume support drivers, such as billing clarity or onboarding gaps.",
+          "addresses": "Friction that may be adding cost and driving churn among customers who stayed.",
+          "effort": "medium",
+          "impact": "high",
+          "owner": "COO",
+          "priority": "P2",
+          "success_metric": "Support tickets per customer within 10% of pre-March baseline by the two-quarter mark",
+          "timing": "Within 60 to 90 days"
+        },
+        {
+          "action": "Set the reversal and grandfathering trigger rules with the CFO and decision owner before the day 60 gate.",
+          "addresses": "Need for a pre-agreed decision rule so the keep-or-reverse call is not made ad hoc under board pressure.",
+          "effort": "low",
+          "impact": "medium",
+          "owner": "CFO",
+          "priority": "P3",
+          "success_metric": "Written decision rules approved, including the 2.8% net churn trigger and segment-level reversal criteria",
+          "timing": "Within 60 days"
+        }
+      ]
+    },
+    "advisor_answer": null,
+    "analysis_plan": null,
+    "analytics_plan": null,
+    "assumption_register": [],
+    "business_input": {
+      "budget": "Not specified",
+      "constraints": "Not specified",
+      "economics": null,
+      "expected_output": "Not specified",
+      "geography": "Not specified",
+      "problem": "Turn these findings into a 10-slide board deck storyline: monthly churn rose from 2.0% to 3.5% after our March price increase; win-back offers recovered 20% of churned accounts; support tickets per customer doubled.",
+      "target_customers": "Not specified"
+    },
+    "capacity_model": null,
+    "consulting_work_automated": [
+      "Problem framing and decision-question sharpening",
+      "Issue tree and hypothesis tree generation",
+      "Analytics plan and data request drafting",
+      "Assumption-led KPI, driver, scenario, and sensitivity structure",
+      "Strategic option comparison and recommendation drafting",
+      "Executive memo, slide storyline, and partner-style critique"
+    ],
+    "critic": null,
+    "data_analysis_results": [],
+    "data_gaps": [
+      "Size of the price increase by plan and segment, and whether it applied to all customers or only new or renewing ones.",
+      "Churn by cohort, plan, and tenure before and after March; whether the increase is concentrated in specific segments.",
+      "Revenue per account and gross margin by plan, needed to compute net revenue impact of churn versus price gain.",
+      "Cost per win-back offer (discount, credits, or service cost) and the 90-day retention of recovered accounts.",
+      "Root causes of support ticket growth (billing confusion, feature changes, service outages, or onboarding gaps) and whether they are linked to the price change.",
+      "Competitor price moves and customer alternatives during the same period, to rule out external causes.",
+      "Whether the price change was tested or rolled out to all customers at once, which determines how much causal confidence the data can give."
+    ],
+    "data_insight": null,
+    "data_profile": null,
+    "data_request_list": [],
+    "decision_roadmap": [
+      "Day 0 to 30 gate: confirm owner, success criteria, and data; complete cohort attribution and support driver diagnosis. Decide whether attribution supports keeping the price with targeted fixes or points to segment-level reversal.",
+      "Day 30 to 60 gate: launch targeted offers and first support fixes with holdouts; review net churn against 2.8% trigger and win-back economics. Escalate segment reversal or grandfathering if price exposure is confirmed as the main driver.",
+      "Day 60 to 90 gate: confirm net churn trend toward 2.5%, support tickets trending to baseline, and net revenue positive versus counterfactual; finalize keep, modify, grandfather, or reverse per segment.",
+      "Two-quarter checkpoint: confirm churn toward 2.0% to 2.5% and support within 10% of baseline; report to board with the measurement standard for future price changes."
+    ],
+    "deck_outline": {
+      "decisions_requested": [
+        "Approve the modify-and-test path: hold the headline price and reject full reversal for now",
+        "Approve the 30-day cohort churn analysis and support driver diagnosis with named owners",
+        "Approve a capped targeted win-back budget with holdout groups, sized by the CFO",
+        "Approve the 2.8% net churn trigger and segment-level reversal criteria for the day 90 decision"
+      ],
+      "governing_thought": "Keep the March price increase at headline level, fix support friction, and test segment-level reversal triggers, because net churn is about 2.8% and price causation is not yet proven.",
+      "slides": [
+        {
+          "action_title": "Keep the March price rise, fix support friction, and set churn reversal triggers",
+          "core_message": "A first-pass, assumption-led recommendation on the March price increase, requiring executive review and data validation before board sign-off.",
+          "key_bullets": [
+            "Decision: keep, modify, or reverse the March price increase",
+            "Status: first-pass, assumption-led, needs data validation"
+          ],
+          "pyramid_role": "Governing thought",
+          "slide_id": "cover",
+          "slide_number": 1,
+          "so_what": "Approve a modify-and-test path now rather than a full reversal or an unchanged status quo.",
+          "source_note": "Provided business context; assumption-led first-pass work, not validated against data",
+          "suggested_visual": "Title slide with decision question, date, and a draft-status label",
+          "title": "Cover: March price increase decision"
+        },
+        {
+          "action_title": "Price rise lifted churn to 3.5%; win-backs leave net loss near 2.8%",
+          "core_message": "Situation: stable pricing and churn near 2.0%. Complication: churn rose to 3.5%, tickets doubled, and win-backs recover only 20%. Resolution: modify and test, not reverse outright.",
+          "key_bullets": [
+            "Situation: monthly churn about 2.0% before March",
+            "Complication: churn 3.5%, net loss about 2.8% after win-backs, tickets per customer doubled",
+            "Resolution: hold headline price, fund support fixes, test segments within 30 days"
+          ],
+          "pyramid_role": "Summary of governing thought",
+          "slide_id": "executive_summary",
+          "slide_number": 2,
+          "so_what": "Treat the price change as a retention problem to fix, not a settled reason to reverse.",
+          "source_note": "Provided business figures: churn 2.0% to 3.5%, 20% win-back recovery; net figure computed; assumption-led",
+          "suggested_visual": "Three-column SCQ summary with key numbers",
+          "title": "Executive summary"
+        },
+        {
+          "action_title": "The board must decide: keep, modify, or reverse the March increase",
+          "core_message": "The decision is whether to keep, modify, or reverse the March increase, bounded by a two-quarter horizon and explicit churn and revenue criteria.",
+          "key_bullets": [
+            "Owner assumed: CEO with CFO and Chief Customer Officer, to confirm",
+            "Success: churn at or below 2.5% within two quarters; net revenue positive versus counterfactual",
+            "Out of scope: full tier redesign, acquisition spend, long-term valuation"
+          ],
+          "pyramid_role": "Situation and question (SCQ)",
+          "slide_id": "decision_context",
+          "slide_number": 3,
+          "so_what": "Confirm the decision owner and success criteria before analysis starts to avoid rework.",
+          "source_note": "Scope and success criteria proposed by the team; owner assumed, to confirm",
+          "suggested_visual": "Decision question box with scope in and out list and success criteria",
+          "title": "Decision context"
+        },
+        {
+          "action_title": "Three MECE branches test whether price, friction, or other causes drive churn",
+          "core_message": "Churn increase splits into price-driven exposure, service friction, and external or other causes, which together cover the observed change.",
+          "key_bullets": [
+            "Price: exposure by segment, size of increase, value perception",
+            "Friction: ticket drivers, billing clarity, onboarding and product issues",
+            "External and other: competitors, seasonality, concurrent product changes"
+          ],
+          "pyramid_role": "Structure of supporting arguments",
+          "slide_id": "issue_tree",
+          "slide_number": 4,
+          "so_what": "Use these three branches to assign analysis owners and keep workstreams from overlapping.",
+          "source_note": "Team structuring of the problem; no data uploaded; assumption-led",
+          "suggested_visual": "Left-to-right issue tree with three branches and sub-questions",
+          "title": "Issue tree"
+        },
+        {
+          "action_title": "Three hypotheses must hold for modification to beat full reversal",
+          "core_message": "Modification wins only if price drives churn in specific segments, support friction is a separate driver, and targeted offers recover accounts profitably.",
+          "key_bullets": [
+            "H1: churn concentrates in price-exposed, value-sensitive segments",
+            "H2: support friction adds churn beyond price, and is fixable at lower cost than discounting",
+            "H3: targeted win-backs recover accounts at a cost below their lifetime value"
+          ],
+          "pyramid_role": "What must be true",
+          "slide_id": "hypotheses",
+          "slide_number": 5,
+          "so_what": "Test these hypotheses first; if any fails, revisit the keep or reverse call at the day 60 gate.",
+          "source_note": "Hypotheses from first-pass reasoning; not tested; assumption-led",
+          "suggested_visual": "Hypothesis table with evidence needed and test method per row",
+          "title": "Hypotheses"
+        },
+        {
+          "action_title": "No uploaded data yet: attribution to the March price rise remains unproven",
+          "core_message": "Current evidence shows timing correlation only. Seasonality, competitor moves, and product changes are untested, and win-back cost is unknown.",
+          "key_bullets": [
+            "In hand: churn 2.0% to 3.5%, 20% win-back recovery, tickets per customer doubled",
+            "Missing: churn by cohort, plan, and tenure; price size by segment; win-back cost and 90-day retention",
+            "Untested: competitor moves, seasonality, rollout timing as a natural test"
+          ],
+          "pyramid_role": "Evidence supporting arguments",
+          "slide_id": "evidence_status",
+          "slide_number": 6,
+          "so_what": "Do not reverse the price on current evidence; commission the cohort data pull this month.",
+          "source_note": "Provided summary figures only; no uploaded dataset; assumption-led, not validated",
+          "suggested_visual": "Two-column table: evidence in hand versus evidence still missing, with owner",
+          "title": "Evidence status"
+        },
+        {
+          "action_title": "Net revenue hinges on net churn, price uplift, and support cost per customer",
+          "core_message": "Net revenue equals customers times revenue per account, reduced by net churn, adjusted for price uplift, and reduced by support and win-back cost.",
+          "key_bullets": [
+            "Net churn: gross churn 3.5% less 20% win-back, about 2.8%",
+            "Price uplift: size by segment, still to be sized",
+            "Cost drivers: support cost per ticket and win-back cost per recovered account, not yet known"
+          ],
+          "pyramid_role": "KPI and value drivers",
+          "slide_id": "driver_tree",
+          "slide_number": 7,
+          "so_what": "Track these three drivers weekly; they are the metrics the board should see.",
+          "source_note": "Model structure from team logic; driver values are placeholders, assumption-led",
+          "suggested_visual": "Driver tree diagram with net revenue at the root and three levels beneath",
+          "title": "Driver tree"
+        },
+        {
+          "action_title": "A price uplift of about 1% breaks even against 0.8 points of extra net churn",
+          "core_message": "On placeholder inputs, extra net churn of about 0.8 points per month is roughly offset by a price uplift of about 1%, so the decision turns on real segment data.",
+          "key_bullets": [
+            "Placeholder base: about 200 accounts lost at 2.0%, about 280 net at 3.5% with win-back",
+            "Break-even: about 1% price uplift on the retained base, assumption-led",
+            "Annualized: base loss moves from about 22% to about 35% (computed from stated rates)"
+          ],
+          "pyramid_role": "Quantified support for recommendation",
+          "slide_id": "financials",
+          "slide_number": 8,
+          "so_what": "Ask finance to replace placeholders with actual price, revenue, and margin data before the day 30 gate.",
+          "source_note": "Illustrative placeholders (10,000 customers, 100 per month); break-even computed; assumption-led, not validated",
+          "suggested_visual": "Scenario table: reversal, modify, grandfather, with break-even line",
+          "title": "Financials"
+        },
+        {
+          "action_title": "Modify-and-test beats full reversal, which forfeits price gain before attribution is proven",
+          "core_message": "Three options compared: keep with targeted fixes (recommended), full reversal, and grandfathering. Do-nothing is the baseline and carries the highest churn risk.",
+          "key_bullets": [
+            "Do nothing: churn stays near 3.5%, tickets stay high; baseline, not recommended",
+            "Keep and add targeted retention: medium confidence, moderate investment, recommended",
+            "Full reversal: low confidence, gives up price gain, does not fix support friction",
+            "Grandfather existing base: low confidence, complex billing, fallback for exposed segments"
+          ],
+          "pyramid_role": "Alternatives and trade-offs",
+          "slide_id": "options",
+          "slide_number": 9,
+          "so_what": "Reject full reversal now; keep grandfathering as a segment-level fallback if exposure is confirmed.",
+          "source_note": "Qualitative option comparison from the memo; no weighted scoring computed; assumption-led",
+          "suggested_visual": "Option comparison table with upside, downside, investment, and confidence",
+          "title": "Options"
+        },
+        {
+          "action_title": "Hold the headline price, fund support fixes, and cap targeted win-back offers",
+          "core_message": "Keep the headline price, fix the top friction drivers, run capped win-backs with holdouts, and reverse or grandfather specific segments only if cohort data confirms price is the driver.",
+          "key_bullets": [
+            "Keep the headline price; no blanket reversal",
+            "Fix the top one or two support drivers within 60 to 90 days",
+            "Cap win-back budget; target recovery at 35% and 80% still active at 90 days (proposed)",
+            "Trigger segment reversal if net churn stays above 2.8% at day 90"
+          ],
+          "pyramid_role": "Governing recommendation",
+          "slide_id": "recommendation",
+          "slide_number": 10,
+          "so_what": "Approve the modify path now and set the 2.8% net churn trigger for segment-level reversal.",
+          "source_note": "Recommendation from executive memo; rests on assumption-led financials and unvalidated attribution",
+          "suggested_visual": "Three-part action stack: keep, fix, test, with owner and metric per row",
+          "title": "Recommendation"
+        },
+        {
+          "action_title": "Five risks could break the plan; a 30-day cohort test addresses the largest",
+          "core_message": "Five risks could break the recommendation: wrong attribution, costly win-backs, slow support fixes, weak signalling, and incomplete data. Each has a named control.",
+          "key_bullets": [
+            "Wrong attribution: cohort test with pre-March counterfactual within 30 days",
+            "Win-back cost erodes gain: cap budget, track cost per recovered account",
+            "Support fixes slow: diagnose top three drivers in 30 days, track tickets weekly",
+            "Reversal signals weakness: frame changes as targeted clarification, agree triggers in advance",
+            "Incomplete data: prioritize finance and data pull; treat figures as assumptions"
+          ],
+          "pyramid_role": "Risks and controls",
+          "slide_id": "risks",
+          "slide_number": 11,
+          "so_what": "Fund the cohort analysis first; it protects against the costliest error, reversing the wrong thing.",
+          "source_note": "Risk register from executive memo; mitigations proposed; assumption-led",
+          "suggested_visual": "Risk table with likelihood, impact, control, and owner",
+          "title": "Risks"
+        },
+        {
+          "action_title": "Diagnose drivers and launch cohort test within 30 days, fund fixes by day 60",
+          "core_message": "Priority one is the cohort churn analysis and support driver diagnosis within 30 days. Targeted offers and fixes follow by day 60, with the keep or reverse decision at day 90.",
+          "key_bullets": [
+            "P1 by day 30: cohort churn attribution (Data Team with CFO sign-off)",
+            "P1 by day 30: top three support ticket drivers ranked (COO with Chief Customer Officer)",
+            "P2 by day 60: capped targeted offers with holdouts; top support fix started",
+            "P3 by day 60: reversal and grandfathering trigger rules set (CFO)",
+            "Day 90: keep, modify, grandfather, or reverse per segment; report to board"
+          ],
+          "pyramid_role": "Execution plan",
+          "slide_id": "roadmap",
+          "slide_number": 12,
+          "so_what": "Name the owners this week; the day 30 gate depends on cohort and ticket data arriving on time.",
+          "source_note": "Priority actions from executive memo; timing proposed; owners to confirm",
+          "suggested_visual": "Gantt-style 30/60/90 roadmap with gates and owners",
+          "title": "Roadmap"
+        },
+        {
+          "action_title": "Board approves modify-and-test now, with reversal triggers reviewed at day 90",
+          "core_message": "The board is asked to approve the modify-and-test path, the 30-day cohort analysis, the capped win-back budget, and the reversal trigger rule.",
+          "key_bullets": [
+            "Approve keep-and-modify path; no blanket reversal now",
+            "Approve cohort analysis and support diagnosis within 30 days",
+            "Approve capped win-back budget with holdouts; size to be confirmed by CFO",
+            "Approve 2.8% net churn trigger for segment-level reversal at day 90"
+          ],
+          "pyramid_role": "Decisions requested",
+          "slide_id": "takeaways",
+          "slide_number": 13,
+          "so_what": "Approve the four decisions below today so the 30-day clock starts this week.",
+          "source_note": "Decisions derived from recommendation; assumption-led, subject to executive review and data validation",
+          "suggested_visual": "Decision checklist with approve, owner, and date columns",
+          "title": "Takeaways"
+        }
+      ],
+      "supporting_arguments": [
+        "Net churn is about 2.8% after win-backs, a real but unquantified revenue loss that must be sized before any reversal",
+        "On placeholder inputs, a price uplift of about 1% offsets the extra churn, so full reversal would likely forfeit gain without proof of cause",
+        "Support tickets per customer doubled, pointing to friction that is cheaper and more durable to fix than discounting",
+        "Attribution is unproven, so a 30-day cohort test and pre-agreed triggers keep the decision reversible"
+      ]
+    },
+    "evidence_register": [],
+    "execution_plan": {
+      "decision": {
+        "archetype": "pricing",
+        "capabilities": [],
+        "complexity": "medium",
+        "confidence": "high",
+        "expected_output": "deck_or_report",
+        "intent": "report_design",
+        "is_diagnostic": false,
+        "needs_economics": false,
+        "rationale": "You want a 10-slide board deck storyline built from findings you already have, so this is a report-design task. No new analysis or dataset is needed, and the pricing archetype fits the March price increase and its churn effects."
+      },
+      "layers": [
+        [
+          "problem_framing"
+        ],
+        [
+          "executive_memo"
+        ],
+        [
+          "deck_outline"
+        ]
+      ],
+      "mode": "selective",
+      "notes": [],
+      "source": "router",
+      "steps": [
+        "problem_framing",
+        "executive_memo",
+        "deck_outline"
+      ]
+    },
+    "executive_memo": {
+      "decision_roadmap": [
+        "Day 0 to 30 gate: confirm owner, success criteria, and data; complete cohort attribution and support driver diagnosis. Decide whether attribution supports keeping the price with targeted fixes or points to segment-level reversal.",
+        "Day 30 to 60 gate: launch targeted offers and first support fixes with holdouts; review net churn against 2.8% trigger and win-back economics. Escalate segment reversal or grandfathering if price exposure is confirmed as the main driver.",
+        "Day 60 to 90 gate: confirm net churn trend toward 2.5%, support tickets trending to baseline, and net revenue positive versus counterfactual; finalize keep, modify, grandfather, or reverse per segment.",
+        "Two-quarter checkpoint: confirm churn toward 2.0% to 2.5% and support within 10% of baseline; report to board with the measurement standard for future price changes."
+      ],
+      "expected_impact": [
+        "Financial: protect most of the price-driven revenue gain while reducing net churn from about 2.8% toward 2.5% or below within two quarters (assumption-led target, to validate).",
+        "Customer: lower churn in high-value and at-risk cohorts; fewer support contacts per customer, targeting a return to within 10% of the pre-March baseline within two quarters.",
+        "Operational: support ticket root causes identified and the top three drivers addressed within 60 days; win-back offers measured on cost per recovered account and 90-day retention.",
+        "Strategic: a clear, evidence-based pricing rule for future changes, and a cohort measurement capability that makes later price moves testable rather than one-off rollouts."
+      ],
+      "financial_implications": "All figures are assumption-led and illustrative, not from uploaded data. Assume 10,000 customers and an average revenue per account of 100 per month (placeholders to replace with actual figures). At 2.0% churn, about 200 accounts are lost per month; at 3.5%, about 350. With a 20% win-back, net loss is about 280 per month, so about 80 additional accounts are lost each month versus the pre-change baseline, compounding over time. A 10% headline increase on the retained base would be far larger than this churn cost, which is why the decision turns on the real size of the increase, the revenue-weighted churn by segment, and lifetime value rather than headline churn alone. Annualized, churn moves from about 22% to about 35% of the base lost per year (computed from the stated monthly rates). Win-back cost is unknown and could erode the gain if discounts are large. Support cost per ticket is not provided and must be sized before the support program is funded. Treat every number here as a placeholder until the price size by segment, revenue per account, gross margin, and cohort churn are supplied.",
+      "market_customer_competitor_considerations": [
+        "Competitor price moves and customer alternatives during March to May have not been provided; they must be checked before attributing churn to price.",
+        "Price sensitivity likely differs by segment. Value-sensitive, low-usage customers are more likely to churn than heavy users, but this is a hypothesis to test, not a finding.",
+        "Customers who churned after a price rise may be more likely to return if the pricing is clarified or grandfathered, but the 20% win-back rate suggests most have moved on.",
+        "Rising support contacts may signal that customers do not understand what they are paying for, which can damage trust and referral even among retained customers.",
+        "Any public or partner-facing price change would be visible to competitors; a reversal or sudden exception could signal weakness in the market."
+      ],
+      "next_30_days": [
+        "Confirm the decision owner and success criteria with the CEO, CFO, and Chief Customer Officer.",
+        "Pull churn by cohort, plan, tenure, and price exposure for the 6 months before and after March.",
+        "Size the actual price increase by segment and whether it applied to all customers or only renewals.",
+        "Diagnose the top three support ticket drivers by volume and root cause.",
+        "Establish the cost per win-back offer and 90-day retention of recovered accounts."
+      ],
+      "next_60_days": [
+        "Launch targeted retention offers for the highest-risk exposed segments with a capped budget.",
+        "Fix the top one or two support drivers identified in the first 30 days, such as billing clarity or onboarding.",
+        "Run a holdout or staggered test on any new offer to measure causal effect.",
+        "Review interim cohort results at the day 60 gate against the net churn target."
+      ],
+      "next_90_days": [
+        "Decide keep, modify, grandfather, or reverse for each segment using the net revenue comparison.",
+        "Confirm whether net churn is at or below 2.5% and support tickets per customer are trending toward baseline.",
+        "Document the pricing and retention measurement standard for future price changes.",
+        "Report net revenue impact, win-back economics, and support results to the board."
+      ],
+      "priority_actions": [
+        {
+          "action": "Build a cohort churn analysis separating price-exposed from non-exposed customers by segment, plan, and tenure, with a pre-March counterfactual.",
+          "addresses": "Unproven attribution of the churn increase to the March price change; this test decides whether to keep, modify, or reverse.",
+          "effort": "medium",
+          "impact": "high",
+          "owner": "Data Team lead with CFO sign-off",
+          "priority": "P1",
+          "success_metric": "Segment-level attribution of churn delivered and reviewed by the decision owner within 30 days",
+          "timing": "Within 30 days"
+        },
+        {
+          "action": "Diagnose the top three support ticket drivers by volume and root cause, linking each to churn where possible.",
+          "addresses": "Support tickets per customer roughly doubled; cause (billing, product, or onboarding friction) is undiagnosed and may be driving churn.",
+          "effort": "low",
+          "impact": "high",
+          "owner": "COO with Chief Customer Officer",
+          "priority": "P1",
+          "success_metric": "Ranked ticket driver list with churn linkage for each, agreed by the decision owner",
+          "timing": "Within 30 days"
+        },
+        {
+          "action": "Launch capped, targeted win-back and retention offers for the highest-risk price-exposed segments with holdout groups.",
+          "addresses": "Win-back recovers only about 20% of churned accounts and its cost and durability are unknown.",
+          "effort": "low",
+          "impact": "medium",
+          "owner": "Chief Customer Officer",
+          "priority": "P2",
+          "success_metric": "Recovery rate of at least 35% of churned accounts and at least 80% still active 90 days after recovery (proposed targets)",
+          "timing": "Within 60 days"
+        },
+        {
+          "action": "Fix the one or two highest-volume support drivers, such as billing clarity or onboarding gaps.",
+          "addresses": "Friction that may be adding cost and driving churn among customers who stayed.",
+          "effort": "medium",
+          "impact": "high",
+          "owner": "COO",
+          "priority": "P2",
+          "success_metric": "Support tickets per customer within 10% of pre-March baseline by the two-quarter mark",
+          "timing": "Within 60 to 90 days"
+        },
+        {
+          "action": "Set the reversal and grandfathering trigger rules with the CFO and decision owner before the day 60 gate.",
+          "addresses": "Need for a pre-agreed decision rule so the keep-or-reverse call is not made ad hoc under board pressure.",
+          "effort": "low",
+          "impact": "medium",
+          "owner": "CFO",
+          "priority": "P3",
+          "success_metric": "Written decision rules approved, including the 2.8% net churn trigger and segment-level reversal criteria",
+          "timing": "Within 60 days"
+        }
+      ],
+      "rationale": [
+        "Churn rose from about 2.0% to 3.5% per month, but win-back offers recover about 20% of churned accounts, so net monthly churn is roughly 2.8%. On a first-pass steady-state view, the price uplift only needs to be about 1% to break even on monthly recurring revenue, so a full reversal would likely give up a net revenue gain without proof that the churn is caused by price.",
+        "Attribution is unproven. The timing lines up with March, but seasonality, competitor moves, and product or billing changes are not yet ruled out. Reversing the whole price increase on this evidence risks fixing the wrong problem.",
+        "Support tickets per customer roughly doubled, which points to friction (billing confusion, unclear value, or onboarding gaps) that may be driving some of the churn. Fixing friction is usually cheaper and more durable than discounting to win accounts back.",
+        "Win-back offers recover only about 20% of churned accounts, and their cost and 90-day retention are unknown. Relying on them as the main lever is weak; they should be targeted and measured, not scaled by default.",
+        "A modify-and-test path keeps the decision reversible. Cohort analysis within 30 days will show whether churn sits in price-exposed segments, which is the evidence needed to decide whether to reverse, grandfather, or keep the increase."
+      ],
+      "recommendation": "Modify rather than fully reverse the March price increase: keep the headline price, add targeted retention offers for the most price-exposed segments, and fund support fixes now, with a pre-agreed trigger to reverse the increase for specific segments if churn does not fall below 2.8% net of win-back by day 90.",
+      "risks_and_mitigations": [
+        {
+          "mitigation": "Run cohort analysis by segment, plan, tenure, and exposure within 30 days; compare against a pre-change counterfactual and any control group.",
+          "risk": "Attribution is wrong: churn is driven by seasonality, competitors, or a product change rather than the price increase.",
+          "why_it_matters": "Acting on the wrong cause could waste retention spend and reverse a pricing gain that was never at fault."
+        },
+        {
+          "mitigation": "Cap offer budgets, track cost per recovered account and 90-day retention, and target offers only to segments where recovery is most likely.",
+          "risk": "Win-back offers are expensive and recover few accounts, so the net effect is small or negative.",
+          "why_it_matters": "Discounts can erode the price gain without restoring lasting revenue; a 20% recovery is weak without 90-day retention data."
+        },
+        {
+          "mitigation": "Diagnose the top three ticket drivers in the first 30 days, fix the cheapest high-volume causes first, and track tickets per customer weekly.",
+          "risk": "Support fixes are slower or costlier than expected, so friction continues to drive churn.",
+          "why_it_matters": "Support volume doubling is an early signal of customer effort; if it persists, churn will stay elevated even with the price held."
+        },
+        {
+          "mitigation": "Frame any change as a targeted clarification or retention program rather than a reversal, and agree the trigger rules in advance.",
+          "risk": "Reversal or exceptions signal weakness to customers and competitors.",
+          "why_it_matters": "Frequent changes can erode trust and pricing power beyond this decision."
+        },
+        {
+          "mitigation": "Treat all figures as assumptions until validated; prioritize a data request to finance and the data team within the first 30 days.",
+          "risk": "Underlying data is incomplete (price size by segment, revenue per account, margin, support cost), so the financial view is unreliable.",
+          "why_it_matters": "The net revenue comparison drives the keep-or-reverse decision; wrong inputs could reverse the recommendation."
+        }
+      ],
+      "stakeholder_lens": [
+        {
+          "considerations": [
+            "Wants a clear answer on whether the price increase was a mistake and what to tell the board.",
+            "Needs the reversal trigger and timeline to avoid a drawn-out debate.",
+            "Will weigh brand trust and signalling against revenue gain."
+          ],
+          "stakeholder": "CEO"
+        },
+        {
+          "considerations": [
+            "Needs net revenue after churn, win-back cost, and support cost, not headline price gain.",
+            "Will want the breakeven and lifetime value logic validated before accepting the net view.",
+            "Will want capped budgets and a clear cost per recovered account."
+          ],
+          "stakeholder": "CFO"
+        },
+        {
+          "considerations": [
+            "Owns the support driver fixes and needs ticket root causes diagnosed quickly.",
+            "Will ask which fixes can be delivered within existing capacity.",
+            "Needs clarity on billing or product changes that touch operations."
+          ],
+          "stakeholder": "COO"
+        },
+        {
+          "considerations": [
+            "Needs cohort data by plan, tenure, and price exposure, and confirmation of whether rollout was staggered.",
+            "Will flag that causal confidence is limited without a holdout or pre-change counterfactual.",
+            "Needs clean definitions of churn, win-back, and recovered-account retention before analysis begins."
+          ],
+          "stakeholder": "Data Team"
+        }
+      ],
+      "strategic_options": [
+        {
+          "confidence_level": "Medium",
+          "decision_implication": "Commits to funding support fixes and cohort measurement now; sets explicit reversal triggers so the decision can change without a full reset.",
+          "description": "Hold the headline price. Launch targeted offers for the highest-risk price-exposed segments, fund the top support-driver fixes, and measure everything by cohort.",
+          "downside": "If churn is mainly price-driven in value-sensitive segments, targeted offers may not close the gap and the decision will need to be revisited at the day 60 and 90 gates.",
+          "expected_impact": "Net churn toward 2.5% within two quarters (assumption-led); most of the price gain retained; support tickets per customer back within 10% of baseline.",
+          "investment_required": "Moderate: cohort analytics, support root-cause work, and a capped budget for targeted offers (amount to size once win-back cost is known).",
+          "option": "Keep the price increase and add targeted retention (recommended)",
+          "upside": "Preserves most of the price gain and fixes the friction that may be causing churn. Lowest regret if churn is driven by support problems rather than price itself."
+        },
+        {
+          "confidence_level": "Low",
+          "decision_implication": "Only justified if cohort analysis shows price is the dominant driver across most segments and the net revenue gain is negative after win-back costs.",
+          "description": "Return all customers to pre-March pricing and communicate the change as a response to customer feedback.",
+          "downside": "Gives up the full price gain on the retained base; if churn is driven by support or billing friction, reversal will not fix it. Reversing also sets a precedent that weakens future pricing decisions.",
+          "expected_impact": "Churn may fall toward the 2.0% baseline if price is the sole cause, but net revenue would likely decline versus the current state (assumption-led).",
+          "investment_required": "Low direct cost, but high opportunity cost and potential billing and communication effort.",
+          "option": "Full reversal of the March price increase",
+          "upside": "Fastest route to lower churn if price is the main driver. Simple to explain and may improve sentiment quickly."
+        },
+        {
+          "confidence_level": "Low",
+          "decision_implication": "Suitable if cohort analysis shows the churn is concentrated in existing customers facing a large increase at renewal; requires a clear billing and communication plan.",
+          "description": "Keep existing customers on their prior prices and apply the new price to new sign-ups and renewals from a set date.",
+          "downside": "Forgoes revenue on the existing base, creates price fairness and complexity issues, and may still not address support-driven churn.",
+          "expected_impact": "Churn reduction among grandfathered cohorts is likely; revenue gain is smaller than the full increase (assumption-led, to size once plan-level data is available).",
+          "investment_required": "Moderate: billing configuration, customer communication, and tracking of two price cohorts.",
+          "option": "Grandfather the existing base and apply the increase to new customers only",
+          "upside": "Protects the at-risk installed base while preserving price on new customers; may reduce churn among the most price-sensitive existing customers quickly."
+        }
+      ]
+    },
+    "expected_impact": [
+      "Financial: protect most of the price-driven revenue gain while reducing net churn from about 2.8% toward 2.5% or below within two quarters (assumption-led target, to validate).",
+      "Customer: lower churn in high-value and at-risk cohorts; fewer support contacts per customer, targeting a return to within 10% of the pre-March baseline within two quarters.",
+      "Operational: support ticket root causes identified and the top three drivers addressed within 60 days; win-back offers measured on cost per recovered account and 90-day retention.",
+      "Strategic: a clear, evidence-based pricing rule for future changes, and a cohort measurement capability that makes later price moves testable rather than one-off rollouts.",
+      "Financial implication: All figures are assumption-led and illustrative, not from uploaded data. Assume 10,000 customers and an average revenue per account of 100 per month (placeholders to replace with actual figures). At 2.0% churn, about 200 accounts are lost per month; at 3.5%, about 350. With a 20% win-back, net loss is about 280 per month, so about 80 additional accounts are lost each month versus the pre-change baseline, compounding over time. A 10% headline increase on the retained base would be far larger than this churn cost, which is why the decision turns on the real size of the increase, the revenue-weighted churn by segment, and lifetime value rather than headline churn alone. Annualized, churn moves from about 22% to about 35% of the base lost per year (computed from the stated monthly rates). Win-back cost is unknown and could erode the gain if discounts are large. Support cost per ticket is not provided and must be sized before the support program is funded. Treat every number here as a placeholder until the price size by segment, revenue per account, gross margin, and cohort churn are supplied."
+    ],
+    "experiment_design": null,
+    "financial_assumptions": null,
+    "financial_model": null,
+    "human_judgment_needed": [
+      "Validate market, customer, operational, and financial facts with real data.",
+      "Challenge assumptions, confidence levels, and risks before committing resources.",
+      "Apply executive judgment on timing, organizational appetite, politics, and tradeoffs.",
+      "Approve the final recommendation and accountability for execution."
+    ],
+    "hypotheses": null,
+    "insight_synthesis": null,
+    "intermediate_results": [
+      {
+        "content": "```json\n{\n  \"decision_question\": \"Should we keep, modify, or partially reverse the March price increase, and if we keep it, what retention and support fixes must be funded to bring monthly churn back toward 2.0% within two quarters?\",\n  \"scq\": {\n    \"situation\": \"The business raised prices in March. Before the change, monthly churn was about 2.0%. Win-back offers are an established retention lever. Support volume per customer was stable before the change. All figures are from the provided business context, not uploaded data.\",\n    \"complication\": \"Monthly churn rose from 2.0% to 3.5%, a 1.5-point increase. Assuming a constant rate, that implies roughly 35% of the base lost per year versus about 22% at 2.0% (computed from the stated rates). Win-back offers recovered about 20% of churned accounts, which means most churn was not recovered, and win-back offers carry a cost. Support tickets per customer doubled, which signals friction that adds cost and may be driving churn. The price gain may already be offset by lost revenue.\",\n    \"question\": \"Which combination of pricing, retention, and service actions maximizes net revenue and customer value over the next two quarters, and what is the decision rule for reversing or modifying the price increase?\"\n  },\n  \"context_summary\": [\n    \"Provided context (assumption-led, no uploaded data): monthly churn rose from 2.0% to 3.5% after the March price increase.\",\n    \"Win-back offers recovered about 20% of churned accounts; the recovery rate after 90 days and the cost per recovered account are unknown.\",\n    \"Support tickets per customer roughly doubled since the change; cause (price confusion, product issues, or billing friction) is not yet diagnosed.\",\n    \"The board storyline deliverable (10 slides) should follow this framing once the decision owner and success criteria are confirmed.\",\n    \"Attribution to the price change is a hypothesis: the timing correlates with March, but seasonality, competitor moves, and product changes are not yet ruled out.\"\n  ],\n  \"success_criteria\": [\n    \"Monthly churn returns to 2.5% or below within two quarters, with a path to 2.0% (target is a proposed assumption to confirm with the decision owner).\",\n    \"Net revenue impact of the March price change, after churned revenue and win-back costs, is positive versus a pre-change counterfactual, measured on a monthly cohort basis.\",\n    \"Win-back recovery rate is at least 35% of churned accounts, and at least 80% of recovered accounts remain active 90 days after recovery (proposed targets).\",\n    \"Support tickets per customer return to within 10% of the pre-March baseline within two quarters.\",\n    \"Segment-level churn is attributed to price exposure versus other drivers using cohort analysis, with a clear result in 30 days.\",\n    \"Decision on keep, modify, or reverse is made within 30 days, with a stage-gate review at 60 and 90 days.\"\n  ],\n  \"key_unknowns\": [\n    \"Size of the price increase by plan and segment, and whether it applied to all customers or only new or renewing ones.\",\n    \"Churn by cohort, plan, and tenure before and after March; whether the increase is concentrated in specific segments.\",\n    \"Revenue per account and gross margin by plan, needed to compute net revenue impact of churn versus price gain.\",\n    \"Cost per win-back offer (discount, credits, or service cost) and the 90-day retention of recovered accounts.\",\n    \"Root causes of support ticket growth (billing confusion, feature changes, service outages, or onboarding gaps) and whether they are linked to the price change.\",\n    \"Competitor price moves and customer alternatives during the same period, to rule out external causes.\",\n    \"Whether the price change was tested or rolled out to all customers at once, which determines how much causal confidence the data can give.\"\n  ],\n  \"scope\": {\n    \"decision_owner\": \"CEO with CFO and Chief Customer Officer (assumed; to confirm with the business)\",\n    \"in_scope\": [\n      \"Keep, modify, or reverse decision on the March price increase\",\n      \"Retention levers: win-back offers, grandfathering, and targeted discounts for at-risk segments\",\n      \"Support ticket reduction actions linked to churn drivers\",\n      \"Board-level financial impact: revenue, churn, and win-back cost\",\n      \"Measurement design and stage gates for the decision\"\n    ],\n    \"out_of_scope\": [\n      \"Full pricing strategy redesign or new tier architecture (separate workstream)\",\n      \"Product roadmap changes unrelated to churn or support drivers\",\n      \"Marketing acquisition spend and channel mix\",\n      \"Long-term valuation or fundraising implications\",\n      \"Detailed operational redesign of the support organization beyond ticket drivers\"\n    ]\n  }\n}\n```",
+        "data": {
+          "context_summary": [
+            "Provided context (assumption-led, no uploaded data): monthly churn rose from 2.0% to 3.5% after the March price increase.",
+            "Win-back offers recovered about 20% of churned accounts; the recovery rate after 90 days and the cost per recovered account are unknown.",
+            "Support tickets per customer roughly doubled since the change; cause (price confusion, product issues, or billing friction) is not yet diagnosed.",
+            "The board storyline deliverable (10 slides) should follow this framing once the decision owner and success criteria are confirmed.",
+            "Attribution to the price change is a hypothesis: the timing correlates with March, but seasonality, competitor moves, and product changes are not yet ruled out."
+          ],
+          "decision_question": "Should we keep, modify, or partially reverse the March price increase, and if we keep it, what retention and support fixes must be funded to bring monthly churn back toward 2.0% within two quarters?",
+          "key_unknowns": [
+            "Size of the price increase by plan and segment, and whether it applied to all customers or only new or renewing ones.",
+            "Churn by cohort, plan, and tenure before and after March; whether the increase is concentrated in specific segments.",
+            "Revenue per account and gross margin by plan, needed to compute net revenue impact of churn versus price gain.",
+            "Cost per win-back offer (discount, credits, or service cost) and the 90-day retention of recovered accounts.",
+            "Root causes of support ticket growth (billing confusion, feature changes, service outages, or onboarding gaps) and whether they are linked to the price change.",
+            "Competitor price moves and customer alternatives during the same period, to rule out external causes.",
+            "Whether the price change was tested or rolled out to all customers at once, which determines how much causal confidence the data can give."
+          ],
+          "scope": {
+            "decision_owner": "CEO with CFO and Chief Customer Officer (assumed; to confirm with the business)",
+            "in_scope": [
+              "Keep, modify, or reverse decision on the March price increase",
+              "Retention levers: win-back offers, grandfathering, and targeted discounts for at-risk segments",
+              "Support ticket reduction actions linked to churn drivers",
+              "Board-level financial impact: revenue, churn, and win-back cost",
+              "Measurement design and stage gates for the decision"
+            ],
+            "out_of_scope": [
+              "Full pricing strategy redesign or new tier architecture (separate workstream)",
+              "Product roadmap changes unrelated to churn or support drivers",
+              "Marketing acquisition spend and channel mix",
+              "Long-term valuation or fundraising implications",
+              "Detailed operational redesign of the support organization beyond ticket drivers"
+            ]
+          },
+          "scq": {
+            "complication": "Monthly churn rose from 2.0% to 3.5%, a 1.5-point increase. Assuming a constant rate, that implies roughly 35% of the base lost per year versus about 22% at 2.0% (computed from the stated rates). Win-back offers recovered about 20% of churned accounts, which means most churn was not recovered, and win-back offers carry a cost. Support tickets per customer doubled, which signals friction that adds cost and may be driving churn. The price gain may already be offset by lost revenue.",
+            "question": "Which combination of pricing, retention, and service actions maximizes net revenue and customer value over the next two quarters, and what is the decision rule for reversing or modifying the price increase?",
+            "situation": "The business raised prices in March. Before the change, monthly churn was about 2.0%. Win-back offers are an established retention lever. Support volume per customer was stable before the change. All figures are from the provided business context, not uploaded data."
+          },
+          "success_criteria": [
+            "Monthly churn returns to 2.5% or below within two quarters, with a path to 2.0% (target is a proposed assumption to confirm with the decision owner).",
+            "Net revenue impact of the March price change, after churned revenue and win-back costs, is positive versus a pre-change counterfactual, measured on a monthly cohort basis.",
+            "Win-back recovery rate is at least 35% of churned accounts, and at least 80% of recovered accounts remain active 90 days after recovery (proposed targets).",
+            "Support tickets per customer return to within 10% of the pre-March baseline within two quarters.",
+            "Segment-level churn is attributed to price exposure versus other drivers using cohort analysis, with a clear result in 30 days.",
+            "Decision on keep, modify, or reverse is made within 30 days, with a stage-gate review at 60 and 90 days."
+          ]
+        },
+        "key": "problem_framing",
+        "title": "Decision Question"
+      },
+      {
+        "content": "```json\n{\n  \"recommendation\": \"Modify rather than fully reverse the March price increase: keep the headline price, add targeted retention offers for the most price-exposed segments, and fund support fixes now, with a pre-agreed trigger to reverse the increase for specific segments if churn does not fall below 2.8% net of win-back by day 90.\",\n  \"rationale\": [\n    \"Churn rose from about 2.0% to 3.5% per month, but win-back offers recover about 20% of churned accounts, so net monthly churn is roughly 2.8%. On a first-pass steady-state view, the price uplift only needs to be about 1% to break even on monthly recurring revenue, so a full reversal would likely give up a net revenue gain without proof that the churn is caused by price.\",\n    \"Attribution is unproven. The timing lines up with March, but seasonality, competitor moves, and product or billing changes are not yet ruled out. Reversing the whole price increase on this evidence risks fixing the wrong problem.\",\n    \"Support tickets per customer roughly doubled, which points to friction (billing confusion, unclear value, or onboarding gaps) that may be driving some of the churn. Fixing friction is usually cheaper and more durable than discounting to win accounts back.\",\n    \"Win-back offers recover only about 20% of churned accounts, and their cost and 90-day retention are unknown. Relying on them as the main lever is weak; they should be targeted and measured, not scaled by default.\",\n    \"A modify-and-test path keeps the decision reversible. Cohort analysis within 30 days will show whether churn sits in price-exposed segments, which is the evidence needed to decide whether to reverse, grandfather, or keep the increase.\"\n  ],\n  \"expected_impact\": [\n    \"Financial: protect most of the price-driven revenue gain while reducing net churn from about 2.8% toward 2.5% or below within two quarters (assumption-led target, to validate).\",\n    \"Customer: lower churn in high-value and at-risk cohorts; fewer support contacts per customer, targeting a return to within 10% of the pre-March baseline within two quarters.\",\n    \"Operational: support ticket root causes identified and the top three drivers addressed within 60 days; win-back offers measured on cost per recovered account and 90-day retention.\",\n    \"Strategic: a clear, evidence-based pricing rule for future changes, and a cohort measurement capability that makes later price moves testable rather than one-off rollouts.\"\n  ],\n  \"financial_implications\": \"All figures are assumption-led and illustrative, not from uploaded data. Assume 10,000 customers and an average revenue per account of 100 per month (placeholders to replace with actual figures). At 2.0% churn, about 200 accounts are lost per month; at 3.5%, about 350. With a 20% win-back, net loss is about 280 per month, so about 80 additional accounts are lost each month versus the pre-change baseline, compounding over time. A 10% headline increase on the retained base would be far larger than this churn cost, which is why the decision turns on the real size of the increase, the revenue-weighted churn by segment, and lifetime value rather than headline churn alone. Annualized, churn moves from about 22% to about 35% of the base lost per year (computed from the stated monthly rates). Win-back cost is unknown and could erode the gain if discounts are large. Support cost per ticket is not provided and must be sized before the support program is funded. Treat every number here as a placeholder until the price size by segment, revenue per account, gross margin, and cohort churn are supplied.\",\n  \"market_customer_competitor_considerations\": [\n    \"Competitor price moves and customer alternatives during March to May have not been provided; they must be checked before attributing churn to price.\",\n    \"Price sensitivity likely differs by segment. Value-sensitive, low-usage customers are more likely to churn than heavy users, but this is a hypothesis to test, not a finding.\",\n    \"Customers who churned after a price rise may be more likely to return if the pricing is clarified or grandfathered, but the 20% win-back rate suggests most have moved on.\",\n    \"Rising support contacts may signal that customers do not understand what they are paying for, which can damage trust and referral even among retained customers.\",\n    \"Any public or partner-facing price change would be visible to competitors; a reversal or sudden exception could signal weakness in the market.\"\n  ],\n  \"strategic_options\": [\n    {\n      \"option\": \"Keep the price increase and add targeted retention (recommended)\",\n      \"description\": \"Hold the headline price. Launch targeted offers for the highest-risk price-exposed segments, fund the top support-driver fixes, and measure everything by cohort.\",\n      \"upside\": \"Preserves most of the price gain and fixes the friction that may be causing churn. Lowest regret if churn is driven by support problems rather than price itself.\",\n      \"downside\": \"If churn is mainly price-driven in value-sensitive segments, targeted offers may not close the gap and the decision will need to be revisited at the day 60 and 90 gates.\",\n      \"decision_implication\": \"Commits to funding support fixes and cohort measurement now; sets explicit reversal triggers so the decision can change without a full reset.\",\n      \"expected_impact\": \"Net churn toward 2.5% within two quarters (assumption-led); most of the price gain retained; support tickets per customer back within 10% of baseline.\",\n      \"investment_required\": \"Moderate: cohort analytics, support root-cause work, and a capped budget for targeted offers (amount to size once win-back cost is known).\",\n      \"confidence_level\": \"Medium\"\n    },\n    {\n      \"option\": \"Full reversal of the March price increase\",\n      \"description\": \"Return all customers to pre-March pricing and communicate the change as a response to customer feedback.\",\n      \"upside\": \"Fastest route to lower churn if price is the main driver. Simple to explain and may improve sentiment quickly.\",\n      \"downside\": \"Gives up the full price gain on the retained base; if churn is driven by support or billing friction, reversal will not fix it. Reversing also sets a precedent that weakens future pricing decisions.\",\n      \"decision_implication\": \"Only justified if cohort analysis shows price is the dominant driver across most segments and the net revenue gain is negative after win-back costs.\",\n      \"expected_impact\": \"Churn may fall toward the 2.0% baseline if price is the sole cause, but net revenue would likely decline versus the current state (assumption-led).\",\n      \"investment_required\": \"Low direct cost, but high opportunity cost and potential billing and communication effort.\",\n      \"confidence_level\": \"Low\"\n    },\n    {\n      \"option\": \"Grandfather the existing base and apply the increase to new customers only\",\n      \"description\": \"Keep existing customers on their prior prices and apply the new price to new sign-ups and renewals from a set date.\",\n      \"upside\": \"Protects the at-risk installed base while preserving price on new customers; may reduce churn among the most price-sensitive existing customers quickly.\",\n      \"downside\": \"Forgoes revenue on the existing base, creates price fairness and complexity issues, and may still not address support-driven churn.\",\n      \"decision_implication\": \"Suitable if cohort analysis shows the churn is concentrated in existing customers facing a large increase at renewal; requires a clear billing and communication plan.\",\n      \"expected_impact\": \"Churn reduction among grandfathered cohorts is likely; revenue gain is smaller than the full increase (assumption-led, to size once plan-level data is available).\",\n      \"investment_required\": \"Moderate: billing configuration, customer communication, and tracking of two price cohorts.\",\n      \"confidence_level\": \"Low\"\n    }\n  ],\n  \"risks_and_mitigations\": [\n    {\n      \"risk\": \"Attribution is wrong: churn is driven by seasonality, competitors, or a product change rather than the price increase.\",\n      \"why_it_matters\": \"Acting on the wrong cause could waste retention spend and reverse a pricing gain that was never at fault.\",\n      \"mitigation\": \"Run cohort analysis by segment, plan, tenure, and exposure within 30 days; compare against a pre-change counterfactual and any control group.\"\n    },\n    {\n      \"risk\": \"Win-back offers are expensive and recover few accounts, so the net effect is small or negative.\",\n      \"why_it_matters\": \"Discounts can erode the price gain without restoring lasting revenue; a 20% recovery is weak without 90-day retention data.\",\n      \"mitigation\": \"Cap offer budgets, track cost per recovered account and 90-day retention, and target offers only to segments where recovery is most likely.\"\n    },\n    {\n      \"risk\": \"Support fixes are slower or costlier than expected, so friction continues to drive churn.\",\n      \"why_it_matters\": \"Support volume doubling is an early signal of customer effort; if it persists, churn will stay elevated even with the price held.\",\n      \"mitigation\": \"Diagnose the top three ticket drivers in the first 30 days, fix the cheapest high-volume causes first, and track tickets per customer weekly.\"\n    },\n    {\n      \"risk\": \"Reversal or exceptions signal weakness to customers and competitors.\",\n      \"why_it_matters\": \"Frequent changes can erode trust and pricing power beyond this decision.\",\n      \"mitigation\": \"Frame any change as a targeted clarification or retention program rather than a reversal, and agree the trigger rules in advance.\"\n    },\n    {\n      \"risk\": \"Underlying data is incomplete (price size by segment, revenue per account, margin, support cost), so the financial view is unreliable.\",\n      \"why_it_matters\": \"The net revenue comparison drives the keep-or-reverse decision; wrong inputs could reverse the recommendation.\",\n      \"mitigation\": \"Treat all figures as assumptions until validated; prioritize a data request to finance and the data team within the first 30 days.\"\n    }\n  ],\n  \"next_30_days\": [\n    \"Confirm the decision owner and success criteria with the CEO, CFO, and Chief Customer Officer.\",\n    \"Pull churn by cohort, plan, tenure, and price exposure for the 6 months before and after March.\",\n    \"Size the actual price increase by segment and whether it applied to all customers or only renewals.\",\n    \"Diagnose the top three support ticket drivers by volume and root cause.\",\n    \"Establish the cost per win-back offer and 90-day retention of recovered accounts.\"\n  ],\n  \"next_60_days\": [\n    \"Launch targeted retention offers for the highest-risk exposed segments with a capped budget.\",\n    \"Fix the top one or two support drivers identified in the first 30 days, such as billing clarity or onboarding.\",\n    \"Run a holdout or staggered test on any new offer to measure causal effect.\",\n    \"Review interim cohort results at the day 60 gate against the net churn target.\"\n  ],\n  \"next_90_days\": [\n    \"Decide keep, modify, grandfather, or reverse for each segment using the net revenue comparison.\",\n    \"Confirm whether net churn is at or below 2.5% and support tickets per customer are trending toward baseline.\",\n    \"Document the pricing and retention measurement standard for future price changes.\",\n    \"Report net revenue impact, win-back economics, and support results to the board.\"\n  ],\n  \"decision_roadmap\": [\n    \"Day 0 to 30 gate: confirm owner, success criteria, and data; complete cohort attribution and support driver diagnosis. Decide whether attribution supports keeping the price with targeted fixes or points to segment-level reversal.\",\n    \"Day 30 to 60 gate: launch targeted offers and first support fixes with holdouts; review net churn against 2.8% trigger and win-back economics. Escalate segment reversal or grandfathering if price exposure is confirmed as the main driver.\",\n    \"Day 60 to 90 gate: confirm net churn trend toward 2.5%, support tickets trending to baseline, and net revenue positive versus counterfactual; finalize keep, modify, grandfather, or reverse per segment.\",\n    \"Two-quarter checkpoint: confirm churn toward 2.0% to 2.5% and support within 10% of baseline; report to board with the measurement standard for future price changes.\"\n  ],\n  \"stakeholder_lens\": [\n    {\n      \"stakeholder\": \"CEO\",\n      \"considerations\": [\n        \"Wants a clear answer on whether the price increase was a mistake and what to tell the board.\",\n        \"Needs the reversal trigger and timeline to avoid a drawn-out debate.\",\n        \"Will weigh brand trust and signalling against revenue gain.\"\n      ]\n    },\n    {\n      \"stakeholder\": \"CFO\",\n      \"considerations\": [\n        \"Needs net revenue after churn, win-back cost, and support cost, not headline price gain.\",\n        \"Will want the breakeven and lifetime value logic validated before accepting the net view.\",\n        \"Will want capped budgets and a clear cost per recovered account.\"\n      ]\n    },\n    {\n      \"stakeholder\": \"COO\",\n      \"considerations\": [\n        \"Owns the support driver fixes and needs ticket root causes diagnosed quickly.\",\n        \"Will ask which fixes can be delivered within existing capacity.\",\n        \"Needs clarity on billing or product changes that touch operations.\"\n      ]\n    },\n    {\n      \"stakeholder\": \"Data Team\",\n      \"considerations\": [\n        \"Needs cohort data by plan, tenure, and price exposure, and confirmation of whether rollout was staggered.\",\n        \"Will flag that causal confidence is limited without a holdout or pre-change counterfactual.\",\n        \"Needs clean definitions of churn, win-back, and recovered-account retention before analysis begins.\"\n      ]\n    }\n  ],\n  \"priority_actions\": [\n    {\n      \"action\": \"Build a cohort churn analysis separating price-exposed from non-exposed customers by segment, plan, and tenure, with a pre-March counterfactual.\",\n      \"priority\": \"P1\",\n      \"impact\": \"high\",\n      \"effort\": \"medium\",\n      \"owner\": \"Data Team lead with CFO sign-off\",\n      \"timing\": \"Within 30 days\",\n      \"success_metric\": \"Segment-level attribution of churn delivered and reviewed by the decision owner within 30 days\",\n      \"addresses\": \"Unproven attribution of the churn increase to the March price change; this test decides whether to keep, modify, or reverse.\"\n    },\n    {\n      \"action\": \"Diagnose the top three support ticket drivers by volume and root cause, linking each to churn where possible.\",\n      \"priority\": \"P1\",\n      \"impact\": \"high\",\n      \"effort\": \"low\",\n      \"owner\": \"COO with Chief Customer Officer\",\n      \"timing\": \"Within 30 days\",\n      \"success_metric\": \"Ranked ticket driver list with churn linkage for each, agreed by the decision owner\",\n      \"addresses\": \"Support tickets per customer roughly doubled; cause (billing, product, or onboarding friction) is undiagnosed and may be driving churn.\"\n    },\n    {\n      \"action\": \"Launch capped, targeted win-back and retention offers for the highest-risk price-exposed segments with holdout groups.\",\n      \"priority\": \"P2\",\n      \"impact\": \"medium\",\n      \"effort\": \"low\",\n      \"owner\": \"Chief Customer Officer\",\n      \"timing\": \"Within 60 days\",\n      \"success_metric\": \"Recovery rate of at least 35% of churned accounts and at least 80% still active 90 days after recovery (proposed targets)\",\n      \"addresses\": \"Win-back recovers only about 20% of churned accounts and its cost and durability are unknown.\"\n    },\n    {\n      \"action\": \"Fix the one or two highest-volume support drivers, such as billing clarity or onboarding gaps.\",\n      \"priority\": \"P2\",\n      \"impact\": \"high\",\n      \"effort\": \"medium\",\n      \"owner\": \"COO\",\n      \"timing\": \"Within 60 to 90 days\",\n      \"success_metric\": \"Support tickets per customer within 10% of pre-March baseline by the two-quarter mark\",\n      \"addresses\": \"Friction that may be adding cost and driving churn among customers who stayed.\"\n    },\n    {\n      \"action\": \"Set the reversal and grandfathering trigger rules with the CFO and decision owner before the day 60 gate.\",\n      \"priority\": \"P3\",\n      \"impact\": \"medium\",\n      \"effort\": \"low\",\n      \"owner\": \"CFO\",\n      \"timing\": \"Within 60 days\",\n      \"success_metric\": \"Written decision rules approved, including the 2.8% net churn trigger and segment-level reversal criteria\",\n      \"addresses\": \"Need for a pre-agreed decision rule so the keep-or-reverse call is not made ad hoc under board pressure.\"\n    }\n  ]\n}\n```",
+        "data": {
+          "decision_roadmap": [
+            "Day 0 to 30 gate: confirm owner, success criteria, and data; complete cohort attribution and support driver diagnosis. Decide whether attribution supports keeping the price with targeted fixes or points to segment-level reversal.",
+            "Day 30 to 60 gate: launch targeted offers and first support fixes with holdouts; review net churn against 2.8% trigger and win-back economics. Escalate segment reversal or grandfathering if price exposure is confirmed as the main driver.",
+            "Day 60 to 90 gate: confirm net churn trend toward 2.5%, support tickets trending to baseline, and net revenue positive versus counterfactual; finalize keep, modify, grandfather, or reverse per segment.",
+            "Two-quarter checkpoint: confirm churn toward 2.0% to 2.5% and support within 10% of baseline; report to board with the measurement standard for future price changes."
+          ],
+          "expected_impact": [
+            "Financial: protect most of the price-driven revenue gain while reducing net churn from about 2.8% toward 2.5% or below within two quarters (assumption-led target, to validate).",
+            "Customer: lower churn in high-value and at-risk cohorts; fewer support contacts per customer, targeting a return to within 10% of the pre-March baseline within two quarters.",
+            "Operational: support ticket root causes identified and the top three drivers addressed within 60 days; win-back offers measured on cost per recovered account and 90-day retention.",
+            "Strategic: a clear, evidence-based pricing rule for future changes, and a cohort measurement capability that makes later price moves testable rather than one-off rollouts."
+          ],
+          "financial_implications": "All figures are assumption-led and illustrative, not from uploaded data. Assume 10,000 customers and an average revenue per account of 100 per month (placeholders to replace with actual figures). At 2.0% churn, about 200 accounts are lost per month; at 3.5%, about 350. With a 20% win-back, net loss is about 280 per month, so about 80 additional accounts are lost each month versus the pre-change baseline, compounding over time. A 10% headline increase on the retained base would be far larger than this churn cost, which is why the decision turns on the real size of the increase, the revenue-weighted churn by segment, and lifetime value rather than headline churn alone. Annualized, churn moves from about 22% to about 35% of the base lost per year (computed from the stated monthly rates). Win-back cost is unknown and could erode the gain if discounts are large. Support cost per ticket is not provided and must be sized before the support program is funded. Treat every number here as a placeholder until the price size by segment, revenue per account, gross margin, and cohort churn are supplied.",
+          "market_customer_competitor_considerations": [
+            "Competitor price moves and customer alternatives during March to May have not been provided; they must be checked before attributing churn to price.",
+            "Price sensitivity likely differs by segment. Value-sensitive, low-usage customers are more likely to churn than heavy users, but this is a hypothesis to test, not a finding.",
+            "Customers who churned after a price rise may be more likely to return if the pricing is clarified or grandfathered, but the 20% win-back rate suggests most have moved on.",
+            "Rising support contacts may signal that customers do not understand what they are paying for, which can damage trust and referral even among retained customers.",
+            "Any public or partner-facing price change would be visible to competitors; a reversal or sudden exception could signal weakness in the market."
+          ],
+          "next_30_days": [
+            "Confirm the decision owner and success criteria with the CEO, CFO, and Chief Customer Officer.",
+            "Pull churn by cohort, plan, tenure, and price exposure for the 6 months before and after March.",
+            "Size the actual price increase by segment and whether it applied to all customers or only renewals.",
+            "Diagnose the top three support ticket drivers by volume and root cause.",
+            "Establish the cost per win-back offer and 90-day retention of recovered accounts."
+          ],
+          "next_60_days": [
+            "Launch targeted retention offers for the highest-risk exposed segments with a capped budget.",
+            "Fix the top one or two support drivers identified in the first 30 days, such as billing clarity or onboarding.",
+            "Run a holdout or staggered test on any new offer to measure causal effect.",
+            "Review interim cohort results at the day 60 gate against the net churn target."
+          ],
+          "next_90_days": [
+            "Decide keep, modify, grandfather, or reverse for each segment using the net revenue comparison.",
+            "Confirm whether net churn is at or below 2.5% and support tickets per customer are trending toward baseline.",
+            "Document the pricing and retention measurement standard for future price changes.",
+            "Report net revenue impact, win-back economics, and support results to the board."
+          ],
+          "priority_actions": [
+            {
+              "action": "Build a cohort churn analysis separating price-exposed from non-exposed customers by segment, plan, and tenure, with a pre-March counterfactual.",
+              "addresses": "Unproven attribution of the churn increase to the March price change; this test decides whether to keep, modify, or reverse.",
+              "effort": "medium",
+              "impact": "high",
+              "owner": "Data Team lead with CFO sign-off",
+              "priority": "P1",
+              "success_metric": "Segment-level attribution of churn delivered and reviewed by the decision owner within 30 days",
+              "timing": "Within 30 days"
+            },
+            {
+              "action": "Diagnose the top three support ticket drivers by volume and root cause, linking each to churn where possible.",
+              "addresses": "Support tickets per customer roughly doubled; cause (billing, product, or onboarding friction) is undiagnosed and may be driving churn.",
+              "effort": "low",
+              "impact": "high",
+              "owner": "COO with Chief Customer Officer",
+              "priority": "P1",
+              "success_metric": "Ranked ticket driver list with churn linkage for each, agreed by the decision owner",
+              "timing": "Within 30 days"
+            },
+            {
+              "action": "Launch capped, targeted win-back and retention offers for the highest-risk price-exposed segments with holdout groups.",
+              "addresses": "Win-back recovers only about 20% of churned accounts and its cost and durability are unknown.",
+              "effort": "low",
+              "impact": "medium",
+              "owner": "Chief Customer Officer",
+              "priority": "P2",
+              "success_metric": "Recovery rate of at least 35% of churned accounts and at least 80% still active 90 days after recovery (proposed targets)",
+              "timing": "Within 60 days"
+            },
+            {
+              "action": "Fix the one or two highest-volume support drivers, such as billing clarity or onboarding gaps.",
+              "addresses": "Friction that may be adding cost and driving churn among customers who stayed.",
+              "effort": "medium",
+              "impact": "high",
+              "owner": "COO",
+              "priority": "P2",
+              "success_metric": "Support tickets per customer within 10% of pre-March baseline by the two-quarter mark",
+              "timing": "Within 60 to 90 days"
+            },
+            {
+              "action": "Set the reversal and grandfathering trigger rules with the CFO and decision owner before the day 60 gate.",
+              "addresses": "Need for a pre-agreed decision rule so the keep-or-reverse call is not made ad hoc under board pressure.",
+              "effort": "low",
+              "impact": "medium",
+              "owner": "CFO",
+              "priority": "P3",
+              "success_metric": "Written decision rules approved, including the 2.8% net churn trigger and segment-level reversal criteria",
+              "timing": "Within 60 days"
+            }
+          ],
+          "rationale": [
+            "Churn rose from about 2.0% to 3.5% per month, but win-back offers recover about 20% of churned accounts, so net monthly churn is roughly 2.8%. On a first-pass steady-state view, the price uplift only needs to be about 1% to break even on monthly recurring revenue, so a full reversal would likely give up a net revenue gain without proof that the churn is caused by price.",
+            "Attribution is unproven. The timing lines up with March, but seasonality, competitor moves, and product or billing changes are not yet ruled out. Reversing the whole price increase on this evidence risks fixing the wrong problem.",
+            "Support tickets per customer roughly doubled, which points to friction (billing confusion, unclear value, or onboarding gaps) that may be driving some of the churn. Fixing friction is usually cheaper and more durable than discounting to win accounts back.",
+            "Win-back offers recover only about 20% of churned accounts, and their cost and 90-day retention are unknown. Relying on them as the main lever is weak; they should be targeted and measured, not scaled by default.",
+            "A modify-and-test path keeps the decision reversible. Cohort analysis within 30 days will show whether churn sits in price-exposed segments, which is the evidence needed to decide whether to reverse, grandfather, or keep the increase."
+          ],
+          "recommendation": "Modify rather than fully reverse the March price increase: keep the headline price, add targeted retention offers for the most price-exposed segments, and fund support fixes now, with a pre-agreed trigger to reverse the increase for specific segments if churn does not fall below 2.8% net of win-back by day 90.",
+          "risks_and_mitigations": [
+            {
+              "mitigation": "Run cohort analysis by segment, plan, tenure, and exposure within 30 days; compare against a pre-change counterfactual and any control group.",
+              "risk": "Attribution is wrong: churn is driven by seasonality, competitors, or a product change rather than the price increase.",
+              "why_it_matters": "Acting on the wrong cause could waste retention spend and reverse a pricing gain that was never at fault."
+            },
+            {
+              "mitigation": "Cap offer budgets, track cost per recovered account and 90-day retention, and target offers only to segments where recovery is most likely.",
+              "risk": "Win-back offers are expensive and recover few accounts, so the net effect is small or negative.",
+              "why_it_matters": "Discounts can erode the price gain without restoring lasting revenue; a 20% recovery is weak without 90-day retention data."
+            },
+            {
+              "mitigation": "Diagnose the top three ticket drivers in the first 30 days, fix the cheapest high-volume causes first, and track tickets per customer weekly.",
+              "risk": "Support fixes are slower or costlier than expected, so friction continues to drive churn.",
+              "why_it_matters": "Support volume doubling is an early signal of customer effort; if it persists, churn will stay elevated even with the price held."
+            },
+            {
+              "mitigation": "Frame any change as a targeted clarification or retention program rather than a reversal, and agree the trigger rules in advance.",
+              "risk": "Reversal or exceptions signal weakness to customers and competitors.",
+              "why_it_matters": "Frequent changes can erode trust and pricing power beyond this decision."
+            },
+            {
+              "mitigation": "Treat all figures as assumptions until validated; prioritize a data request to finance and the data team within the first 30 days.",
+              "risk": "Underlying data is incomplete (price size by segment, revenue per account, margin, support cost), so the financial view is unreliable.",
+              "why_it_matters": "The net revenue comparison drives the keep-or-reverse decision; wrong inputs could reverse the recommendation."
+            }
+          ],
+          "stakeholder_lens": [
+            {
+              "considerations": [
+                "Wants a clear answer on whether the price increase was a mistake and what to tell the board.",
+                "Needs the reversal trigger and timeline to avoid a drawn-out debate.",
+                "Will weigh brand trust and signalling against revenue gain."
+              ],
+              "stakeholder": "CEO"
+            },
+            {
+              "considerations": [
+                "Needs net revenue after churn, win-back cost, and support cost, not headline price gain.",
+                "Will want the breakeven and lifetime value logic validated before accepting the net view.",
+                "Will want capped budgets and a clear cost per recovered account."
+              ],
+              "stakeholder": "CFO"
+            },
+            {
+              "considerations": [
+                "Owns the support driver fixes and needs ticket root causes diagnosed quickly.",
+                "Will ask which fixes can be delivered within existing capacity.",
+                "Needs clarity on billing or product changes that touch operations."
+              ],
+              "stakeholder": "COO"
+            },
+            {
+              "considerations": [
+                "Needs cohort data by plan, tenure, and price exposure, and confirmation of whether rollout was staggered.",
+                "Will flag that causal confidence is limited without a holdout or pre-change counterfactual.",
+                "Needs clean definitions of churn, win-back, and recovered-account retention before analysis begins."
+              ],
+              "stakeholder": "Data Team"
+            }
+          ],
+          "strategic_options": [
+            {
+              "confidence_level": "Medium",
+              "decision_implication": "Commits to funding support fixes and cohort measurement now; sets explicit reversal triggers so the decision can change without a full reset.",
+              "description": "Hold the headline price. Launch targeted offers for the highest-risk price-exposed segments, fund the top support-driver fixes, and measure everything by cohort.",
+              "downside": "If churn is mainly price-driven in value-sensitive segments, targeted offers may not close the gap and the decision will need to be revisited at the day 60 and 90 gates.",
+              "expected_impact": "Net churn toward 2.5% within two quarters (assumption-led); most of the price gain retained; support tickets per customer back within 10% of baseline.",
+              "investment_required": "Moderate: cohort analytics, support root-cause work, and a capped budget for targeted offers (amount to size once win-back cost is known).",
+              "option": "Keep the price increase and add targeted retention (recommended)",
+              "upside": "Preserves most of the price gain and fixes the friction that may be causing churn. Lowest regret if churn is driven by support problems rather than price itself."
+            },
+            {
+              "confidence_level": "Low",
+              "decision_implication": "Only justified if cohort analysis shows price is the dominant driver across most segments and the net revenue gain is negative after win-back costs.",
+              "description": "Return all customers to pre-March pricing and communicate the change as a response to customer feedback.",
+              "downside": "Gives up the full price gain on the retained base; if churn is driven by support or billing friction, reversal will not fix it. Reversing also sets a precedent that weakens future pricing decisions.",
+              "expected_impact": "Churn may fall toward the 2.0% baseline if price is the sole cause, but net revenue would likely decline versus the current state (assumption-led).",
+              "investment_required": "Low direct cost, but high opportunity cost and potential billing and communication effort.",
+              "option": "Full reversal of the March price increase",
+              "upside": "Fastest route to lower churn if price is the main driver. Simple to explain and may improve sentiment quickly."
+            },
+            {
+              "confidence_level": "Low",
+              "decision_implication": "Suitable if cohort analysis shows the churn is concentrated in existing customers facing a large increase at renewal; requires a clear billing and communication plan.",
+              "description": "Keep existing customers on their prior prices and apply the new price to new sign-ups and renewals from a set date.",
+              "downside": "Forgoes revenue on the existing base, creates price fairness and complexity issues, and may still not address support-driven churn.",
+              "expected_impact": "Churn reduction among grandfathered cohorts is likely; revenue gain is smaller than the full increase (assumption-led, to size once plan-level data is available).",
+              "investment_required": "Moderate: billing configuration, customer communication, and tracking of two price cohorts.",
+              "option": "Grandfather the existing base and apply the increase to new customers only",
+              "upside": "Protects the at-risk installed base while preserving price on new customers; may reduce churn among the most price-sensitive existing customers quickly."
+            }
+          ]
+        },
+        "key": "executive_memo",
+        "title": "Executive Memo"
+      },
+      {
+        "content": "```json\n{\n  \"slides\": [\n    {\n      \"slide_number\": 1,\n      \"slide_id\": \"cover\",\n      \"title\": \"Cover: March price increase decision\",\n      \"action_title\": \"Keep the March price rise, fix support friction, and set churn reversal triggers\",\n      \"so_what\": \"Approve a modify-and-test path now rather than a full reversal or an unchanged status quo.\",\n      \"source_note\": \"Provided business context; assumption-led first-pass work, not validated against data\",\n      \"core_message\": \"A first-pass, assumption-led recommendation on the March price increase, requiring executive review and data validation before board sign-off.\",\n      \"suggested_visual\": \"Title slide with decision question, date, and a draft-status label\",\n      \"key_bullets\": [\n        \"Decision: keep, modify, or reverse the March price increase\",\n        \"Status: first-pass, assumption-led, needs data validation\"\n      ],\n      \"pyramid_role\": \"Governing thought\"\n    },\n    {\n      \"slide_number\": 2,\n      \"slide_id\": \"executive_summary\",\n      \"title\": \"Executive summary\",\n      \"action_title\": \"Price rise lifted churn to 3.5%; win-backs leave net loss near 2.8%\",\n      \"so_what\": \"Treat the price change as a retention problem to fix, not a settled reason to reverse.\",\n      \"source_note\": \"Provided business figures: churn 2.0% to 3.5%, 20% win-back recovery; net figure computed; assumption-led\",\n      \"core_message\": \"Situation: stable pricing and churn near 2.0%. Complication: churn rose to 3.5%, tickets doubled, and win-backs recover only 20%. Resolution: modify and test, not reverse outright.\",\n      \"suggested_visual\": \"Three-column SCQ summary with key numbers\",\n      \"key_bullets\": [\n        \"Situation: monthly churn about 2.0% before March\",\n        \"Complication: churn 3.5%, net loss about 2.8% after win-backs, tickets per customer doubled\",\n        \"Resolution: hold headline price, fund support fixes, test segments within 30 days\"\n      ],\n      \"pyramid_role\": \"Summary of governing thought\"\n    },\n    {\n      \"slide_number\": 3,\n      \"slide_id\": \"decision_context\",\n      \"title\": \"Decision context\",\n      \"action_title\": \"The board must decide: keep, modify, or reverse the March increase\",\n      \"so_what\": \"Confirm the decision owner and success criteria before analysis starts to avoid rework.\",\n      \"source_note\": \"Scope and success criteria proposed by the team; owner assumed, to confirm\",\n      \"core_message\": \"The decision is whether to keep, modify, or reverse the March increase, bounded by a two-quarter horizon and explicit churn and revenue criteria.\",\n      \"suggested_visual\": \"Decision question box with scope in and out list and success criteria\",\n      \"key_bullets\": [\n        \"Owner assumed: CEO with CFO and Chief Customer Officer, to confirm\",\n        \"Success: churn at or below 2.5% within two quarters; net revenue positive versus counterfactual\",\n        \"Out of scope: full tier redesign, acquisition spend, long-term valuation\"\n      ],\n      \"pyramid_role\": \"Situation and question (SCQ)\"\n    },\n    {\n      \"slide_number\": 4,\n      \"slide_id\": \"issue_tree\",\n      \"title\": \"Issue tree\",\n      \"action_title\": \"Three MECE branches test whether price, friction, or other causes drive churn\",\n      \"so_what\": \"Use these three branches to assign analysis owners and keep workstreams from overlapping.\",\n      \"source_note\": \"Team structuring of the problem; no data uploaded; assumption-led\",\n      \"core_message\": \"Churn increase splits into price-driven exposure, service friction, and external or other causes, which together cover the observed change.\",\n      \"suggested_visual\": \"Left-to-right issue tree with three branches and sub-questions\",\n      \"key_bullets\": [\n        \"Price: exposure by segment, size of increase, value perception\",\n        \"Friction: ticket drivers, billing clarity, onboarding and product issues\",\n        \"External and other: competitors, seasonality, concurrent product changes\"\n      ],\n      \"pyramid_role\": \"Structure of supporting arguments\"\n    },\n    {\n      \"slide_number\": 5,\n      \"slide_id\": \"hypotheses\",\n      \"title\": \"Hypotheses\",\n      \"action_title\": \"Three hypotheses must hold for modification to beat full reversal\",\n      \"so_what\": \"Test these hypotheses first; if any fails, revisit the keep or reverse call at the day 60 gate.\",\n      \"source_note\": \"Hypotheses from first-pass reasoning; not tested; assumption-led\",\n      \"core_message\": \"Modification wins only if price drives churn in specific segments, support friction is a separate driver, and targeted offers recover accounts profitably.\",\n      \"suggested_visual\": \"Hypothesis table with evidence needed and test method per row\",\n      \"key_bullets\": [\n        \"H1: churn concentrates in price-exposed, value-sensitive segments\",\n        \"H2: support friction adds churn beyond price, and is fixable at lower cost than discounting\",\n        \"H3: targeted win-backs recover accounts at a cost below their lifetime value\"\n      ],\n      \"pyramid_role\": \"What must be true\"\n    },\n    {\n      \"slide_number\": 6,\n      \"slide_id\": \"evidence_status\",\n      \"title\": \"Evidence status\",\n      \"action_title\": \"No uploaded data yet: attribution to the March price rise remains unproven\",\n      \"so_what\": \"Do not reverse the price on current evidence; commission the cohort data pull this month.\",\n      \"source_note\": \"Provided summary figures only; no uploaded dataset; assumption-led, not validated\",\n      \"core_message\": \"Current evidence shows timing correlation only. Seasonality, competitor moves, and product changes are untested, and win-back cost is unknown.\",\n      \"suggested_visual\": \"Two-column table: evidence in hand versus evidence still missing, with owner\",\n      \"key_bullets\": [\n        \"In hand: churn 2.0% to 3.5%, 20% win-back recovery, tickets per customer doubled\",\n        \"Missing: churn by cohort, plan, and tenure; price size by segment; win-back cost and 90-day retention\",\n        \"Untested: competitor moves, seasonality, rollout timing as a natural test\"\n      ],\n      \"pyramid_role\": \"Evidence supporting arguments\"\n    },\n    {\n      \"slide_number\": 7,\n      \"slide_id\": \"driver_tree\",\n      \"title\": \"Driver tree\",\n      \"action_title\": \"Net revenue hinges on net churn, price uplift, and support cost per customer\",\n      \"so_what\": \"Track these three drivers weekly; they are the metrics the board should see.\",\n      \"source_note\": \"Model structure from team logic; driver values are placeholders, assumption-led\",\n      \"core_message\": \"Net revenue equals customers times revenue per account, reduced by net churn, adjusted for price uplift, and reduced by support and win-back cost.\",\n      \"suggested_visual\": \"Driver tree diagram with net revenue at the root and three levels beneath\",\n      \"key_bullets\": [\n        \"Net churn: gross churn 3.5% less 20% win-back, about 2.8%\",\n        \"Price uplift: size by segment, still to be sized\",\n        \"Cost drivers: support cost per ticket and win-back cost per recovered account, not yet known\"\n      ],\n      \"pyramid_role\": \"KPI and value drivers\"\n    },\n    {\n      \"slide_number\": 8,\n      \"slide_id\": \"financials\",\n      \"title\": \"Financials\",\n      \"action_title\": \"A price uplift of about 1% breaks even against 0.8 points of extra net churn\",\n      \"so_what\": \"Ask finance to replace placeholders with actual price, revenue, and margin data before the day 30 gate.\",\n      \"source_note\": \"Illustrative placeholders (10,000 customers, 100 per month); break-even computed; assumption-led, not validated\",\n      \"core_message\": \"On placeholder inputs, extra net churn of about 0.8 points per month is roughly offset by a price uplift of about 1%, so the decision turns on real segment data.\",\n      \"suggested_visual\": \"Scenario table: reversal, modify, grandfather, with break-even line\",\n      \"key_bullets\": [\n        \"Placeholder base: about 200 accounts lost at 2.0%, about 280 net at 3.5% with win-back\",\n        \"Break-even: about 1% price uplift on the retained base, assumption-led\",\n        \"Annualized: base loss moves from about 22% to about 35% (computed from stated rates)\"\n      ],\n      \"pyramid_role\": \"Quantified support for recommendation\"\n    },\n    {\n      \"slide_number\": 9,\n      \"slide_id\": \"options\",\n      \"title\": \"Options\",\n      \"action_title\": \"Modify-and-test beats full reversal, which forfeits price gain before attribution is proven\",\n      \"so_what\": \"Reject full reversal now; keep grandfathering as a segment-level fallback if exposure is confirmed.\",\n      \"source_note\": \"Qualitative option comparison from the memo; no weighted scoring computed; assumption-led\",\n      \"core_message\": \"Three options compared: keep with targeted fixes (recommended), full reversal, and grandfathering. Do-nothing is the baseline and carries the highest churn risk.\",\n      \"suggested_visual\": \"Option comparison table with upside, downside, investment, and confidence\",\n      \"key_bullets\": [\n        \"Do nothing: churn stays near 3.5%, tickets stay high; baseline, not recommended\",\n        \"Keep and add targeted retention: medium confidence, moderate investment, recommended\",\n        \"Full reversal: low confidence, gives up price gain, does not fix support friction\",\n        \"Grandfather existing base: low confidence, complex billing, fallback for exposed segments\"\n      ],\n      \"pyramid_role\": \"Alternatives and trade-offs\"\n    },\n    {\n      \"slide_number\": 10,\n      \"slide_id\": \"recommendation\",\n      \"title\": \"Recommendation\",\n      \"action_title\": \"Hold the headline price, fund support fixes, and cap targeted win-back offers\",\n      \"so_what\": \"Approve the modify path now and set the 2.8% net churn trigger for segment-level reversal.\",\n      \"source_note\": \"Recommendation from executive memo; rests on assumption-led financials and unvalidated attribution\",\n      \"core_message\": \"Keep the headline price, fix the top friction drivers, run capped win-backs with holdouts, and reverse or grandfather specific segments only if cohort data confirms price is the driver.\",\n      \"suggested_visual\": \"Three-part action stack: keep, fix, test, with owner and metric per row\",\n      \"key_bullets\": [\n        \"Keep the headline price; no blanket reversal\",\n        \"Fix the top one or two support drivers within 60 to 90 days\",\n        \"Cap win-back budget; target recovery at 35% and 80% still active at 90 days (proposed)\",\n        \"Trigger segment reversal if net churn stays above 2.8% at day 90\"\n      ],\n      \"pyramid_role\": \"Governing recommendation\"\n    },\n    {\n      \"slide_number\": 11,\n      \"slide_id\": \"risks\",\n      \"title\": \"Risks\",\n      \"action_title\": \"Five risks could break the plan; a 30-day cohort test addresses the largest\",\n      \"so_what\": \"Fund the cohort analysis first; it protects against the costliest error, reversing the wrong thing.\",\n      \"source_note\": \"Risk register from executive memo; mitigations proposed; assumption-led\",\n      \"core_message\": \"Five risks could break the recommendation: wrong attribution, costly win-backs, slow support fixes, weak signalling, and incomplete data. Each has a named control.\",\n      \"suggested_visual\": \"Risk table with likelihood, impact, control, and owner\",\n      \"key_bullets\": [\n        \"Wrong attribution: cohort test with pre-March counterfactual within 30 days\",\n        \"Win-back cost erodes gain: cap budget, track cost per recovered account\",\n        \"Support fixes slow: diagnose top three drivers in 30 days, track tickets weekly\",\n        \"Reversal signals weakness: frame changes as targeted clarification, agree triggers in advance\",\n        \"Incomplete data: prioritize finance and data pull; treat figures as assumptions\"\n      ],\n      \"pyramid_role\": \"Risks and controls\"\n    },\n    {\n      \"slide_number\": 12,\n      \"slide_id\": \"roadmap\",\n      \"title\": \"Roadmap\",\n      \"action_title\": \"Diagnose drivers and launch cohort test within 30 days, fund fixes by day 60\",\n      \"so_what\": \"Name the owners this week; the day 30 gate depends on cohort and ticket data arriving on time.\",\n      \"source_note\": \"Priority actions from executive memo; timing proposed; owners to confirm\",\n      \"core_message\": \"Priority one is the cohort churn analysis and support driver diagnosis within 30 days. Targeted offers and fixes follow by day 60, with the keep or reverse decision at day 90.\",\n      \"suggested_visual\": \"Gantt-style 30/60/90 roadmap with gates and owners\",\n      \"key_bullets\": [\n        \"P1 by day 30: cohort churn attribution (Data Team with CFO sign-off)\",\n        \"P1 by day 30: top three support ticket drivers ranked (COO with Chief Customer Officer)\",\n        \"P2 by day 60: capped targeted offers with holdouts; top support fix started\",\n        \"P3 by day 60: reversal and grandfathering trigger rules set (CFO)\",\n        \"Day 90: keep, modify, grandfather, or reverse per segment; report to board\"\n      ],\n      \"pyramid_role\": \"Execution plan\"\n    },\n    {\n      \"slide_number\": 13,\n      \"slide_id\": \"takeaways\",\n      \"title\": \"Takeaways\",\n      \"action_title\": \"Board approves modify-and-test now, with reversal triggers reviewed at day 90\",\n      \"so_what\": \"Approve the four decisions below today so the 30-day clock starts this week.\",\n      \"source_note\": \"Decisions derived from recommendation; assumption-led, subject to executive review and data validation\",\n      \"core_message\": \"The board is asked to approve the modify-and-test path, the 30-day cohort analysis, the capped win-back budget, and the reversal trigger rule.\",\n      \"suggested_visual\": \"Decision checklist with approve, owner, and date columns\",\n      \"key_bullets\": [\n        \"Approve keep-and-modify path; no blanket reversal now\",\n        \"Approve cohort analysis and support diagnosis within 30 days\",\n        \"Approve capped win-back budget with holdouts; size to be confirmed by CFO\",\n        \"Approve 2.8% net churn trigger for segment-level reversal at day 90\"\n      ],\n      \"pyramid_role\": \"Decisions requested\"\n    }\n  ],\n  \"governing_thought\": \"Keep the March price increase at headline level, fix support friction, and test segment-level reversal triggers, because net churn is about 2.8% and price causation is not yet proven.\",\n  \"supporting_arguments\": [\n    \"Net churn is about 2.8% after win-backs, a real but unquantified revenue loss that must be sized before any reversal\",\n    \"On placeholder inputs, a price uplift of about 1% offsets the extra churn, so full reversal would likely forfeit gain without proof of cause\",\n    \"Support tickets per customer doubled, pointing to friction that is cheaper and more durable to fix than discounting\",\n    \"Attribution is unproven, so a 30-day cohort test and pre-agreed triggers keep the decision reversible\"\n  ],\n  \"decisions_requested\": [\n    \"Approve the modify-and-test path: hold the headline price and reject full reversal for now\",\n    \"Approve the 30-day cohort churn analysis and support driver diagnosis with named owners\",\n    \"Approve a capped targeted win-back budget with holdout groups, sized by the CFO\",\n    \"Approve the 2.8% net churn trigger and segment-level reversal criteria for the day 90 decision\"\n  ]\n}\n```",
+        "data": {
+          "decisions_requested": [
+            "Approve the modify-and-test path: hold the headline price and reject full reversal for now",
+            "Approve the 30-day cohort churn analysis and support driver diagnosis with named owners",
+            "Approve a capped targeted win-back budget with holdout groups, sized by the CFO",
+            "Approve the 2.8% net churn trigger and segment-level reversal criteria for the day 90 decision"
+          ],
+          "governing_thought": "Keep the March price increase at headline level, fix support friction, and test segment-level reversal triggers, because net churn is about 2.8% and price causation is not yet proven.",
+          "slides": [
+            {
+              "action_title": "Keep the March price rise, fix support friction, and set churn reversal triggers",
+              "core_message": "A first-pass, assumption-led recommendation on the March price increase, requiring executive review and data validation before board sign-off.",
+              "key_bullets": [
+                "Decision: keep, modify, or reverse the March price increase",
+                "Status: first-pass, assumption-led, needs data validation"
+              ],
+              "pyramid_role": "Governing thought",
+              "slide_id": "cover",
+              "slide_number": 1,
+              "so_what": "Approve a modify-and-test path now rather than a full reversal or an unchanged status quo.",
+              "source_note": "Provided business context; assumption-led first-pass work, not validated against data",
+              "suggested_visual": "Title slide with decision question, date, and a draft-status label",
+              "title": "Cover: March price increase decision"
+            },
+            {
+              "action_title": "Price rise lifted churn to 3.5%; win-backs leave net loss near 2.8%",
+              "core_message": "Situation: stable pricing and churn near 2.0%. Complication: churn rose to 3.5%, tickets doubled, and win-backs recover only 20%. Resolution: modify and test, not reverse outright.",
+              "key_bullets": [
+                "Situation: monthly churn about 2.0% before March",
+                "Complication: churn 3.5%, net loss about 2.8% after win-backs, tickets per customer doubled",
+                "Resolution: hold headline price, fund support fixes, test segments within 30 days"
+              ],
+              "pyramid_role": "Summary of governing thought",
+              "slide_id": "executive_summary",
+              "slide_number": 2,
+              "so_what": "Treat the price change as a retention problem to fix, not a settled reason to reverse.",
+              "source_note": "Provided business figures: churn 2.0% to 3.5%, 20% win-back recovery; net figure computed; assumption-led",
+              "suggested_visual": "Three-column SCQ summary with key numbers",
+              "title": "Executive summary"
+            },
+            {
+              "action_title": "The board must decide: keep, modify, or reverse the March increase",
+              "core_message": "The decision is whether to keep, modify, or reverse the March increase, bounded by a two-quarter horizon and explicit churn and revenue criteria.",
+              "key_bullets": [
+                "Owner assumed: CEO with CFO and Chief Customer Officer, to confirm",
+                "Success: churn at or below 2.5% within two quarters; net revenue positive versus counterfactual",
+                "Out of scope: full tier redesign, acquisition spend, long-term valuation"
+              ],
+              "pyramid_role": "Situation and question (SCQ)",
+              "slide_id": "decision_context",
+              "slide_number": 3,
+              "so_what": "Confirm the decision owner and success criteria before analysis starts to avoid rework.",
+              "source_note": "Scope and success criteria proposed by the team; owner assumed, to confirm",
+              "suggested_visual": "Decision question box with scope in and out list and success criteria",
+              "title": "Decision context"
+            },
+            {
+              "action_title": "Three MECE branches test whether price, friction, or other causes drive churn",
+              "core_message": "Churn increase splits into price-driven exposure, service friction, and external or other causes, which together cover the observed change.",
+              "key_bullets": [
+                "Price: exposure by segment, size of increase, value perception",
+                "Friction: ticket drivers, billing clarity, onboarding and product issues",
+                "External and other: competitors, seasonality, concurrent product changes"
+              ],
+              "pyramid_role": "Structure of supporting arguments",
+              "slide_id": "issue_tree",
+              "slide_number": 4,
+              "so_what": "Use these three branches to assign analysis owners and keep workstreams from overlapping.",
+              "source_note": "Team structuring of the problem; no data uploaded; assumption-led",
+              "suggested_visual": "Left-to-right issue tree with three branches and sub-questions",
+              "title": "Issue tree"
+            },
+            {
+              "action_title": "Three hypotheses must hold for modification to beat full reversal",
+              "core_message": "Modification wins only if price drives churn in specific segments, support friction is a separate driver, and targeted offers recover accounts profitably.",
+              "key_bullets": [
+                "H1: churn concentrates in price-exposed, value-sensitive segments",
+                "H2: support friction adds churn beyond price, and is fixable at lower cost than discounting",
+                "H3: targeted win-backs recover accounts at a cost below their lifetime value"
+              ],
+              "pyramid_role": "What must be true",
+              "slide_id": "hypotheses",
+              "slide_number": 5,
+              "so_what": "Test these hypotheses first; if any fails, revisit the keep or reverse call at the day 60 gate.",
+              "source_note": "Hypotheses from first-pass reasoning; not tested; assumption-led",
+              "suggested_visual": "Hypothesis table with evidence needed and test method per row",
+              "title": "Hypotheses"
+            },
+            {
+              "action_title": "No uploaded data yet: attribution to the March price rise remains unproven",
+              "core_message": "Current evidence shows timing correlation only. Seasonality, competitor moves, and product changes are untested, and win-back cost is unknown.",
+              "key_bullets": [
+                "In hand: churn 2.0% to 3.5%, 20% win-back recovery, tickets per customer doubled",
+                "Missing: churn by cohort, plan, and tenure; price size by segment; win-back cost and 90-day retention",
+                "Untested: competitor moves, seasonality, rollout timing as a natural test"
+              ],
+              "pyramid_role": "Evidence supporting arguments",
+              "slide_id": "evidence_status",
+              "slide_number": 6,
+              "so_what": "Do not reverse the price on current evidence; commission the cohort data pull this month.",
+              "source_note": "Provided summary figures only; no uploaded dataset; assumption-led, not validated",
+              "suggested_visual": "Two-column table: evidence in hand versus evidence still missing, with owner",
+              "title": "Evidence status"
+            },
+            {
+              "action_title": "Net revenue hinges on net churn, price uplift, and support cost per customer",
+              "core_message": "Net revenue equals customers times revenue per account, reduced by net churn, adjusted for price uplift, and reduced by support and win-back cost.",
+              "key_bullets": [
+                "Net churn: gross churn 3.5% less 20% win-back, about 2.8%",
+                "Price uplift: size by segment, still to be sized",
+                "Cost drivers: support cost per ticket and win-back cost per recovered account, not yet known"
+              ],
+              "pyramid_role": "KPI and value drivers",
+              "slide_id": "driver_tree",
+              "slide_number": 7,
+              "so_what": "Track these three drivers weekly; they are the metrics the board should see.",
+              "source_note": "Model structure from team logic; driver values are placeholders, assumption-led",
+              "suggested_visual": "Driver tree diagram with net revenue at the root and three levels beneath",
+              "title": "Driver tree"
+            },
+            {
+              "action_title": "A price uplift of about 1% breaks even against 0.8 points of extra net churn",
+              "core_message": "On placeholder inputs, extra net churn of about 0.8 points per month is roughly offset by a price uplift of about 1%, so the decision turns on real segment data.",
+              "key_bullets": [
+                "Placeholder base: about 200 accounts lost at 2.0%, about 280 net at 3.5% with win-back",
+                "Break-even: about 1% price uplift on the retained base, assumption-led",
+                "Annualized: base loss moves from about 22% to about 35% (computed from stated rates)"
+              ],
+              "pyramid_role": "Quantified support for recommendation",
+              "slide_id": "financials",
+              "slide_number": 8,
+              "so_what": "Ask finance to replace placeholders with actual price, revenue, and margin data before the day 30 gate.",
+              "source_note": "Illustrative placeholders (10,000 customers, 100 per month); break-even computed; assumption-led, not validated",
+              "suggested_visual": "Scenario table: reversal, modify, grandfather, with break-even line",
+              "title": "Financials"
+            },
+            {
+              "action_title": "Modify-and-test beats full reversal, which forfeits price gain before attribution is proven",
+              "core_message": "Three options compared: keep with targeted fixes (recommended), full reversal, and grandfathering. Do-nothing is the baseline and carries the highest churn risk.",
+              "key_bullets": [
+                "Do nothing: churn stays near 3.5%, tickets stay high; baseline, not recommended",
+                "Keep and add targeted retention: medium confidence, moderate investment, recommended",
+                "Full reversal: low confidence, gives up price gain, does not fix support friction",
+                "Grandfather existing base: low confidence, complex billing, fallback for exposed segments"
+              ],
+              "pyramid_role": "Alternatives and trade-offs",
+              "slide_id": "options",
+              "slide_number": 9,
+              "so_what": "Reject full reversal now; keep grandfathering as a segment-level fallback if exposure is confirmed.",
+              "source_note": "Qualitative option comparison from the memo; no weighted scoring computed; assumption-led",
+              "suggested_visual": "Option comparison table with upside, downside, investment, and confidence",
+              "title": "Options"
+            },
+            {
+              "action_title": "Hold the headline price, fund support fixes, and cap targeted win-back offers",
+              "core_message": "Keep the headline price, fix the top friction drivers, run capped win-backs with holdouts, and reverse or grandfather specific segments only if cohort data confirms price is the driver.",
+              "key_bullets": [
+                "Keep the headline price; no blanket reversal",
+                "Fix the top one or two support drivers within 60 to 90 days",
+                "Cap win-back budget; target recovery at 35% and 80% still active at 90 days (proposed)",
+                "Trigger segment reversal if net churn stays above 2.8% at day 90"
+              ],
+              "pyramid_role": "Governing recommendation",
+              "slide_id": "recommendation",
+              "slide_number": 10,
+              "so_what": "Approve the modify path now and set the 2.8% net churn trigger for segment-level reversal.",
+              "source_note": "Recommendation from executive memo; rests on assumption-led financials and unvalidated attribution",
+              "suggested_visual": "Three-part action stack: keep, fix, test, with owner and metric per row",
+              "title": "Recommendation"
+            },
+            {
+              "action_title": "Five risks could break the plan; a 30-day cohort test addresses the largest",
+              "core_message": "Five risks could break the recommendation: wrong attribution, costly win-backs, slow support fixes, weak signalling, and incomplete data. Each has a named control.",
+              "key_bullets": [
+                "Wrong attribution: cohort test with pre-March counterfactual within 30 days",
+                "Win-back cost erodes gain: cap budget, track cost per recovered account",
+                "Support fixes slow: diagnose top three drivers in 30 days, track tickets weekly",
+                "Reversal signals weakness: frame changes as targeted clarification, agree triggers in advance",
+                "Incomplete data: prioritize finance and data pull; treat figures as assumptions"
+              ],
+              "pyramid_role": "Risks and controls",
+              "slide_id": "risks",
+              "slide_number": 11,
+              "so_what": "Fund the cohort analysis first; it protects against the costliest error, reversing the wrong thing.",
+              "source_note": "Risk register from executive memo; mitigations proposed; assumption-led",
+              "suggested_visual": "Risk table with likelihood, impact, control, and owner",
+              "title": "Risks"
+            },
+            {
+              "action_title": "Diagnose drivers and launch cohort test within 30 days, fund fixes by day 60",
+              "core_message": "Priority one is the cohort churn analysis and support driver diagnosis within 30 days. Targeted offers and fixes follow by day 60, with the keep or reverse decision at day 90.",
+              "key_bullets": [
+                "P1 by day 30: cohort churn attribution (Data Team with CFO sign-off)",
+                "P1 by day 30: top three support ticket drivers ranked (COO with Chief Customer Officer)",
+                "P2 by day 60: capped targeted offers with holdouts; top support fix started",
+                "P3 by day 60: reversal and grandfathering trigger rules set (CFO)",
+                "Day 90: keep, modify, grandfather, or reverse per segment; report to board"
+              ],
+              "pyramid_role": "Execution plan",
+              "slide_id": "roadmap",
+              "slide_number": 12,
+              "so_what": "Name the owners this week; the day 30 gate depends on cohort and ticket data arriving on time.",
+              "source_note": "Priority actions from executive memo; timing proposed; owners to confirm",
+              "suggested_visual": "Gantt-style 30/60/90 roadmap with gates and owners",
+              "title": "Roadmap"
+            },
+            {
+              "action_title": "Board approves modify-and-test now, with reversal triggers reviewed at day 90",
+              "core_message": "The board is asked to approve the modify-and-test path, the 30-day cohort analysis, the capped win-back budget, and the reversal trigger rule.",
+              "key_bullets": [
+                "Approve keep-and-modify path; no blanket reversal now",
+                "Approve cohort analysis and support diagnosis within 30 days",
+                "Approve capped win-back budget with holdouts; size to be confirmed by CFO",
+                "Approve 2.8% net churn trigger for segment-level reversal at day 90"
+              ],
+              "pyramid_role": "Decisions requested",
+              "slide_id": "takeaways",
+              "slide_number": 13,
+              "so_what": "Approve the four decisions below today so the 30-day clock starts this week.",
+              "source_note": "Decisions derived from recommendation; assumption-led, subject to executive review and data validation",
+              "suggested_visual": "Decision checklist with approve, owner, and date columns",
+              "title": "Takeaways"
+            }
+          ],
+          "supporting_arguments": [
+            "Net churn is about 2.8% after win-backs, a real but unquantified revenue loss that must be sized before any reversal",
+            "On placeholder inputs, a price uplift of about 1% offsets the extra churn, so full reversal would likely forfeit gain without proof of cause",
+            "Support tickets per customer doubled, pointing to friction that is cheaper and more durable to fix than discounting",
+            "Attribution is unproven, so a 30-day cohort test and pre-agreed triggers keep the decision reversible"
+          ]
+        },
+        "key": "deck_outline",
+        "title": "Executive Deck Storyline"
+      }
+    ],
+    "issue_tree": null,
+    "key_business_objective": "Monthly churn returns to 2.5% or below within two quarters, with a path to 2.0% (target is a proposed assumption to confirm with the decision owner).",
+    "kpi_driver_tree": [],
+    "market_customer_competitor_considerations": [
+      "Competitor price moves and customer alternatives during March to May have not been provided; they must be checked before attributing churn to price.",
+      "Price sensitivity likely differs by segment. Value-sensitive, low-usage customers are more likely to churn than heavy users, but this is a hypothesis to test, not a finding.",
+      "Customers who churned after a price rise may be more likely to return if the pricing is clarified or grandfathered, but the 20% win-back rate suggests most have moved on.",
+      "Rising support contacts may signal that customers do not understand what they are paying for, which can damage trust and referral even among retained customers.",
+      "Any public or partner-facing price change would be visible to competitors; a reversal or sudden exception could signal weakness in the market.",
+      "Market / geography: Not specified",
+      "Customer segment: Not specified"
+    ],
+    "options_evaluation": null,
+    "problem_framing": {
+      "context_summary": [
+        "Provided context (assumption-led, no uploaded data): monthly churn rose from 2.0% to 3.5% after the March price increase.",
+        "Win-back offers recovered about 20% of churned accounts; the recovery rate after 90 days and the cost per recovered account are unknown.",
+        "Support tickets per customer roughly doubled since the change; cause (price confusion, product issues, or billing friction) is not yet diagnosed.",
+        "The board storyline deliverable (10 slides) should follow this framing once the decision owner and success criteria are confirmed.",
+        "Attribution to the price change is a hypothesis: the timing correlates with March, but seasonality, competitor moves, and product changes are not yet ruled out."
+      ],
+      "decision_question": "Should we keep, modify, or partially reverse the March price increase, and if we keep it, what retention and support fixes must be funded to bring monthly churn back toward 2.0% within two quarters?",
+      "key_unknowns": [
+        "Size of the price increase by plan and segment, and whether it applied to all customers or only new or renewing ones.",
+        "Churn by cohort, plan, and tenure before and after March; whether the increase is concentrated in specific segments.",
+        "Revenue per account and gross margin by plan, needed to compute net revenue impact of churn versus price gain.",
+        "Cost per win-back offer (discount, credits, or service cost) and the 90-day retention of recovered accounts.",
+        "Root causes of support ticket growth (billing confusion, feature changes, service outages, or onboarding gaps) and whether they are linked to the price change.",
+        "Competitor price moves and customer alternatives during the same period, to rule out external causes.",
+        "Whether the price change was tested or rolled out to all customers at once, which determines how much causal confidence the data can give."
+      ],
+      "scope": {
+        "decision_owner": "CEO with CFO and Chief Customer Officer (assumed; to confirm with the business)",
+        "in_scope": [
+          "Keep, modify, or reverse decision on the March price increase",
+          "Retention levers: win-back offers, grandfathering, and targeted discounts for at-risk segments",
+          "Support ticket reduction actions linked to churn drivers",
+          "Board-level financial impact: revenue, churn, and win-back cost",
+          "Measurement design and stage gates for the decision"
+        ],
+        "out_of_scope": [
+          "Full pricing strategy redesign or new tier architecture (separate workstream)",
+          "Product roadmap changes unrelated to churn or support drivers",
+          "Marketing acquisition spend and channel mix",
+          "Long-term valuation or fundraising implications",
+          "Detailed operational redesign of the support organization beyond ticket drivers"
+        ]
+      },
+      "scq": {
+        "complication": "Monthly churn rose from 2.0% to 3.5%, a 1.5-point increase. Assuming a constant rate, that implies roughly 35% of the base lost per year versus about 22% at 2.0% (computed from the stated rates). Win-back offers recovered about 20% of churned accounts, which means most churn was not recovered, and win-back offers carry a cost. Support tickets per customer doubled, which signals friction that adds cost and may be driving churn. The price gain may already be offset by lost revenue.",
+        "question": "Which combination of pricing, retention, and service actions maximizes net revenue and customer value over the next two quarters, and what is the decision rule for reversing or modifying the price increase?",
+        "situation": "The business raised prices in March. Before the change, monthly churn was about 2.0%. Win-back offers are an established retention lever. Support volume per customer was stable before the change. All figures are from the provided business context, not uploaded data."
+      },
+      "success_criteria": [
+        "Monthly churn returns to 2.5% or below within two quarters, with a path to 2.0% (target is a proposed assumption to confirm with the decision owner).",
+        "Net revenue impact of the March price change, after churned revenue and win-back costs, is positive versus a pre-change counterfactual, measured on a monthly cohort basis.",
+        "Win-back recovery rate is at least 35% of churned accounts, and at least 80% of recovered accounts remain active 90 days after recovery (proposed targets).",
+        "Support tickets per customer return to within 10% of the pre-March baseline within two quarters.",
+        "Segment-level churn is attributed to price exposure versus other drivers using cohort analysis, with a clear result in 30 days.",
+        "Decision on keep, modify, or reverse is made within 30 days, with a stage-gate review at 60 and 90 days."
+      ]
+    },
+    "root_cause": null,
+    "situation_context": [
+      "Business problem: Turn these findings into a 10-slide board deck storyline: monthly churn rose from 2.0% to 3.5% after our March price increase; win-back offers recovered 20% of churned accounts; support tickets per customer doubled.",
+      "Geography: Not specified",
+      "Target customers: Not specified",
+      "Budget: Not specified",
+      "Constraints: Not specified",
+      "Provided context (assumption-led, no uploaded data): monthly churn rose from 2.0% to 3.5% after the March price increase.",
+      "Win-back offers recovered about 20% of churned accounts; the recovery rate after 90 days and the cost per recovered account are unknown.",
+      "Support tickets per customer roughly doubled since the change; cause (price confusion, product issues, or billing friction) is not yet diagnosed.",
+      "The board storyline deliverable (10 slides) should follow this framing once the decision owner and success criteria are confirmed.",
+      "Attribution to the price change is a hypothesis: the timing correlates with March, but seasonality, competitor moves, and product changes are not yet ruled out."
+    ],
+    "stakeholder_lens": {
+      "CEO": [
+        "Wants a clear answer on whether the price increase was a mistake and what to tell the board.",
+        "Needs the reversal trigger and timeline to avoid a drawn-out debate.",
+        "Will weigh brand trust and signalling against revenue gain."
+      ],
+      "CFO": [
+        "Needs net revenue after churn, win-back cost, and support cost, not headline price gain.",
+        "Will want the breakeven and lifetime value logic validated before accepting the net view.",
+        "Will want capped budgets and a clear cost per recovered account."
+      ],
+      "COO": [
+        "Owns the support driver fixes and needs ticket root causes diagnosed quickly.",
+        "Will ask which fixes can be delivered within existing capacity.",
+        "Needs clarity on billing or product changes that touch operations."
+      ],
+      "Data Team": [
+        "Needs cohort data by plan, tenure, and price exposure, and confirmation of whether rollout was staggered.",
+        "Will flag that causal confidence is limited without a holdout or pre-change counterfactual.",
+        "Needs clean definitions of churn, win-back, and recovered-account retention before analysis begins."
+      ]
+    },
+    "strategic_options": [
+      {
+        "confidence_level": "Medium",
+        "decision_implication": "Commits to funding support fixes and cohort measurement now; sets explicit reversal triggers so the decision can change without a full reset.",
+        "description": "Hold the headline price. Launch targeted offers for the highest-risk price-exposed segments, fund the top support-driver fixes, and measure everything by cohort.",
+        "downside": "If churn is mainly price-driven in value-sensitive segments, targeted offers may not close the gap and the decision will need to be revisited at the day 60 and 90 gates.",
+        "expected_impact": "Net churn toward 2.5% within two quarters (assumption-led); most of the price gain retained; support tickets per customer back within 10% of baseline.",
+        "investment_required": "Moderate: cohort analytics, support root-cause work, and a capped budget for targeted offers (amount to size once win-back cost is known).",
+        "option": "Keep the price increase and add targeted retention (recommended)",
+        "upside": "Preserves most of the price gain and fixes the friction that may be causing churn. Lowest regret if churn is driven by support problems rather than price itself."
+      },
+      {
+        "confidence_level": "Low",
+        "decision_implication": "Only justified if cohort analysis shows price is the dominant driver across most segments and the net revenue gain is negative after win-back costs.",
+        "description": "Return all customers to pre-March pricing and communicate the change as a response to customer feedback.",
+        "downside": "Gives up the full price gain on the retained base; if churn is driven by support or billing friction, reversal will not fix it. Reversing also sets a precedent that weakens future pricing decisions.",
+        "expected_impact": "Churn may fall toward the 2.0% baseline if price is the sole cause, but net revenue would likely decline versus the current state (assumption-led).",
+        "investment_required": "Low direct cost, but high opportunity cost and potential billing and communication effort.",
+        "option": "Full reversal of the March price increase",
+        "upside": "Fastest route to lower churn if price is the main driver. Simple to explain and may improve sentiment quickly."
+      },
+      {
+        "confidence_level": "Low",
+        "decision_implication": "Suitable if cohort analysis shows the churn is concentrated in existing customers facing a large increase at renewal; requires a clear billing and communication plan.",
+        "description": "Keep existing customers on their prior prices and apply the new price to new sign-ups and renewals from a set date.",
+        "downside": "Forgoes revenue on the existing base, creates price fairness and complexity issues, and may still not address support-driven churn.",
+        "expected_impact": "Churn reduction among grandfathered cohorts is likely; revenue gain is smaller than the full increase (assumption-led, to size once plan-level data is available).",
+        "investment_required": "Moderate: billing configuration, customer communication, and tracking of two price cohorts.",
+        "option": "Grandfather the existing base and apply the increase to new customers only",
+        "upside": "Protects the at-risk installed base while preserving price on new customers; may reduce churn among the most price-sensitive existing customers quickly."
+      }
+    ],
+    "usage": {
+      "steps": [
+        {
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1427,
+          "cost_usd": 0.000295,
+          "input_tokens": 771,
+          "latency_seconds": 2.729,
+          "model": "claude-haiku-5-5",
+          "output_tokens": 408,
+          "step_key": "router",
+          "step_title": "Request Routing"
+        },
+        {
+          "cache_creation_input_tokens": 3585,
+          "cache_read_input_tokens": 0,
+          "cost_usd": 0.001624,
+          "input_tokens": 337,
+          "latency_seconds": 12.615,
+          "model": "claude-haiku-5-5",
+          "output_tokens": 2284,
+          "step_key": "problem_framing",
+          "step_title": "Decision Question"
+        },
+        {
+          "cache_creation_input_tokens": 6995,
+          "cache_read_input_tokens": 0,
+          "cost_usd": 0.004515,
+          "input_tokens": 792,
+          "latency_seconds": 35.229,
+          "model": "claude-haiku-5-5",
+          "output_tokens": 7122,
+          "step_key": "executive_memo",
+          "step_title": "Executive Memo"
+        },
+        {
+          "cache_creation_input_tokens": 10952,
+          "cache_read_input_tokens": 0,
+          "cost_usd": 0.005517,
+          "input_tokens": 1285,
+          "latency_seconds": 34.276,
+          "model": "claude-haiku-5-5",
+          "output_tokens": 8039,
+          "step_key": "deck_outline",
+          "step_title": "Executive Deck Storyline"
+        }
+      ]
+    }
+  }
+}

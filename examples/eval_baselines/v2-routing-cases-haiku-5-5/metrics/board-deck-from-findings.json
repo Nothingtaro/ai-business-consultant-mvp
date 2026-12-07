@@ -1,0 +1,12 @@
+{
+  "name": "Board deck from findings",
+  "status": "done",
+  "wall_seconds": 84.95401309999943,
+  "mode": "selective",
+  "steps": [
+    "problem_framing",
+    "executive_memo",
+    "deck_outline"
+  ],
+  "intent": "report_design"
+}

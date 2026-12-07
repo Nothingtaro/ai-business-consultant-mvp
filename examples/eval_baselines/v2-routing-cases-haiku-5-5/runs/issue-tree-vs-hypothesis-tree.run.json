@@ -1,0 +1,200 @@
+{
+  "name": "Issue tree vs hypothesis tree",
+  "report": {
+    "action_plan": {
+      "next_30_days": [],
+      "next_60_days": [],
+      "next_90_days": [],
+      "priority_actions": []
+    },
+    "advisor_answer": {
+      "answer": "An issue tree breaks a question into mutually exclusive, collectively exhaustive sub-questions to structure the problem and make sure nothing is missed, while a hypothesis tree starts from a proposed answer and breaks it into testable claims that the team then tries to prove or disprove. Use an issue tree when the problem is poorly defined or the team needs to map the territory first, and a hypothesis tree when time is limited and the team already has a working view it can test quickly. For most consulting-style problems with a deadline, the best practice is to build an issue tree to scope the problem, then convert its most promising branches into a hypothesis tree to drive the analysis.",
+      "assumptions": [
+        "The user is a business or consulting team member asking for conceptual guidance, not a specific problem to solve.",
+        "No budget, geography, customer, or constraint details were supplied, so the advice is generic and assumption-led rather than based on project data.",
+        "The most likely case is a time-bounded analytical problem with some access to data, where the team must decide what to analyze first.",
+        "The distinction described is the common usage in management consulting; terminology varies across firms, so the team should align on definitions before using them."
+      ],
+      "caveats": [
+        "If the problem is already well defined and the answer is largely known, an issue tree adds little and a simple hypothesis check is enough.",
+        "A hypothesis tree can bias the team toward confirming its initial view if leaves are not written as falsifiable statements with explicit disproof criteria.",
+        "Neither tool replaces judgment about which branches matter; both should be pruned using materiality, which requires numbers that are not yet available here.",
+        "Using the two tools in sequence is a practical default, not a universal rule; for a very simple question a single structure may be enough."
+      ],
+      "deeper_analysis_reason": "",
+      "deeper_analysis_recommended": false,
+      "key_points": [
+        "Issue tree: starts from a question (e.g., why is margin falling?) and decomposes it arithmetically or logically into branches such as volume, price, and cost. Its job is coverage: it shows what could be true and guarantees the team does not overlook a driver.",
+        "Hypothesis tree: starts from a answer (e.g., margin is falling because discounting increased in one channel) and decomposes it into the conditions that must be true for that answer to hold, each with an analysis that would confirm or reject it. Its job is speed and focus.",
+        "Choose the issue tree when the owner, scope, or root cause is unclear, when the team is new to the domain, or when stakeholders disagree on what the problem is. Its weakness is that it can grow large and produce analysis without a decision.",
+        "Choose the hypothesis tree when the team has data access, a deadline, and a plausible initial answer. Each leaf should name the evidence that would disprove it, so the team can kill wrong branches early rather than analyze everything.",
+        "Common failure mode: teams build a hypothesis tree too early and confirm their favourite idea, or build an issue tree and never reach a so-what. Good practice is to state a falsifiable hypothesis at each leaf and set a stopping rule for each branch."
+      ],
+      "recommended_next_step": "Write the specific business question the team must answer, then draft a one-level issue tree (three to five MECE branches) and mark the one or two branches most likely to decide the answer as hypotheses with a disproof test for each."
+    },
+    "analysis_plan": null,
+    "analytics_plan": null,
+    "assumption_register": [],
+    "business_input": {
+      "budget": "Not specified",
+      "constraints": "Not specified",
+      "economics": null,
+      "expected_output": "Not specified",
+      "geography": "Not specified",
+      "problem": "Explain the difference between an issue tree and a hypothesis tree, and when a team should use each.",
+      "target_customers": "Not specified"
+    },
+    "capacity_model": null,
+    "consulting_work_automated": [
+      "Problem framing and decision-question sharpening",
+      "Issue tree and hypothesis tree generation",
+      "Analytics plan and data request drafting",
+      "Assumption-led KPI, driver, scenario, and sensitivity structure",
+      "Strategic option comparison and recommendation drafting",
+      "Executive memo, slide storyline, and partner-style critique"
+    ],
+    "critic": null,
+    "data_analysis_results": [],
+    "data_gaps": [],
+    "data_insight": null,
+    "data_profile": null,
+    "data_request_list": [],
+    "decision_roadmap": [
+      "Align on the decision question, success criteria, and non-negotiable constraints.",
+      "Validate the highest-risk assumptions with the requested data and targeted analysis.",
+      "Compare strategic options using expected impact, investment, risk, and confidence.",
+      "Make a stage-gate decision: proceed, pilot, defer, or stop."
+    ],
+    "deck_outline": null,
+    "evidence_register": [],
+    "execution_plan": {
+      "decision": {
+        "archetype": "other",
+        "capabilities": [],
+        "complexity": "low",
+        "confidence": "high",
+        "expected_output": "direct_answer",
+        "intent": "general_question",
+        "is_diagnostic": false,
+        "needs_economics": false,
+        "rationale": "This asks for a definition and guidance on when to use two standard problem-structuring frameworks, which can be answered from business knowledge without company-specific analysis."
+      },
+      "layers": [
+        [
+          "advisor"
+        ]
+      ],
+      "mode": "single",
+      "notes": [],
+      "source": "router",
+      "steps": [
+        "advisor"
+      ]
+    },
+    "executive_memo": null,
+    "expected_impact": [
+      "Expected impact is assumption-led until operating, customer, and financial data are uploaded."
+    ],
+    "experiment_design": null,
+    "financial_assumptions": null,
+    "financial_model": null,
+    "human_judgment_needed": [
+      "Validate market, customer, operational, and financial facts with real data.",
+      "Challenge assumptions, confidence levels, and risks before committing resources.",
+      "Apply executive judgment on timing, organizational appetite, politics, and tradeoffs.",
+      "Approve the final recommendation and accountability for execution."
+    ],
+    "hypotheses": null,
+    "insight_synthesis": null,
+    "intermediate_results": [
+      {
+        "content": "```json\n{\n  \"answer\": \"An issue tree breaks a question into mutually exclusive, collectively exhaustive sub-questions to structure the problem and make sure nothing is missed, while a hypothesis tree starts from a proposed answer and breaks it into testable claims that the team then tries to prove or disprove. Use an issue tree when the problem is poorly defined or the team needs to map the territory first, and a hypothesis tree when time is limited and the team already has a working view it can test quickly. For most consulting-style problems with a deadline, the best practice is to build an issue tree to scope the problem, then convert its most promising branches into a hypothesis tree to drive the analysis.\",\n  \"key_points\": [\n    \"Issue tree: starts from a question (e.g., why is margin falling?) and decomposes it arithmetically or logically into branches such as volume, price, and cost. Its job is coverage: it shows what could be true and guarantees the team does not overlook a driver.\",\n    \"Hypothesis tree: starts from a answer (e.g., margin is falling because discounting increased in one channel) and decomposes it into the conditions that must be true for that answer to hold, each with an analysis that would confirm or reject it. Its job is speed and focus.\",\n    \"Choose the issue tree when the owner, scope, or root cause is unclear, when the team is new to the domain, or when stakeholders disagree on what the problem is. Its weakness is that it can grow large and produce analysis without a decision.\",\n    \"Choose the hypothesis tree when the team has data access, a deadline, and a plausible initial answer. Each leaf should name the evidence that would disprove it, so the team can kill wrong branches early rather than analyze everything.\",\n    \"Common failure mode: teams build a hypothesis tree too early and confirm their favourite idea, or build an issue tree and never reach a so-what. Good practice is to state a falsifiable hypothesis at each leaf and set a stopping rule for each branch.\"\n  ],\n  \"assumptions\": [\n    \"The user is a business or consulting team member asking for conceptual guidance, not a specific problem to solve.\",\n    \"No budget, geography, customer, or constraint details were supplied, so the advice is generic and assumption-led rather than based on project data.\",\n    \"The most likely case is a time-bounded analytical problem with some access to data, where the team must decide what to analyze first.\",\n    \"The distinction described is the common usage in management consulting; terminology varies across firms, so the team should align on definitions before using them.\"\n  ],\n  \"caveats\": [\n    \"If the problem is already well defined and the answer is largely known, an issue tree adds little and a simple hypothesis check is enough.\",\n    \"A hypothesis tree can bias the team toward confirming its initial view if leaves are not written as falsifiable statements with explicit disproof criteria.\",\n    \"Neither tool replaces judgment about which branches matter; both should be pruned using materiality, which requires numbers that are not yet available here.\",\n    \"Using the two tools in sequence is a practical default, not a universal rule; for a very simple question a single structure may be enough.\"\n  ],\n  \"recommended_next_step\": \"Write the specific business question the team must answer, then draft a one-level issue tree (three to five MECE branches) and mark the one or two branches most likely to decide the answer as hypotheses with a disproof test for each.\",\n  \"deeper_analysis_recommended\": false,\n  \"deeper_analysis_reason\": \"\"\n}\n```",
+        "data": {
+          "answer": "An issue tree breaks a question into mutually exclusive, collectively exhaustive sub-questions to structure the problem and make sure nothing is missed, while a hypothesis tree starts from a proposed answer and breaks it into testable claims that the team then tries to prove or disprove. Use an issue tree when the problem is poorly defined or the team needs to map the territory first, and a hypothesis tree when time is limited and the team already has a working view it can test quickly. For most consulting-style problems with a deadline, the best practice is to build an issue tree to scope the problem, then convert its most promising branches into a hypothesis tree to drive the analysis.",
+          "assumptions": [
+            "The user is a business or consulting team member asking for conceptual guidance, not a specific problem to solve.",
+            "No budget, geography, customer, or constraint details were supplied, so the advice is generic and assumption-led rather than based on project data.",
+            "The most likely case is a time-bounded analytical problem with some access to data, where the team must decide what to analyze first.",
+            "The distinction described is the common usage in management consulting; terminology varies across firms, so the team should align on definitions before using them."
+          ],
+          "caveats": [
+            "If the problem is already well defined and the answer is largely known, an issue tree adds little and a simple hypothesis check is enough.",
+            "A hypothesis tree can bias the team toward confirming its initial view if leaves are not written as falsifiable statements with explicit disproof criteria.",
+            "Neither tool replaces judgment about which branches matter; both should be pruned using materiality, which requires numbers that are not yet available here.",
+            "Using the two tools in sequence is a practical default, not a universal rule; for a very simple question a single structure may be enough."
+          ],
+          "deeper_analysis_reason": "",
+          "deeper_analysis_recommended": false,
+          "key_points": [
+            "Issue tree: starts from a question (e.g., why is margin falling?) and decomposes it arithmetically or logically into branches such as volume, price, and cost. Its job is coverage: it shows what could be true and guarantees the team does not overlook a driver.",
+            "Hypothesis tree: starts from a answer (e.g., margin is falling because discounting increased in one channel) and decomposes it into the conditions that must be true for that answer to hold, each with an analysis that would confirm or reject it. Its job is speed and focus.",
+            "Choose the issue tree when the owner, scope, or root cause is unclear, when the team is new to the domain, or when stakeholders disagree on what the problem is. Its weakness is that it can grow large and produce analysis without a decision.",
+            "Choose the hypothesis tree when the team has data access, a deadline, and a plausible initial answer. Each leaf should name the evidence that would disprove it, so the team can kill wrong branches early rather than analyze everything.",
+            "Common failure mode: teams build a hypothesis tree too early and confirm their favourite idea, or build an issue tree and never reach a so-what. Good practice is to state a falsifiable hypothesis at each leaf and set a stopping rule for each branch."
+          ],
+          "recommended_next_step": "Write the specific business question the team must answer, then draft a one-level issue tree (three to five MECE branches) and mark the one or two branches most likely to decide the answer as hypotheses with a disproof test for each."
+        },
+        "key": "advisor",
+        "title": "Direct Answer"
+      }
+    ],
+    "issue_tree": null,
+    "key_business_objective": "Clarify the decision and identify the highest-value path forward.",
+    "kpi_driver_tree": [],
+    "market_customer_competitor_considerations": [
+      "Market / geography: Not specified",
+      "Customer segment: Not specified"
+    ],
+    "options_evaluation": null,
+    "problem_framing": null,
+    "root_cause": null,
+    "situation_context": [
+      "Business problem: Explain the difference between an issue tree and a hypothesis tree, and when a team should use each.",
+      "Geography: Not specified",
+      "Target customers: Not specified",
+      "Budget: Not specified",
+      "Constraints: Not specified"
+    ],
+    "stakeholder_lens": {
+      "CEO": [
+        "Strategic fit, growth upside, competitive timing, and decision clarity."
+      ],
+      "CFO": [
+        "Investment required, downside exposure, payback logic, and assumption sensitivity."
+      ],
+      "COO": [
+        "Operational feasibility, execution capacity, process change, and near-term risks."
+      ],
+      "Data Team": [
+        "Data availability, metric definitions, instrumentation gaps, and validation plan."
+      ]
+    },
+    "strategic_options": [],
+    "usage": {
+      "steps": [
+        {
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 1382,
+          "cost_usd": 0.000155,
+          "input_tokens": 771,
+          "latency_seconds": 1.494,
+          "model": "claude-haiku-5-5",
+          "output_tokens": 128,
+          "step_key": "router",
+          "step_title": "Request Routing"
+        },
+        {
+          "cache_creation_input_tokens": 2721,
+          "cache_read_input_tokens": 0,
+          "cost_usd": 0.000912,
+          "input_tokens": 372,
+          "latency_seconds": 7.329,
+          "model": "claude-haiku-5-5",
+          "output_tokens": 1069,
+          "step_key": "advisor",
+          "step_title": "Direct Answer"
+        }
+      ]
+    }
+  }
+}

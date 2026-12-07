@@ -1,0 +1,151 @@
+/* Client report (A4 portrait). Sizes follow measured strategy-firm reports:
+   10/14 pt body, one text column of about 128 mm with a 42 mm side column
+   for section numbers, key figures and wide exhibits; one accent colour;
+   tables with horizontal rules only. Theme tokens are the variables below;
+   @page rules cannot read variables, so their colours are repeated there. */
+
+:root {
+  --ink: #212427;
+  --body: #3a3f45;
+  --muted: #6b7078;
+  --rule: #d9dbde;
+  --accent: #0f5f5c;
+  --illustrative: #b07a1c;  /* underline only: 3.7:1 */
+  --illustrative-text: #8a5d12;  /* sticker text: 5.8:1 */
+  --side: 42mm;
+}
+
+@font-face { font-family: Plex; src: url(fonts/IBMPlexSans-Regular.ttf); font-weight: 400; font-style: normal; }
+@font-face { font-family: Plex; src: url(fonts/IBMPlexSans-Italic.ttf); font-weight: 400; font-style: italic; }
+@font-face { font-family: Plex; src: url(fonts/IBMPlexSans-SemiBold.ttf); font-weight: 600; font-style: normal; }
+@font-face { font-family: Plex; src: url(fonts/IBMPlexSans-Bold.ttf); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Plex Thai"; src: url(fonts/IBMPlexSansThai-Regular.ttf); font-weight: 400; }
+@font-face { font-family: "Plex Thai"; src: url(fonts/IBMPlexSansThai-SemiBold.ttf); font-weight: 600; }
+@font-face { font-family: "Plex Thai"; src: url(fonts/IBMPlexSansThai-Bold.ttf); font-weight: 700; }
+
+@page {
+  size: A4;
+  margin: 22mm 20mm 20mm 20mm;
+  @top-right {
+    content: string(section, start);
+    font-family: Plex, "Plex Thai"; font-size: 7.5pt; color: #6b7078;
+    vertical-align: bottom; padding-bottom: 5mm;
+  }
+  @bottom-left {
+    content: string(doc-title);
+    font-family: Plex, "Plex Thai"; font-size: 7.5pt; color: #6b7078;
+    vertical-align: top; padding-top: 5mm; width: 120mm;
+  }
+  @bottom-right {
+    content: "Confidential   " counter(page);
+    font-family: Plex, "Plex Thai"; font-size: 7.5pt; color: #6b7078;
+    vertical-align: top; padding-top: 5mm;
+  }
+}
+@page :first {
+  margin: 0;
+  @top-right { content: none; }
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+
+html { font-family: Plex, "Plex Thai", sans-serif; font-size: 10pt; line-height: 14pt; color: var(--ink); }
+body { margin: 0; }
+p { margin: 0 0 3mm; orphans: 2; widows: 2; }
+ul, ol { margin: 0 0 3.5mm; padding-left: 5mm; }
+li { margin-bottom: 1.6mm; orphans: 2; widows: 2; }
+ul li::marker { color: var(--muted); }
+h2, h3 { break-after: avoid; }
+
+/* Cover */
+.cover {
+  height: 297mm; box-sizing: border-box; padding: 30mm 24mm 0; position: relative;
+  break-after: page;
+}
+.cover-kicker { font-size: 9pt; color: var(--muted); margin: 0 0 66mm; }
+.status {
+  display: inline-block; margin-right: 3mm; padding: 0.6mm 2mm; border: 0.75pt solid var(--ink);
+  color: var(--ink); font-weight: 600; font-size: 7.5pt; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.cover-title {
+  string-set: doc-title content(text);
+  font-size: 26pt; line-height: 32pt; font-weight: 600; margin: 0 0 6mm;
+  padding-top: 6mm; border-top: 2pt solid var(--accent); max-width: 150mm;
+  bookmark-level: none;
+}
+.cover-question { font-size: 11pt; line-height: 16pt; color: var(--body); max-width: 145mm; margin: 0 0 12mm; }
+.cover-brief { margin: 0; }
+.cover-brief div { display: inline-block; width: 52mm; vertical-align: top; margin: 0 4mm 4mm 0; }
+.cover-brief dt { font-size: 7.5pt; color: var(--muted); }
+.cover-brief dd { margin: 0.5mm 0 0; font-size: 9pt; line-height: 12.5pt; }
+.cover-foot {
+  position: absolute; left: 24mm; right: 24mm; bottom: 20mm;
+  font-size: 8pt; line-height: 11.5pt; color: var(--body);
+  border-top: 0.5pt solid var(--rule); padding-top: 3mm;
+}
+.cover-foot h3 { font-size: 8pt; line-height: 11.5pt; margin: 0 0 1mm; }
+.cover-foot p { margin: 0 0 1.2mm; max-width: 150mm; }
+
+
+/* Sections: text column with a side column on the left */
+.summary, .body, .appendix { margin-left: var(--side); position: relative; }
+/* The summary and the appendix start a page; body sections follow on, so a
+   short section does not leave a near-empty page behind it. */
+.summary, .appendix-start + .appendix { break-before: page; }
+.summary + .body { break-before: page; }
+.body + .body, .appendix + .appendix { margin-top: 13mm; }
+.standfirst { break-after: avoid; }
+h2 {
+  position: relative; string-set: section attr(data-label);
+  font-size: 17pt; line-height: 22pt; font-weight: 600; margin: 0 0 4mm;
+  bookmark-level: 1; bookmark-label: content(text);
+}
+.sec-no {
+  position: absolute; left: calc(-1 * var(--side)); top: 0; width: 30mm;
+  font-size: 22pt; line-height: 22pt; font-weight: 600; color: var(--accent);
+}
+.summary h2 { margin-bottom: 6mm; }
+h3 { font-size: 10pt; line-height: 14pt; font-weight: 600; margin: 5mm 0 1.5mm; bookmark-level: none; }
+.standfirst { font-size: 10.5pt; line-height: 15pt; color: var(--body); margin: 0 0 5mm; }
+
+/* Executive summary: key figures in the side column */
+.figures { position: absolute; left: calc(-1 * var(--side)); top: 13mm; width: 34mm; }
+.figure-value { font-size: 15pt; line-height: 18pt; font-weight: 600; color: var(--accent); margin: 0 0 1mm; }
+.figure-label { font-size: 7.5pt; line-height: 9.5pt; color: var(--muted); margin: 0 0 6mm; }
+.lead { font-size: 11.5pt; line-height: 16.5pt; margin-bottom: 5mm; }
+.points { padding-left: 0; list-style: none; }
+.points li { margin-bottom: 2.6mm; padding-left: 3.5mm; border-left: 1.5pt solid var(--rule); }
+.points strong { font-weight: 600; color: var(--ink); }
+
+/* Exhibits */
+.exhibit { margin: 5mm 0 6mm; }
+.exhibit.keep { break-inside: avoid; }
+/* A caption never stays behind at the foot of a page without its exhibit */
+figcaption { break-inside: avoid; break-after: avoid; }
+thead { break-after: avoid; }
+.exhibit.wide { margin-left: calc(-1 * var(--side)); }
+figcaption {
+  font-size: 9.5pt; line-height: 13pt; font-weight: 600; margin-bottom: 2.5mm;
+  border-top: 1.2pt solid var(--ink); padding-top: 1.5mm;
+}
+.exhibit-no { display: block; font-size: 7.5pt; line-height: 10pt; color: var(--muted); margin-bottom: 0.5mm; }
+/* Top right of the exhibit, where consulting readers look for it */
+.sticker {
+  float: right; font-weight: 600; font-size: 7pt; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--illustrative-text); border: 0.6pt solid var(--illustrative); padding: 0 1.5mm;
+}
+.unit { display: block; font-weight: 400; font-size: 8pt; line-height: 11pt; color: var(--muted); margin-top: 0.5mm; }
+table { width: 100%; border-collapse: collapse; font-size: 8.5pt; line-height: 11.5pt; font-variant-numeric: tabular-nums; }
+th {
+  text-align: left; font-weight: 600; color: var(--muted); vertical-align: bottom;
+  border-bottom: 0.75pt solid var(--ink); padding: 0 2.5mm 1.5mm 0;
+}
+td { vertical-align: top; border-bottom: 0.5pt solid var(--rule); padding: 1.6mm 2.5mm 1.6mm 0; }
+th:last-child, td:last-child { padding-right: 0; }
+.num { text-align: right; }
+tr { break-inside: avoid; }
+.source { font-size: 7.5pt; line-height: 10pt; color: var(--muted); margin: 1.5mm 0 0; }
+svg.chart { display: block; width: 100%; height: auto; }
+
+/* An assumption-led figure: dashed underline, as in the workspace */
+.illus { border-bottom: 0.8pt dashed var(--illustrative); }

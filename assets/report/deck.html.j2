@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+{# The deck. Every value below comes from agent output or the brief:
+   autoescaped, never marked safe, except the SVG charts that pdf_exporter.py
+   builds from engine numbers with their labels escaped, and the Harvey balls
+   and the risk matrix deck_pdf_exporter.py draws from numbers.
+   A slide's title, sticker and source are running elements: the renderer
+   prints them in the page's corners, and repeats them, the title ending
+   ", cont.", on any page the slide's content flows onto. #}
+{% macro cell(c) -%}
+  {%- if c.illustrative %}<span class="illus">{{ c.text }}</span>{% else %}{{ c.text }}{% endif -%}
+{%- endmacro %}
+{% macro text_block(b) %}
+  {% if b.kind == "p" %}
+    <p>{{ b.text }}</p>
+  {% elif b.kind == "subhead" %}
+    <h3>{{ b.text }}</h3>
+  {% elif b.kind == "callouts" and b.items %}
+    <ul class="callouts">{% for item in b.items %}<li>{{ item }}</li>{% endfor %}</ul>
+  {% elif b.kind == "list" and b.items %}
+    {% if b.ordered %}<ol>{% else %}<ul>{% endif %}
+      {% for item in b.items %}<li>{{ item }}</li>{% endfor %}
+    {% if b.ordered %}</ol>{% else %}</ul>{% endif %}
+  {% endif %}
+{% endmacro %}
+{% macro exhibit(b, caption_title) %}
+  <figure class="exhibit {{ b.kind }}">
+    {% if caption_title or b.unit %}
+      <figcaption>{% if caption_title %}<span class="caption-title">{{ caption_title }}</span>{% endif %}
+        {% if b.unit %}<span class="unit">{{ b.unit }}</span>{% endif %}</figcaption>
+    {% endif %}
+    {% if b.kind == "chart" %}
+      {{ b.svg }}
+    {% elif b.kind == "matrix" %}
+      <div class="matrix-layout">
+        <div class="matrix-drawing">{{ b.svg }}</div>
+        <div class="matrix-legend">
+          <table class="legend">
+            <thead><tr>{% for h in b.headers %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+            <tbody>
+              {% for row in b.rows %}
+                <tr><td class="dot"><span>{{ row[0].text }}</span></td><td class="risk">{{ row[1].text }}</td><td>{{ row[2].text }}</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    {% elif b.kind in ("pillars", "track") %}
+      <ol class="{{ b.kind }}">
+        {% for item in b.items %}
+          {% set label = b.headers[loop.index0] %}
+          <li>{% if label %}<p class="label">{{ label }}</p>{% endif %}<p>{{ item }}</p></li>
+        {% endfor %}
+      </ol>
+    {% else %}
+      <table{% if b.numeric_columns %} class="scored"{% endif %}>
+        <thead><tr>{% for h in b.headers %}<th{% if loop.index0 in b.mark_columns %} class="mark-col"{% elif loop.index0 in b.numeric_columns %} class="num"{% endif %}>{{ h }}</th>{% endfor %}</tr></thead>
+        <tbody>
+          {% for row in b.rows %}
+            <tr{% if loop.index0 == b.lead_row %} class="lead"{% endif %}>{% for c in row %}<td{% if loop.index0 in b.mark_columns %} class="mark-col"{% elif c.numeric %} class="num"{% endif %}>
+              {%- if c.mark %}<span class="mark{% if c.text %} with-text{% endif %}">{{ c.mark }}</span>{% endif %}{{ cell(c) }}</td>{% endfor %}</tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </figure>
+{% endmacro %}
+{# A page's fit: the scale of its type and of its spacing, chosen so the page fills its slide. #}
+{% macro fit_style(fit) %}{% if fit %} style="--type: {{ fit[0] }}; --space: {{ fit[1] }}"{% endif %}{% endmacro %}
+{% macro corners(title, sticker, source, note, long) %}
+  <header class="head{% if long %} long{% endif %}"><h2>{{ title }}</h2></header>
+  <header class="head{% if long %} long{% endif %}"><h2>{{ title }}, cont.</h2></header>
+  <div class="sticker-run">{% if sticker %}<span class="sticker">{{ sticker }}</span>{% endif %}</div>
+  <div class="source-run">
+    {% if source %}<p>Source: {{ source }}</p>{% endif %}
+    {% if note %}<p>Note: {{ note }}</p>{% endif %}
+  </div>
+{% endmacro %}
+{% macro slide(s) %}
+  <section class="slide page-{{ s.key }}{% if s.has_side %} with-side{% endif %}{% if s.appendix %} appendix-page{% else %} body-page{% endif %}" id="slide-{{ s.anchor or s.key }}"{{ fit_style(s.fit) }}>
+    {{ corners(s.title, s.sticker, s.source, s.note, s.long_title) }}
+    <div class="bookmark{% if s.appendix %} sub{% endif %}" data-title="{{ s.title }}"></div>
+    {% if s.has_side %}
+      <aside class="side">
+        {% if s.figures %}
+          <div class="figures">
+            {% for f in s.figures %}
+              <div class="figure"><p class="figure-value">{% if f.illustrative %}<span class="illus">{{ f.value }}</span>{% else %}{{ f.value }}{% endif %}</p>
+                <p class="figure-label">{{ f.label }}</p></div>
+            {% endfor %}
+          </div>
+        {% endif %}
+        {% for b in s.side %}{{ text_block(b) }}{% endfor %}
+      </aside>
+    {% endif %}
+    <div class="main">
+      {% for b in s.main %}{{ text_block(b) }}{% endfor %}
+      {% if s.exhibit %}{{ exhibit(s.exhibit, s.caption_title) }}{% endif %}
+      {% if s.below %}<div class="below">{% for b in s.below %}{{ text_block(b) }}{% endfor %}</div>{% endif %}
+    </div>
+  </section>
+{% endmacro %}
+<html lang="{{ doc.lang }}">
+<head>
+<meta charset="utf-8">
+<title>{{ doc.title }}</title>
+<meta name="author" content="AI Consulting OS">
+<meta name="description" content="{{ doc.ai_statement }}">
+<meta name="keywords" content="decision deck, {{ doc.status }}">
+<meta name="dcterms.created" content="{{ doc.created }}">
+<style>{{ css }}</style>
+</head>
+<body>
+
+<section class="cover">
+  <p class="cover-kicker"><span class="status">{{ doc.status }}</span>Decision deck · {{ doc.date }} · Confidential</p>
+  <h1 class="cover-title">{{ doc.title }}</h1>
+  {% if doc.question != doc.title %}<p class="cover-question">{{ doc.question }}</p>{% endif %}
+  {% if doc.brief %}
+    <dl class="cover-brief">
+      {% for label, value in doc.brief %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endfor %}
+    </dl>
+  {% endif %}
+  <div class="cover-foot">
+    <h3>Use of this document</h3>
+    {% for line in doc.use_note %}<p>{{ line }}</p>{% endfor %}
+  </div>
+</section>
+
+{# One summary page; a measurement render sets several, each at its own fit. #}
+{% for fit, anchor in summaries %}
+<section class="slide summary with-side" id="slide-{{ anchor }}"{{ fit_style(fit) }}>
+  {{ corners(doc.summary_title, "", "", "", doc.summary_title|length > 150) }}
+  <div class="bookmark" data-title="Summary"></div>
+  {% if doc.decisions %}
+    <aside class="side">
+      <h3>Decisions requested</h3>
+      <ol class="decisions">{% for d in doc.decisions %}<li>{{ d }}</li>{% endfor %}</ol>
+    </aside>
+  {% endif %}
+  <div class="main">
+    {% if doc.figures %}
+      <div class="figure-row">
+        {% for f in doc.figures %}
+          <div class="figure"><p class="figure-value">{% if f.illustrative %}<span class="illus">{{ f.value }}</span>{% else %}{{ f.value }}{% endif %}</p>
+            <p class="figure-label">{{ f.label }}</p></div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% if doc.points %}
+      <ol class="points">
+        {% for p in doc.points %}
+          {% set target = doc.point_targets[loop.index0] %}
+          <li><strong>{{ p.claim }}</strong>
+            {% if target %}<a class="page-ref" href="#slide-{{ target }}"></a>{% endif %}</li>
+        {% endfor %}
+      </ol>
+    {% endif %}
+  </div>
+</section>
+{% endfor %}
+
+{% for s in doc.slides %}{{ slide(s) }}{% endfor %}
+
+{% if doc.appendix %}
+  <section class="divider" id="appendix">
+    <div class="bookmark" data-title="Appendix"></div>
+    <h2>Appendix</h2>
+    <ol class="contents">
+      {% for s in doc.appendix %}<li><a href="#slide-{{ s.key }}">{{ s.title }}</a></li>{% endfor %}
+    </ol>
+  </section>
+  {% for s in doc.appendix %}{{ slide(s) }}{% endfor %}
+{% endif %}
+
+</body>
+</html>

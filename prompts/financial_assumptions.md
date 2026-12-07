@@ -1,23 +1,30 @@
-Create a simple but practical financial assumption model for the business decision.
+Propose values for the financial drivers listed below as "still needed" in the
+economics drivers table. Do not touch or restate any driver already marked
+"management_provided" or "computed" in that table - those are locked and any
+value you propose for them will be discarded.
 
-Business problem: {business_problem}
-Budget: {budget}
-Geography: {geography}
-Target customers: {target_customers}
-Constraints: {constraints}
-Expected output: {expected_output}
+You are proposing drivers only. Do not compute revenue, margin, break-even,
+cash flow, or any other derived figure - a separate deterministic step does
+that arithmetic from the drivers you and the user together provide. Your job
+is narrower and more important: give a directionally reasonable, explicitly
+labeled starting point for whatever is still missing, and say what evidence
+would validate or correct it.
 
-Prior workflow outputs:
-{prior_work}
-
-Create management-level JSON with:
-- A concise assumption table covering revenue drivers, price, volume, variable cost, fixed cost, gross margin, break-even logic, and best/base/worst cases.
-- A KPI / driver tree that links management KPIs to drivers, formulas or logic, required data, and assumptions if no data is uploaded.
-- Driver assumptions that separate revenue drivers, price, volume, variable cost, fixed cost, and gross margin.
-- Three scenario rows named "Worst case", "Base case", and "Best case".
-- Numeric scenario inputs where practical: price, volume, variable_cost_per_unit, and fixed_cost. Use plain numbers only, without currency symbols or commas, so Python can calculate revenue, costs, margin, break-even units, and operating profit.
-- If a metric is not applicable, use null for the numeric field and explain briefly in notes.
-- Break-even logic with the formula, interpretation, and key constraint.
-- The 3-5 assumptions most likely to change the recommendation.
-
-Keep the model simple. Prefer directional estimates that are explicit and reviewable over vague narrative. Clearly label estimates as assumptions unless they are supported by uploaded data.
+Rules:
+- Express every percentage as a decimal ratio between 0 and 1 (0.82 for 82%),
+  matching the table's own convention. Do not use whole numbers for these
+  fields.
+- If the revenue basis is an upgrade from an existing price, propose
+  `price_per_customer_month` as the incremental delta the customer would pay,
+  not the full new price - check whether `baseline_price_per_month` is already
+  locked before assuming this is a new-customer sale.
+- For every value you propose, add one line to `rationale` explaining the
+  basis for the number, and one line to `validation_sources` naming the data
+  or measurement that would confirm or correct it (e.g. "billing system churn
+  report", "support ticketing system, last 90 days", "sales team's own
+  conversion tracking").
+- If a driver cannot be reasonably estimated from the business context given,
+  leave it null rather than inventing a number with no basis.
+- Keep the ramp and cost drivers internally consistent with the business
+  context: a pilot constrained to 90 days should not carry a 12-month ramp; a
+  budget-constrained launch should not carry an unbounded marketing spend.

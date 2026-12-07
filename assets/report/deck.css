@@ -1,0 +1,257 @@
+/* The deck: a 16:9 reading deck (13.33 x 7.5 in). One accent and greys, the
+   memo's typeface. Every page has four corners: the action title top left,
+   a sticker top right, the source bottom left, the page number bottom right.
+   Title 20 pt, body 12-13 pt, tables 10.5 pt, sources 8 pt. @page rules
+   cannot read variables, so their colours are repeated there. */
+
+:root {
+  --ink: #212427;
+  --body: #3a3f45;
+  --muted: #6b7078;
+  --rule: #d9dbde;
+  --accent: #0f5f5c;
+  --illustrative: #b07a1c;
+  --illustrative-text: #8a5d12;
+  --side: 84mm;
+  --gap: 12mm;
+  /* A slide's fit (deck_pdf_exporter.fit_slides): --type scales the main
+     column's type, --space its gaps and row padding, so a page fills its
+     slide. Both are 1 unless the slide sets them. */
+  --type: 1;
+  --space: 1;
+}
+
+@font-face { font-family: Plex; src: url(fonts/IBMPlexSans-Regular.ttf); font-weight: 400; font-style: normal; }
+@font-face { font-family: Plex; src: url(fonts/IBMPlexSans-Italic.ttf); font-weight: 400; font-style: italic; }
+@font-face { font-family: Plex; src: url(fonts/IBMPlexSans-SemiBold.ttf); font-weight: 600; font-style: normal; }
+@font-face { font-family: Plex; src: url(fonts/IBMPlexSans-Bold.ttf); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Plex Thai"; src: url(fonts/IBMPlexSansThai-Regular.ttf); font-weight: 400; }
+@font-face { font-family: "Plex Thai"; src: url(fonts/IBMPlexSansThai-SemiBold.ttf); font-weight: 600; }
+@font-face { font-family: "Plex Thai"; src: url(fonts/IBMPlexSansThai-Bold.ttf); font-weight: 700; }
+
+@page {
+  size: 338.67mm 190.5mm;
+  margin: 34mm 16mm 16mm 16mm;
+  @top-left {
+    content: element(head);
+    width: 268mm; vertical-align: bottom; padding-bottom: 6mm;
+  }
+  @top-right {
+    content: element(sticker);
+    width: 36mm; vertical-align: top; padding-top: 10mm; text-align: right;
+  }
+  @bottom-left {
+    content: element(source);
+    width: 250mm; vertical-align: top; padding-top: 4mm;
+  }
+  @bottom-right {
+    content: "Confidential   " counter(page);
+    font-family: Plex, "Plex Thai"; font-size: 8pt; color: #6b7078;
+    vertical-align: top; padding-top: 4mm;
+  }
+}
+@page cover {
+  margin: 0;
+  @top-left { content: none; } @top-right { content: none; }
+  @bottom-left { content: none; } @bottom-right { content: none; }
+}
+@page divider {
+  @top-left { content: none; } @top-right { content: none; } @bottom-left { content: none; }
+}
+
+/* Only the .bookmark markers below make PDF bookmarks, one per slide */
+h1, h2, h3 { bookmark-level: none; }
+
+html { font-family: Plex, "Plex Thai", sans-serif; font-size: 12pt; line-height: 16.5pt; color: var(--ink); }
+body { margin: 0; }
+p { margin: 0 0 3mm; }
+ul, ol { margin: 0 0 3mm; padding-left: 5.5mm; }
+li { margin-bottom: 2mm; }
+ul li::marker { color: var(--muted); }
+h3 {
+  font-size: 9pt; line-height: 12pt; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--muted); margin: 5mm 0 2mm; break-after: avoid;
+}
+h3:first-child { margin-top: 0; }
+
+/* Corners: running elements printed in the page margins */
+.head { position: running(head); }
+.head h2 { font-size: 20pt; line-height: 25pt; font-weight: 600; color: var(--ink); margin: 0; }
+.head.long h2 { font-size: 16.5pt; line-height: 21pt; }
+.sticker-run { position: running(sticker); }
+.sticker {
+  font-weight: 600; font-size: 8pt; letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--illustrative-text); border: 0.75pt solid var(--illustrative); padding: 0.4mm 2mm;
+}
+.source-run { position: running(source); font-size: 8pt; line-height: 10.5pt; color: var(--muted); }
+.source-run p { margin: 0 0 0.8mm; }
+
+.bookmark { bookmark-level: 1; bookmark-label: attr(data-title); height: 0; }
+.bookmark.sub { bookmark-level: 2; }
+
+/* Cover */
+.cover {
+  page: cover; height: 190.5mm; box-sizing: border-box; padding: 22mm 24mm 0; position: relative;
+}
+.cover-kicker { font-size: 10pt; color: var(--muted); margin: 0 0 28mm; }
+.status {
+  display: inline-block; margin-right: 3mm; padding: 0.6mm 2mm; border: 0.75pt solid var(--ink);
+  color: var(--ink); font-weight: 600; font-size: 8pt; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.cover-title {
+  font-size: 30pt; line-height: 36pt; font-weight: 600; margin: 0 0 6mm; max-width: 250mm;
+  padding-top: 6mm; border-top: 2.5pt solid var(--accent); bookmark-level: none;
+}
+.cover-question { font-size: 13pt; line-height: 18pt; color: var(--body); max-width: 230mm; margin: 0 0 8mm; }
+.cover-brief { margin: 0; }
+.cover-brief div { display: inline-block; width: 70mm; vertical-align: top; margin: 0 6mm 0 0; }
+.cover-brief dt { font-size: 8pt; color: var(--muted); }
+.cover-brief dd { margin: 0.5mm 0 0; font-size: 10pt; line-height: 13.5pt; }
+.cover-foot {
+  position: absolute; left: 24mm; right: 24mm; bottom: 12mm;
+  font-size: 7.5pt; line-height: 10pt; color: var(--body);
+  border-top: 0.5pt solid var(--rule); padding-top: 2.5mm; columns: 2; column-gap: 10mm;
+}
+.cover-foot h3 { font-size: 7.5pt; line-height: 10pt; margin: 0 0 1mm; color: var(--ink); letter-spacing: 0; text-transform: none; }
+.cover-foot p { margin: 0 0 1.2mm; }
+
+/* Slides: the main column, and the key-figures column on the right. The side
+   column is positioned, not floated: it stays on the slide's first page, and
+   the main column continues alone if it runs long. The so-what line is the
+   memo's; a deck page is its title and its exhibit. */
+.slide, .divider { break-before: page; }
+.slide { position: relative; }
+.with-side .main { margin-right: calc(var(--side) + var(--gap)); }
+.side {
+  position: absolute; top: 0; right: 0; width: var(--side);
+  font-size: 11pt; line-height: 15pt; color: var(--body);
+  border-top: 2pt solid var(--accent); padding-top: 3mm;
+}
+.side ul, .side ol { padding-left: 4.5mm; }
+.below { margin-top: calc(4mm * var(--space)); font-size: calc(10.5pt * var(--type)); line-height: calc(14pt * var(--type)); }
+.below li { margin-bottom: calc(1.2mm * var(--space)); }
+.below h3 { margin-top: 3mm; }
+.main { font-size: calc(13pt * var(--type)); line-height: calc(18pt * var(--type)); }
+.body-page .main > p, .body-page .main > ul, .body-page .main > ol { margin-bottom: calc(3mm * var(--space)); }
+.body-page .main > ul > li, .body-page .main > ol > li { margin-bottom: calc(2mm * var(--space)); }
+.main > p:first-child { font-size: calc(15pt * var(--type)); line-height: calc(21pt * var(--type)); color: var(--ink); max-width: 250mm; }
+.main > p + .exhibit { margin-top: calc(7mm * var(--space)); }
+
+/* The decisions page: the asks, large */
+.page-decisions .main > ol { font-size: calc(14pt * var(--type)); line-height: calc(19.5pt * var(--type)); max-width: 250mm; padding-left: 8mm; }
+.page-decisions .main > ol > li { margin-bottom: calc(4mm * var(--space)); }
+.page-decisions .main ol + .exhibit { margin-top: calc(8mm * var(--space)); }
+.page-decisions .main > ol > li::marker { color: var(--accent); font-weight: 600; }
+
+/* Pillars (what the recommendation achieves) and the gate track (the
+   roadmap): a list drawn as equal columns, each headed by its short label */
+ol.pillars, ol.track { list-style: none; padding: 0; margin: 0; display: table; table-layout: fixed; width: 100%; }
+ol.pillars li, ol.track li { display: table-cell; vertical-align: top; padding: 0 7mm 0 0; margin: 0; }
+ol.pillars li:last-child, ol.track li:last-child { padding-right: 0; }
+ol.pillars li { border-top: 2pt solid var(--accent); padding-top: calc(3mm * var(--space)); }
+ol.pillars .label { font-size: calc(13pt * var(--type)); line-height: calc(17pt * var(--type)); font-weight: 600; color: var(--accent); margin: 0 0 calc(2mm * var(--space)); }
+ol.pillars p { font-size: calc(12pt * var(--type)); line-height: calc(16.5pt * var(--type)); }
+ol.track li { position: relative; border-top: 1.2pt solid var(--ink); padding-top: calc(6mm * var(--space)); }
+ol.track li::before {
+  content: ""; position: absolute; top: -2.3mm; left: 0; width: 3.6mm; height: 3.6mm;
+  border-radius: 50%; background: var(--accent);
+}
+ol.track .label { font-size: calc(12pt * var(--type)); line-height: calc(16pt * var(--type)); font-weight: 600; color: var(--accent); margin: 0 0 calc(2mm * var(--space)); }
+ol.track p { font-size: calc(11pt * var(--type)); line-height: calc(15pt * var(--type)); }
+.exhibit.track figcaption, .exhibit.pillars figcaption { margin-bottom: calc(6mm * var(--space)); }
+.exhibit.track figcaption { border-top: 0; padding-top: 0; }
+
+/* Marks: Harvey balls for scores, likelihoods and the status of a hypothesis */
+svg.ball { display: inline-block; width: 12pt; height: 12pt; vertical-align: -2pt; }
+.mark.with-text { margin-right: 2mm; }
+tr.lead td { font-weight: 600; background: #e7f0ef; }
+tr.lead td:first-child { padding-left: 2mm; }
+
+/* Key figures */
+.figures .figure { margin-bottom: 5mm; }
+.figure-value { font-size: 18pt; line-height: 21pt; font-weight: 600; color: var(--accent); margin: 0 0 0.5mm; }
+.figure-label { font-size: 9pt; line-height: 11.5pt; color: var(--muted); margin: 0; }
+/* The gap under the key figures grows slowly; the claims take the room */
+.figure-row { margin: 0 0 calc(5mm + 2mm * var(--space)); border-bottom: 0.5pt solid var(--rule); padding-bottom: 4mm; }
+.figure-row .figure { display: inline-block; width: 46mm; vertical-align: top; margin-right: 3mm; }
+
+/* Summary: the storyline, each claim with the page that argues it */
+.points { list-style: none; padding: 0; margin: 0; counter-reset: point; }
+.points li {
+  counter-increment: point; position: relative; padding: 0 14mm 0 9mm; margin-bottom: calc(3.2mm * var(--space) * 1.4 - 1.28mm);
+  font-size: calc(11pt * var(--type)); line-height: calc(14.5pt * var(--type)); color: var(--body);
+}
+.points li::before {
+  content: counter(point); position: absolute; left: 0; top: 0;
+  font-weight: 600; color: var(--accent);
+}
+.points strong { display: block; font-size: calc(12pt * var(--type)); line-height: calc(15.5pt * var(--type)); font-weight: 600; color: var(--ink); }
+.page-ref { position: absolute; right: 0; top: 0; color: var(--muted); font-size: 9pt; text-decoration: none; }
+.page-ref::after { content: target-counter(attr(href), page); }
+.decisions { padding-left: 5mm; font-size: 11pt; line-height: 15pt; color: var(--ink); }
+.decisions li { margin-bottom: 3mm; }
+
+/* Exhibits: title and unit line above, horizontal rules only */
+.exhibit { margin: 0; }
+.exhibit.chart { max-width: 214mm; }
+figcaption { border-top: 1.2pt solid var(--ink); padding-top: calc(1.8mm * var(--space)); margin-bottom: calc(3mm * var(--space)); break-after: avoid; }
+.caption-title { display: block; font-size: calc(12pt * var(--type)); line-height: calc(16pt * var(--type)); font-weight: 600; }
+.unit { display: block; font-size: calc(9.5pt * var(--type)); line-height: calc(13pt * var(--type)); color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-size: 10.5pt; line-height: 14pt; font-variant-numeric: tabular-nums; }
+th {
+  text-align: left; font-weight: 600; color: var(--muted); vertical-align: bottom;
+  border-bottom: 0.75pt solid var(--ink); padding: 0 3mm 1.8mm 0;
+}
+td { vertical-align: top; border-bottom: 0.5pt solid var(--rule); padding: 2mm 3mm 2mm 0; color: var(--ink); }
+th:last-child, td:last-child { padding-right: 0; }
+.num { text-align: right; }
+.mark-col { text-align: center; }
+.body-page th.mark-col, .body-page td.mark-col { padding-left: 2mm; padding-right: 2mm; }
+/* A scored table: the row names need room, the numbers do not */
+.scored th:first-child, .scored td:first-child { width: 30%; }
+tr { break-inside: avoid; }
+svg.chart { display: block; width: 100%; height: auto; }
+.illus { border-bottom: 0.8pt dashed var(--illustrative); }
+
+/* Appendix divider */
+.divider { page: divider; padding-top: 10mm; }
+.divider h2 {
+  font-size: 30pt; line-height: 36pt; font-weight: 600; margin: 0 0 8mm;
+  border-top: 2.5pt solid var(--accent); padding-top: 6mm; width: 120mm;
+}
+.contents { list-style: none; padding: 0; columns: 2; column-gap: 14mm; font-size: 11pt; line-height: 15pt; }
+.contents li { margin-bottom: 2.5mm; break-inside: avoid; }
+.contents a { color: var(--ink); text-decoration: none; }
+.contents a::after { content: "   " target-counter(attr(href), page); color: var(--muted); }
+
+/* Body pages carry one exhibit and little else, so it is set large; appendix
+   pages hold more text, with two columns for long lists */
+.body-page table { font-size: calc(12pt * var(--type)); line-height: calc(16pt * var(--type)); }
+.body-page td { padding: calc(3mm * var(--space)) 4mm calc(3mm * var(--space)) 0; }
+.body-page th { padding-right: 4mm; padding-bottom: calc(1.8mm * var(--space)); font-size: calc(10.5pt * var(--type)); line-height: calc(13.5pt * var(--type)); }
+.body-page .scored td { padding-top: calc(2.4mm * var(--space)); padding-bottom: calc(2.4mm * var(--space)); }
+.body-page svg.ball { width: calc(14pt * var(--type)); height: calc(14pt * var(--type)); vertical-align: -3pt; }
+.appendix-page:not(.with-side) .main ul { columns: 2; column-gap: 12mm; }
+.appendix-page:not(.with-side) .main { font-size: 11.5pt; line-height: 16pt; }
+.appendix-page:not(.with-side) .main > p:first-child { font-size: 13pt; line-height: 18.5pt; }
+
+/* Callouts: facts a reader finds on the exhibit. Stacked beside key
+   figures, in a row under an exhibit */
+ul.callouts, .side ul.callouts { list-style: none; padding: 0; margin: 0 0 3mm; }
+ul.callouts li { border-left: 2pt solid var(--accent); padding-left: 3mm; margin-bottom: 3mm; font-weight: 600; color: var(--ink); }
+.side .figures + ul.callouts { margin-top: 2mm; }
+.below ul.callouts { display: table; table-layout: fixed; width: 100%; margin-bottom: 2mm; }
+.below ul.callouts li { display: table-cell; font-size: calc(11.5pt * var(--type)); line-height: calc(15pt * var(--type)); margin: 0; padding-right: 6mm; }
+
+/* The risk matrix, numbered dots, with each risk's control beside it */
+.matrix-layout { display: table; table-layout: fixed; width: 100%; }
+.matrix-drawing { display: table-cell; width: calc(92mm * var(--type)); vertical-align: top; padding-right: 10mm; }
+.matrix-drawing svg { display: block; width: calc(92mm * var(--type)); height: auto; }
+.matrix-legend { display: table-cell; vertical-align: top; }
+table.legend td { font-size: calc(11.5pt * var(--type)); line-height: calc(15.5pt * var(--type)); }
+table.legend td.dot { width: 9mm; padding-right: 2mm; }
+table.legend td.dot span {
+  display: inline-block; width: 6mm; height: 6mm; border-radius: 50%; background: var(--accent);
+  color: #ffffff; text-align: center; font-size: 9.5pt; line-height: 6mm; font-weight: 600;
+}
+table.legend td.risk { width: 36%; font-weight: 600; }

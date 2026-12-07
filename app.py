@@ -8,9 +8,11 @@ from typing import Any
 
 import streamlit as st
 
-from core.config import AppConfig
-from core.schemas import AnalysisResult, BusinessProblemInput, DataProfile
-from core.workflow import WORKFLOW_STEPS, run_consulting_workflow
+from core.config import MODEL_OPTIONS, AppConfig, model_option
+from core.demo_runs import load_demo_runs
+from core.run_state import delete_run_state, new_run_id, purge_stale_run_states
+from core.schemas import AnalysisResult, BusinessProblemInput, DataProfile, EconomicsInput, RunUsage
+from core.workflow import WORKFLOW_STEPS, ResumeMismatchError, checkpoint_mismatches, run_consulting_workflow
 from tools.analysis_tools import (
     get_categorical_columns,
     get_numeric_columns,
@@ -19,7 +21,14 @@ from tools.analysis_tools import (
 )
 from tools.data_profiler import profile_uploaded_dataset
 from utils.app_logging import get_app_logger
-from utils.json_parser import JsonParsingError
+from utils.llm_client import (
+    AgentCallError,
+    AgentContextBudgetError,
+    AgentProviderError,
+    AgentRefusalError,
+    AgentTruncationError,
+    RunBudgetExceededError,
+)
 from utils.startup_validation import StartupValidationResult, validate_startup
 from utils.ui_components import (
     apply_design_system,
@@ -37,6 +46,7 @@ from utils.ui_components import (
     render_option_card,
     render_risk_table,
     render_section_header,
+    render_status_badge,
     render_summary_card,
 )
 
@@ -49,8 +59,10 @@ TAB_LABELS = {
     "analysis_plan": "Analysis Plan",
     "insight_synthesis": "Insight Synthesis",
     "financial_assumptions": "Financial Assumptions",
+    "capacity_model": "Support Capacity Model",
+    "experiment_design": "Pilot Design",
     "executive_memo": "Executive Memo",
-    "deck_outline": "Deck Outline",
+    "deck_outline": "Deck Storyline",
     "critic": "Critic Review",
 }
 
@@ -63,6 +75,53 @@ FORM_FIELD_KEYS = {
     "target_customers",
     "constraints",
     "expected_output",
+}
+
+# Optional structured economics (Phase 0 of ENHANCEMENT_PLAN.md). Every field
+# is optional; whatever the user fills in is locked as management-provided by
+# core/economics_intake.py and never overwritten by the financial engine.
+ECONOMICS_NUMBER_KEYS = {
+    "econ_baseline_price_per_month",
+    "econ_new_price_per_month",
+    "econ_addressable_customers",
+    "econ_gross_margin_pct",
+    "econ_one_off_investment",
+    "econ_monthly_fixed_cost",
+    "econ_marketing_spend_total",
+    "econ_budget_ceiling",
+    "econ_monthly_churn_pct",
+    "econ_expected_conversion_pct",
+    "econ_ramp_months",
+    "econ_tickets_per_customer_per_month",
+    "econ_monthly_ticket_buffer",
+    "econ_experiment_alpha",
+    "econ_experiment_power",
+    "econ_experiment_mde_pp",
+}
+ECONOMICS_TEXT_KEYS = {"econ_currency"}
+ECONOMICS_SELECT_KEYS = {"econ_revenue_basis"}
+ECONOMICS_FIELD_KEYS = ECONOMICS_NUMBER_KEYS | ECONOMICS_TEXT_KEYS | ECONOMICS_SELECT_KEYS
+
+_ECONOMICS_SAMPLE_CASE_MAP = {
+    "econ_currency": "currency",
+    "econ_revenue_basis": "revenue_basis",
+    "econ_baseline_price_per_month": "baseline_price_per_month",
+    "econ_new_price_per_month": "new_price_per_month",
+    "econ_addressable_customers": "addressable_customers",
+    "econ_gross_margin_pct": "gross_margin_pct",
+    "econ_one_off_investment": "one_off_investment",
+    "econ_monthly_fixed_cost": "monthly_fixed_cost",
+    "econ_marketing_spend_total": "marketing_spend_total",
+    "econ_budget_ceiling": "budget_ceiling",
+    "econ_horizon_months": "horizon_months",
+    "econ_monthly_churn_pct": "monthly_churn_pct",
+    "econ_expected_conversion_pct": "expected_conversion_pct",
+    "econ_ramp_months": "ramp_months",
+    "econ_tickets_per_customer_per_month": "tickets_per_customer_per_month",
+    "econ_monthly_ticket_buffer": "monthly_ticket_buffer",
+    "econ_experiment_alpha": "experiment_alpha",
+    "econ_experiment_power": "experiment_power",
+    "econ_experiment_mde_pp": "experiment_mde_pp",
 }
 
 
@@ -93,6 +152,36 @@ def initialize_state() -> None:
         st.session_state.dataset_uploader_key = 0
     if "analysis_results" not in st.session_state:
         st.session_state.analysis_results = []
+    if "run_mode" not in st.session_state:
+        # Default to whichever mode can actually run: a deployment with no key
+        # configured comes up in Demo rather than showing an error.
+        st.session_state.run_mode = (
+            "Demo (replay a recorded run)"
+            if load_demo_runs() and not AppConfig.from_env().has_api_key
+            else "Live (calls the API)"
+        )
+    if "last_run_usage" not in st.session_state:
+        st.session_state.last_run_usage = None
+    if "pending_run_id" not in st.session_state:
+        # Set when a run fails partway through, so the checkpoint written by
+        # core/workflow.py can be resumed instead of re-running (and re-billing)
+        # every already-completed step. See C2 in AUDIT_FINDINGS.md.
+        st.session_state.pending_run_id = None
+    if "hitl_enabled" not in st.session_state:
+        st.session_state.hitl_enabled = False
+    if "hitl_review" not in st.session_state:
+        # Set when a run paused after problem_framing for human review. See
+        # AUDIT_FINDINGS.md item 17.
+        st.session_state.hitl_review = None
+    if "econ_currency" not in st.session_state:
+        st.session_state.econ_currency = "THB"
+    if "econ_revenue_basis" not in st.session_state:
+        st.session_state.econ_revenue_basis = "new_customer"
+    if "econ_horizon_months" not in st.session_state:
+        st.session_state.econ_horizon_months = 18
+    for field_key in ECONOMICS_NUMBER_KEYS:
+        if field_key not in st.session_state:
+            st.session_state[field_key] = None
 
 
 def load_sample_cases(path: Path = SAMPLE_CASES_PATH) -> list[dict[str, Any]]:
@@ -115,10 +204,24 @@ def apply_sample_case(sample_case: dict[str, Any]) -> None:
     st.session_state.constraints = sample_case.get("constraints", "")
     st.session_state.expected_output = sample_case.get("expected_output", "")
 
+    economics = sample_case.get("economics") or {}
+    st.session_state.econ_currency = economics.get("currency", "THB")
+    st.session_state.econ_revenue_basis = economics.get("revenue_basis", "new_customer")
+    st.session_state.econ_horizon_months = economics.get("horizon_months") or 18
+    for form_key, economics_key in _ECONOMICS_SAMPLE_CASE_MAP.items():
+        if form_key in ("econ_currency", "econ_revenue_basis", "econ_horizon_months"):
+            continue
+        st.session_state[form_key] = economics.get(economics_key)
+
 
 def clear_input_form() -> None:
     for field_key in FORM_FIELD_KEYS:
         st.session_state[field_key] = ""
+    for field_key in ECONOMICS_NUMBER_KEYS:
+        st.session_state[field_key] = None
+    st.session_state.econ_currency = "THB"
+    st.session_state.econ_revenue_basis = "new_customer"
+    st.session_state.econ_horizon_months = 18
 
 
 def reset_workspace() -> None:
@@ -132,6 +235,10 @@ def reset_workspace() -> None:
     st.session_state.uploaded_file_signature = None
     st.session_state.dataset_uploader_key += 1
     st.session_state.analysis_results = []
+    if st.session_state.get("pending_run_id"):
+        delete_run_state(st.session_state.pending_run_id)
+    st.session_state.pending_run_id = None
+    st.session_state.hitl_review = None
     clear_input_form()
 
 
@@ -183,7 +290,7 @@ def build_evaluation_record(
 
 
 def configure_streamlit_secrets_environment() -> None:
-    for key in ("OPENAI_API_KEY", "OPENAI_MODEL", "PROMPTS_DIR"):
+    for key in ("ANTHROPIC_API_KEY", "ANTHROPIC_MODEL", "ANTHROPIC_MAX_TOKENS", "PROMPTS_DIR"):
         if os.getenv(key):
             continue
         try:
@@ -201,6 +308,7 @@ def render_sidebar(config: AppConfig) -> None:
             "AI workspace for accelerating first-pass strategy and analytics work before human review."
         )
 
+        render_sidebar_run_mode()
         render_sidebar_sample_case_selector()
         render_sidebar_dataset_upload()
         render_sidebar_business_summary()
@@ -208,27 +316,116 @@ def render_sidebar(config: AppConfig) -> None:
         st.divider()
         render_section_header("Analysis Mode")
         st.caption("Mode: Top-tier strategy workflow with analytics-oriented deliverables")
-        st.text_input("Model", value=config.model, key="model_name")
-        st.caption("Set `OPENAI_MODEL` in `.env` or deployment secrets to change the default.")
+        render_sidebar_model_picker(config)
+        st.checkbox(
+            "Review decision framing before running the rest",
+            key="hitl_enabled",
+            disabled=is_demo_mode(),
+            help=(
+                "Recommended for high-stakes decisions. Pauses after the first agent frames the "
+                "decision question so you can catch a mis-framed problem before eleven more agents "
+                "spend time and money analyzing it. The checkpoint used to resume is the same one "
+                "that recovers a failed run - nothing already completed is lost either way."
+            ),
+        )
 
         render_section_header("Workflow Progress")
+        # Derived from WORKFLOW_STEPS rather than hand-listed, so an added or
+        # removed step can't silently drift out of sync with the sidebar. See
+        # AUDIT_FINDINGS.md finding M3.
         st.markdown(
-            "1. Problem framing\n"
-            "2. Issue tree\n"
-            "3. Hypotheses\n"
-            "4. Analytics planner\n"
-            "5. Consulting analysis plan\n"
-            "6. Insight synthesis\n"
-            "7. Financial and data assumptions\n"
-            "8. Executive memo\n"
-            "9. Executive deck outline\n"
-            "10. Partner-style critique"
+            "\n".join(f"{index}. {step.title}" for index, step in enumerate(WORKFLOW_STEPS, start=1))
         )
 
         render_sidebar_export_center()
 
         st.divider()
         st.button("Reset workspace", use_container_width=True, on_click=reset_workspace)
+
+
+def render_sidebar_run_mode() -> None:
+    """Demo replays a recorded run; Live calls the API and needs a key.
+
+    The deployed app boots into Demo when no key is configured, so a public link
+    costs nothing and cannot be taken down by a quota or an outage. A visitor who
+    wants a live run pastes their own key below.
+    """
+    render_section_header("Run Mode")
+    demo_runs = load_demo_runs()
+    options = ["Demo (replay a recorded run)", "Live (calls the API)"]
+    if not demo_runs:
+        st.session_state.run_mode = options[1]
+        st.caption("No recorded runs found, so only Live mode is available. See `scripts/record_demo_runs.py`.")
+        return
+
+    st.radio("Mode", options, key="run_mode", label_visibility="collapsed")
+    if st.session_state.run_mode == options[0]:
+        st.caption(f"{len(demo_runs)} recorded run(s). No API key needed and no tokens spent.")
+    else:
+        st.text_input(
+            "Anthropic API key",
+            key="live_api_key",
+            type="password",
+            help="Used for this session only. Never stored, logged, or sent anywhere but the Anthropic API.",
+            placeholder="Leave blank to use the configured key",
+        )
+
+
+def is_demo_mode() -> bool:
+    return str(st.session_state.get("run_mode", "")).startswith("Demo")
+
+
+def render_sidebar_model_picker(config: AppConfig) -> None:
+    """One model for the whole run, on purpose.
+
+    Not because of prompt caching: each of the WORKFLOW_STEPS agents asks for a
+    different structured-output schema, and a schema change invalidates the
+    cache regardless of model, so cross-agent caching does not happen in this
+    pipeline either way (see README "Cost and caching" and AUDIT_FINDINGS.md
+    finding C1). One model per run is kept for consistency of tone and
+    reasoning quality across a single deliverable, and because a
+    `core/run_state.py` resume re-runs a step with the model it started with.
+    """
+    labels = {option.label: option for option in MODEL_OPTIONS}
+    current = model_option(config.model)
+    default_index = list(labels).index(current.label) if current else 0
+    step_count = len(WORKFLOW_STEPS)
+
+    selected_label = st.selectbox(
+        "Model",
+        list(labels),
+        index=default_index,
+        key="model_label",
+        disabled=is_demo_mode(),
+        help=f"Applies to all {step_count} agents in a run.",
+    )
+    option = labels[selected_label]
+    st.session_state.model_name = option.model_id
+
+    input_rate, output_rate = option.rates()
+    st.caption(
+        f"`{option.model_id}` · ${input_rate:g} in / ${output_rate:g} out per million tokens · "
+        f"{option.context_window // 1000}K context"
+    )
+
+    if option.context_window < 400_000:
+        st.warning(
+            f"{option.label} has a {option.context_window // 1000}K context window. {step_count} agents "
+            "accumulate every prior output, so a long brief or an uploaded data profile can "
+            "overrun it late in the run.",
+            icon="⚠️",
+        )
+
+    last_usage = st.session_state.get("last_run_usage")
+    if last_usage and last_usage.steps:
+        st.caption(
+            f"Last run: ${last_usage.cost_usd:.4f} · {last_usage.total_input_tokens:,} input tokens · "
+            f"{last_usage.cache_hit_rate:.0%} served from cache"
+        )
+    st.caption(
+        "Cache hit rate is normally 0% across a run - each agent's own output schema "
+        "invalidates the cache, independent of which model is selected."
+    )
 
 
 def render_sidebar_sample_case_selector() -> None:
@@ -323,9 +520,9 @@ def render_startup_status(validation: StartupValidationResult, config: AppConfig
             st.warning("Startup checks need attention.")
 
         if config.has_api_key:
-            st.caption("OpenAI API key is configured.")
+            st.caption("Anthropic API key is configured.")
         else:
-            st.caption("OpenAI API key is not configured.")
+            st.caption("Anthropic API key is not configured. Demo mode still works.")
 
         with st.expander("Startup checks"):
             for name, passed in validation.checks.items():
@@ -372,6 +569,8 @@ def render_input_form() -> BusinessProblemInput | None:
                 key="expected_output",
             )
 
+        economics = render_economics_inputs()
+
         submitted = st.form_submit_button("Run consulting workflow", type="primary", use_container_width=True)
 
     st.button("Clear project brief", use_container_width=True, on_click=clear_input_form)
@@ -390,6 +589,208 @@ def render_input_form() -> BusinessProblemInput | None:
         target_customers=target_customers.strip() or "Not specified",
         constraints=constraints.strip() or "Not specified",
         expected_output=expected_output.strip() or "Not specified",
+        economics=economics,
+    )
+
+
+def render_economics_inputs() -> EconomicsInput | None:
+    """Optional structured economics (ENHANCEMENT_PLAN.md Phase 0). Every field
+    left blank is filled by the financial-drivers agent and labelled an
+    assumption; anything entered here is locked as management-provided and
+    feeds the deterministic financial engine (Phase 1) directly. Returns None
+    only when every field is at its default, so a run with no economics
+    supplied renders identically to today's run.
+    """
+    with st.expander("Economics (optional — improves financial rigour)", expanded=False):
+        st.caption(
+            "Every field here is optional. What you fill in is locked as management-provided "
+            "and used directly by the financial model. Anything left blank is filled with a "
+            "clearly labeled assumption."
+        )
+
+        pricing_col, volume_col = st.columns(2)
+        with pricing_col:
+            st.markdown("**Pricing**")
+            currency = st.text_input("Currency", key="econ_currency")
+            revenue_basis = st.selectbox(
+                "Revenue basis",
+                options=["new_customer", "incremental_upgrade", "mixed"],
+                key="econ_revenue_basis",
+                help=(
+                    "Incremental upgrade: customers already pay a baseline price and would "
+                    "upgrade to a new price - the relevant revenue is the delta, not the full "
+                    "new price."
+                ),
+            )
+            baseline_price = st.number_input(
+                "Baseline price / month (what customers already pay)",
+                key="econ_baseline_price_per_month",
+                value=None,
+                min_value=0.0,
+                step=1.0,
+            )
+            new_price = st.number_input(
+                "New / offer price per month",
+                key="econ_new_price_per_month",
+                value=None,
+                min_value=0.0,
+                step=1.0,
+            )
+
+        with volume_col:
+            st.markdown("**Volume**")
+            addressable_customers = st.number_input(
+                "Addressable customers",
+                key="econ_addressable_customers",
+                value=None,
+                min_value=0,
+                step=1,
+            )
+            expected_conversion_pct = st.number_input(
+                "Expected conversion %",
+                key="econ_expected_conversion_pct",
+                value=None,
+                min_value=0.0,
+                max_value=100.0,
+                step=0.5,
+            )
+            ramp_months = st.number_input(
+                "Ramp months to steady state",
+                key="econ_ramp_months",
+                value=None,
+                min_value=0,
+                step=1,
+            )
+            monthly_churn_pct = st.number_input(
+                "Monthly churn %",
+                key="econ_monthly_churn_pct",
+                value=None,
+                min_value=0.0,
+                max_value=100.0,
+                step=0.5,
+            )
+
+        cost_col, ops_col = st.columns(2)
+        with cost_col:
+            st.markdown("**Cost**")
+            gross_margin_pct = st.number_input(
+                "Gross margin %",
+                key="econ_gross_margin_pct",
+                value=None,
+                min_value=0.0,
+                max_value=100.0,
+                step=1.0,
+            )
+            one_off_investment = st.number_input(
+                "One-off investment",
+                key="econ_one_off_investment",
+                value=None,
+                min_value=0.0,
+                step=1000.0,
+            )
+            monthly_fixed_cost = st.number_input(
+                "Monthly fixed cost",
+                key="econ_monthly_fixed_cost",
+                value=None,
+                min_value=0.0,
+                step=1000.0,
+            )
+            marketing_spend_total = st.number_input(
+                "Marketing spend (total)",
+                key="econ_marketing_spend_total",
+                value=None,
+                min_value=0.0,
+                step=1000.0,
+            )
+            budget_ceiling = st.number_input(
+                "Budget ceiling",
+                key="econ_budget_ceiling",
+                value=None,
+                min_value=0.0,
+                step=1000.0,
+            )
+
+        with ops_col:
+            st.markdown("**Operations**")
+            horizon_months = st.number_input(
+                "Model horizon (months)", key="econ_horizon_months", min_value=1, max_value=60, step=1
+            )
+            tickets_per_customer = st.number_input(
+                "Support tickets / customer / month",
+                key="econ_tickets_per_customer_per_month",
+                value=None,
+                min_value=0.0,
+                step=0.1,
+            )
+            monthly_ticket_buffer = st.number_input(
+                "Monthly support ticket buffer (spare capacity)",
+                key="econ_monthly_ticket_buffer",
+                value=None,
+                min_value=0.0,
+                step=1.0,
+            )
+
+        with st.expander("Pilot statistics (advanced - defaults to alpha 0.05, power 80%, MDE 3pp)", expanded=False):
+            st.caption(
+                "Optional. Leave blank to use the pilot-design engine's defaults. Override when a "
+                "3-percentage-point minimum detectable effect is unrealistic for this business's "
+                "conversion baseline."
+            )
+            stats_col1, stats_col2, stats_col3 = st.columns(3)
+            with stats_col1:
+                experiment_alpha = st.number_input(
+                    "Significance level (alpha)",
+                    key="econ_experiment_alpha",
+                    value=None,
+                    min_value=0.001,
+                    max_value=0.5,
+                    step=0.01,
+                )
+            with stats_col2:
+                experiment_power = st.number_input(
+                    "Statistical power",
+                    key="econ_experiment_power",
+                    value=None,
+                    min_value=0.5,
+                    max_value=0.999,
+                    step=0.05,
+                )
+            with stats_col3:
+                experiment_mde_pp = st.number_input(
+                    "Minimum detectable effect (percentage points)",
+                    key="econ_experiment_mde_pp",
+                    value=None,
+                    min_value=0.001,
+                    max_value=0.5,
+                    step=0.01,
+                )
+
+    all_blank = all(
+        st.session_state.get(field_key) is None for field_key in ECONOMICS_NUMBER_KEYS
+    )
+    if all_blank:
+        return None
+
+    return EconomicsInput(
+        currency=currency.strip() or "THB",
+        revenue_basis=revenue_basis,
+        baseline_price_per_month=baseline_price or None,
+        new_price_per_month=new_price or None,
+        addressable_customers=int(addressable_customers) if addressable_customers else None,
+        gross_margin_pct=gross_margin_pct or None,
+        one_off_investment=one_off_investment or None,
+        monthly_fixed_cost=monthly_fixed_cost or None,
+        marketing_spend_total=marketing_spend_total or None,
+        budget_ceiling=budget_ceiling or None,
+        horizon_months=int(horizon_months) if horizon_months else 18,
+        monthly_churn_pct=monthly_churn_pct or None,
+        expected_conversion_pct=expected_conversion_pct or None,
+        ramp_months=int(ramp_months) if ramp_months else None,
+        tickets_per_customer_per_month=tickets_per_customer or None,
+        monthly_ticket_buffer=monthly_ticket_buffer or None,
+        experiment_alpha=experiment_alpha or None,
+        experiment_power=experiment_power or None,
+        experiment_mde_pp=experiment_mde_pp or None,
     )
 
 
@@ -405,6 +806,7 @@ def render_outputs() -> None:
         "Review the generated first-pass strategy and analytics work product by decision area.",
     )
     render_intelligence_panel(report)
+    render_run_summary(report.usage)
     render_main_export_center(report)
 
     tabs = st.tabs(
@@ -416,6 +818,8 @@ def render_outputs() -> None:
             "Insights",
             "Options",
             "Financials",
+            "Capacity",
+            "Pilot Design",
             "Risks",
             "Execution",
             "Stakeholders",
@@ -439,15 +843,73 @@ def render_outputs() -> None:
     with tabs[6]:
         render_financials_tab(report)
     with tabs[7]:
-        render_risks_tab(report)
+        render_capacity_tab(report)
     with tabs[8]:
-        render_execution_tab(report)
+        render_pilot_design_tab(report)
     with tabs[9]:
-        render_stakeholder_lens_tab(report)
+        render_risks_tab(report)
     with tabs[10]:
-        render_deck_outline_tab(report)
+        render_execution_tab(report)
     with tabs[11]:
+        render_stakeholder_lens_tab(report)
+    with tabs[12]:
+        render_deck_outline_tab(report)
+    with tabs[13]:
         render_critic_review_tab(report)
+
+
+def render_run_summary(usage: RunUsage) -> None:
+    """What the run actually cost, per agent.
+
+    Every figure here is what the API reported: no estimates, no per-token
+    guesses. `cache_read` is normally 0 for every agent in a run: each agent
+    asks for a different structured-output schema, and a schema change
+    invalidates the cache regardless of how identical the surrounding content
+    is (confirmed live - see README "Cost and caching" and AUDIT_FINDINGS.md
+    finding C1). A nonzero read here would only be expected from a
+    `core/run_state.py` resume, where the same step is retried with the same
+    schema shortly after a failure.
+    """
+    if not usage.steps:
+        return
+
+    render_section_header(
+        "Run Cost",
+        "Tokens, cache hits, latency, and cost per agent, as reported by the API.",
+    )
+    cols = st.columns(4)
+    with cols[0]:
+        render_metric_card("Cost", f"${usage.cost_usd:.4f}")
+    with cols[1]:
+        render_metric_card("Input tokens", f"{usage.total_input_tokens:,}")
+    with cols[2]:
+        render_metric_card("Cache hit rate", f"{usage.cache_hit_rate:.0%}")
+    with cols[3]:
+        render_metric_card("Wall clock", f"{usage.latency_seconds:.1f}s")
+
+    with st.expander("Per-agent breakdown"):
+        st.dataframe(
+            [
+                {
+                    "Agent": step.step_title,
+                    "Model": step.model,
+                    "Input": f"{step.input_tokens:,}",
+                    "Cache write": f"{step.cache_creation_input_tokens:,}",
+                    "Cache read": f"{step.cache_read_input_tokens:,}",
+                    "Output": f"{step.output_tokens:,}",
+                    "Cache hit": f"{step.cache_hit_rate:.0%}",
+                    "Latency": f"{step.latency_seconds:.1f}s",
+                    "Cost": f"${step.cost_usd:.4f}",
+                }
+                for step in usage.steps
+            ],
+            use_container_width=True,
+            hide_index=True,
+        )
+        st.caption(
+            "Cache reads bill at roughly a tenth of the input rate and cache writes at "
+            "roughly 1.25x, which is why the cost column does not track the raw token counts."
+        )
 
 
 def render_main_export_center(report) -> None:
@@ -1032,6 +1494,117 @@ def render_financials_tab(report) -> None:
     render_concise_bullets(report.financial_assumptions.sensitivities)
 
 
+def render_capacity_tab(report) -> None:
+    render_section_header(
+        "Support Capacity Model",
+        "Effective ticket demand, safe supportable-customer ceilings, and a wave-by-wave rollout plan - "
+        "not the naive ticket-buffer-divided-by-one heuristic.",
+    )
+    model = report.capacity_model
+    if not model:
+        st.info("Capacity model not generated yet.")
+        return
+
+    cols = st.columns(3)
+    with cols[0]:
+        render_metric_card(
+            "Max customers (steady state)",
+            f"{model.max_supportable_customers_steady_state:,.0f}"
+            if model.max_supportable_customers_steady_state is not None
+            else "Not computed",
+        )
+    with cols[1]:
+        render_metric_card(
+            "Max customers (during onboarding)",
+            f"{model.max_supportable_customers_during_onboarding:,.0f}"
+            if model.max_supportable_customers_during_onboarding is not None
+            else "Not computed",
+        )
+    with cols[2]:
+        utilisation = model.utilisation_at_stop_trigger_pct
+        render_metric_card(
+            "Utilisation at a 90%-of-buffer stop trigger",
+            f"{utilisation * 100:.0f}%" if utilisation is not None else "Not computed",
+        )
+
+    if model.warnings:
+        st.markdown("### Warnings")
+        render_concise_bullets(model.warnings)
+
+    if model.waves:
+        st.markdown("### Wave-By-Wave Rollout Plan")
+        st.dataframe(
+            [
+                {
+                    "Wave": wave.wave_number,
+                    "Month": wave.month,
+                    "Customers Added": wave.customers_added,
+                    "Cumulative Customers": wave.cumulative_customers,
+                    "Peak Utilisation": f"{wave.peak_utilisation_pct * 100:.0f}%",
+                    "Safe": "Yes" if wave.safe else "No",
+                }
+                for wave in model.waves
+            ],
+            use_container_width=True,
+            hide_index=True,
+        )
+
+
+def render_pilot_design_tab(report) -> None:
+    render_section_header(
+        "Pilot Design",
+        "A commercial smoke test and a controlled product beta, with sample size, power, and feasibility "
+        "computed from the offers, conversion, and target you and the model provided.",
+    )
+    design = report.experiment_design
+    if not design:
+        st.info("Pilot design not generated yet.")
+        return
+
+    for label, experiment in (("Commercial Smoke Test", design.smoke_test), ("Product Beta", design.beta_test)):
+        st.markdown(f"### {label}")
+        status = "Feasible" if experiment.feasible else "Not feasible"
+        render_status_badge(status, "success" if experiment.feasible else "danger")
+        if experiment.infeasibility_reasons:
+            render_concise_bullets(experiment.infeasibility_reasons)
+        cols = st.columns(4)
+        with cols[0]:
+            render_metric_card("Offers required", f"{experiment.total_offers_required:,.0f}")
+        with cols[1]:
+            render_metric_card("Offers available", f"{experiment.offers_available:,.0f}")
+        with cols[2]:
+            render_metric_card("Sample / arm required", f"{experiment.n_per_arm_required:,}")
+        with cols[3]:
+            render_metric_card("Sample / arm planned", f"{experiment.n_per_arm_planned:,}")
+        if experiment.underpowered:
+            st.warning(
+                f"Underpowered: achieved power is "
+                f"{experiment.achieved_power * 100:.0f}% against a {experiment.power * 100:.0f}% target."
+                if experiment.achieved_power is not None
+                else "Underpowered: planned sample size is below what is required."
+            )
+        if experiment.arms:
+            st.dataframe(
+                [
+                    {
+                        "Arm": arm.name,
+                        "Price": arm.price,
+                        "Offers Allocated": arm.offers_allocated,
+                        "Expected Conversion": (
+                            f"{arm.expected_conversion_pct * 100:.1f}%"
+                            if arm.expected_conversion_pct is not None
+                            else "Not set"
+                        ),
+                        "Expected Buyers": arm.expected_buyers,
+                    }
+                    for arm in experiment.arms
+                ],
+                use_container_width=True,
+                hide_index=True,
+            )
+        render_concise_bullets(experiment.notes, expander_label="More notes")
+
+
 def render_risks_tab(report) -> None:
     render_section_header("Risks", "Key risks, business impact, and mitigation plan.")
     if not report.executive_memo:
@@ -1071,15 +1644,18 @@ def render_deck_outline_tab(report) -> None:
     rows = [
         {
             "#": item.slide_number,
-            "Slide": item.title,
+            "Action Title": item.action_title or item.title,
+            "So What": item.so_what,
             "Pyramid Role": item.pyramid_role,
-            "Core Message": item.core_message,
             "Suggested Visual": item.suggested_visual,
-            "Key Bullets": "; ".join(item.key_bullets),
+            "Basis": item.source_note,
         }
         for item in report.deck_outline.slides
     ]
     st.dataframe(rows, use_container_width=True, hide_index=True)
+    if report.deck_outline.decisions_requested:
+        render_section_header("Decisions Requested", "What the deck asks the audience to approve.")
+        render_concise_bullets(report.deck_outline.decisions_requested)
 
 
 def render_critic_review_tab(report) -> None:
@@ -1088,8 +1664,28 @@ def render_critic_review_tab(report) -> None:
     if report.critic and report.critic.red_team_challenges:
         render_section_header("Red Team Challenges", "Objections likely to come from a skeptical senior stakeholder.")
         render_concise_bullets(report.critic.red_team_challenges)
+    render_numeric_audit_hints(report)
     st.divider()
     render_evaluation_tab(report.business_input)
+
+
+def render_numeric_audit_hints(report) -> None:
+    """Coarse, non-blocking hint: a number in the memo or deck that does not
+    trace to any of the report's own computed canonical figures. Not proof of
+    an error - see core/numeric_audit.py for why this is a hint, not a gate."""
+    from core.numeric_audit import audit_prose_numbers
+
+    findings = audit_prose_numbers(report)
+    if not findings:
+        return
+    render_section_header(
+        "Numeric Audit Hints",
+        "Numbers in the memo or deck that do not match any figure the financial, capacity, or pilot "
+        "engines actually computed. A coarse check for human review, not proof of an error - see "
+        "core/numeric_audit.py.",
+    )
+    for field_name, values in findings.items():
+        st.markdown(f"**{field_name}:** {', '.join(f'{value:,.0f}' for value in values)}")
 
 
 def _confidence_label(score: int | None) -> str:
@@ -1183,12 +1779,57 @@ def _evaluation_table_rows(evaluations: list[dict[str, Any]]) -> list[dict[str, 
     return rows
 
 
+def render_demo_mode() -> None:
+    """Replay a recorded run through the same interface a live run uses.
+
+    The step-by-step progress is theatre, but nothing else is: the outputs, the
+    tokens, the cache hit rate, the latency and the cost are all the recorded
+    run's own. A visitor sees the whole pipeline execute and it cannot break on
+    a quota or an outage.
+    """
+    demo_runs = load_demo_runs()
+    if not demo_runs:
+        st.warning("No recorded runs are available. Switch to Live mode, or record one first.")
+        return
+
+    names = [run.name for run in demo_runs]
+    selected_name = st.selectbox("Recorded case", names, key="demo_case")
+    selected = next(run for run in demo_runs if run.name == selected_name)
+
+    st.info(
+        "Demo mode replays a run that was executed for real against the Claude API. "
+        "Every number below came from that run. No API key is needed and no tokens are spent.",
+        icon="▶",
+    )
+
+    if st.button("Replay this run", use_container_width=False):
+        total_steps = max(selected.step_count, 1)
+        progress = st.progress(0)
+        status = st.empty()
+        for index, step in enumerate(selected.report.usage.steps, start=1):
+            status.write(f"Completed {index} of {total_steps}: {step.step_title}")
+            progress.progress(index / total_steps)
+        status.success("Replay complete.")
+        st.session_state.report = selected.report
+        st.session_state.outputs = selected.report.intermediate_results
+        st.session_state.business_input = selected.report.business_input
+        st.session_state.last_run_usage = selected.report.usage
+
+
 def main() -> None:
     initialize_state()
     configure_streamlit_secrets_environment()
     apply_design_system()
     logger = get_app_logger()
     config = AppConfig.from_env()
+    if not st.session_state.get("stale_checkpoints_purged"):
+        # Abandoned checkpoints hold users' briefs and uploaded data profiles.
+        # Once per session is enough; it never raises. See
+        # HARNESS_ENGINEERING_PLAN.md finding F9.
+        removed = purge_stale_run_states()
+        if removed:
+            logger.info("run_state_purged removed=%s", removed)
+        st.session_state.stale_checkpoints_purged = True
     validation = validate_startup(
         prompts_dir=config.prompts_dir,
         sample_cases_path=SAMPLE_CASES_PATH,
@@ -1202,71 +1843,300 @@ def main() -> None:
         "Accelerate first-pass strategy and analytics work with structured problem solving, recommendation drafting, executive deck generation, and partner-style critique.",
     )
 
-    if not config.has_api_key:
+    if is_demo_mode():
+        render_demo_mode()
+        render_outputs()
+        return
+
+    if not config.has_api_key and not st.session_state.get("live_api_key"):
         st.error(config.missing_api_key_message)
 
     render_uploaded_data_profile_preview()
     business_input = render_input_form()
 
-    if business_input and config.has_api_key:
+    # A key pasted into the sidebar is session-scoped and takes precedence over
+    # whatever the deployment configured, so a visitor can run live without the
+    # owner's key ever being involved.
+    pasted_key = str(st.session_state.get("live_api_key") or "").strip()
+    if pasted_key:
+        config = config.with_api_key(pasted_key)
+
+    if st.session_state.get("pending_run_id") and not business_input:
+        st.warning(
+            "A previous run stopped partway through. Click **Run consulting workflow** again to "
+            "resume from the last completed step instead of starting over, or clear it below to "
+            "start fresh. Changing the brief, the uploaded data, or the model starts a fresh run "
+            "instead, because the completed steps would no longer match."
+        )
+        if st.button("Discard partial run and start fresh"):
+            delete_run_state(st.session_state.pending_run_id)
+            st.session_state.pending_run_id = None
+            st.rerun()
+
+    hitl_review = st.session_state.get("hitl_review")
+    if hitl_review:
+        render_hitl_review(hitl_review, config, logger)
+    elif business_input and config.has_api_key:
         st.session_state.error = None
         st.session_state.business_input = business_input
         model = st.session_state.get("model_name") or config.model
         workflow_config = config.with_model(model)
 
+        # Reuse the checkpointed run_id from a prior failed attempt so this call
+        # resumes from the last completed step instead of re-running (and
+        # re-billing) everything from step one. See C2 in AUDIT_FINDINGS.md.
+        # Only if the checkpoint was made from this same brief, data, model
+        # and prompts - otherwise start fresh (HARNESS_ENGINEERING_PLAN.md F1).
+        _drop_pending_run_if_it_no_longer_matches(business_input, workflow_config, logger)
+        resuming = bool(st.session_state.get("pending_run_id"))
+        run_id = st.session_state.get("pending_run_id") or new_run_id()
+        stop_after = "problem_framing" if st.session_state.get("hitl_enabled") else None
+
         st.divider()
         st.subheader("Running Analysis")
-        progress = st.progress(0)
-        status = st.empty()
+        if resuming:
+            st.caption(f"Resuming checkpointed run `{run_id}` from its last completed step.")
+        report = _execute_workflow_run(business_input, workflow_config, run_id, stop_after, logger)
 
-        try:
-            total_steps = len(WORKFLOW_STEPS)
-
-            def update_progress(index, step, output):
-                status.write(f"Completed {index} of {total_steps}: {TAB_LABELS.get(output.key, output.title)}")
-                progress.progress(index / total_steps)
-
-            with st.spinner("Running the consulting workflow..."):
-                report = run_consulting_workflow(
-                    input_data=business_input,
-                    config=workflow_config,
-                    data_profile=st.session_state.get("data_profile"),
-                    analysis_results=st.session_state.get("analysis_results", []),
-                    progress_callback=update_progress,
-                )
-
+        if report is not None and stop_after:
+            st.session_state.hitl_review = {
+                "run_id": run_id,
+                "report": report,
+                "business_input": business_input,
+                "workflow_config": workflow_config,
+            }
+            st.rerun()
+        elif report is not None:
             st.session_state.report = report
             st.session_state.outputs = report.intermediate_results
-            status.success("Analysis complete.")
-        except JsonParsingError as exc:
-            raw_output_path = getattr(exc, "raw_output_path", None)
-            st.session_state.error = "A model response could not be converted into the expected structured JSON."
-            st.error("The analysis stopped because one model response was not valid structured JSON.")
-            st.info(
-                "The raw response was saved locally for debugging. "
-                "Try running the analysis again, or review the saved output before changing prompts."
-            )
-            if raw_output_path:
-                st.caption(f"Saved raw output: `{raw_output_path}`")
-            logger.warning(
-                "streamlit_error status=json_parse_failed raw_output_path=%s error_type=%s",
-                raw_output_path,
-                type(exc).__name__,
-            )
-        except ValueError as exc:
-            st.session_state.error = str(exc)
-            st.error(str(exc))
-            logger.warning("streamlit_error status=value_error error_type=%s", type(exc).__name__)
-        except RuntimeError as exc:
-            st.session_state.error = "The model request failed after retries."
-            st.error("The model request failed after retries. Please check your network connection and try again.")
-            logger.warning("streamlit_error status=runtime_error error_type=%s message=%s", type(exc).__name__, exc)
-        except Exception as exc:
-            st.session_state.error = "Analysis failed unexpectedly."
-            st.error("Analysis failed unexpectedly. Please check the local logs for details and try again.")
-            logger.exception("streamlit_error status=unexpected error_type=%s", type(exc).__name__)
+            st.session_state.last_run_usage = report.usage
+            st.session_state.pending_run_id = None
 
     render_outputs()
+
+
+_MISMATCH_LABELS = {
+    "input_hash": "business brief or uploaded data",
+    "model": "model",
+    "prompts_hash": "prompt templates",
+    "schemas_hash": "output schemas",
+    "manifest_missing": "checkpoint format (saved before this check existed)",
+}
+
+
+def _drop_pending_run_if_it_no_longer_matches(
+    business_input: BusinessProblemInput,
+    workflow_config: AppConfig,
+    logger,
+) -> None:
+    """Clear `pending_run_id` (and delete its checkpoint) unless resuming it
+    would continue the same run. See core/manifest.py."""
+    run_id = st.session_state.get("pending_run_id")
+    if not run_id:
+        return
+    mismatches = checkpoint_mismatches(
+        run_id,
+        business_input,
+        workflow_config,
+        data_profile=st.session_state.get("data_profile"),
+        analysis_results=st.session_state.get("analysis_results", []),
+    )
+    if mismatches == []:
+        return
+    if mismatches:
+        changed = ", ".join(_MISMATCH_LABELS.get(name, name) for name in mismatches)
+        st.info(
+            f"The partial run `{run_id}` was made with a different {changed}, so its completed "
+            "steps don't apply to this request. Starting a fresh run instead."
+        )
+        logger.info("resume_skipped run_id=%s mismatches=%s", run_id, ",".join(mismatches))
+        delete_run_state(run_id)
+    # mismatches is None: the checkpoint is gone (completed, discarded or
+    # purged), so there is nothing to resume either.
+    st.session_state.pending_run_id = None
+
+
+# What to tell the user for each AgentProviderError.kind. Retryable kinds keep
+# the checkpoint useful as-is; the others need a change first.
+_PROVIDER_REMEDIES = {
+    "auth": "Check the API key (sidebar, or ANTHROPIC_API_KEY) and run again.",
+    "permission": "This key cannot use the selected model. Pick another model (this starts a fresh run) or use a key with access.",
+    "not_found": "The selected model was not found. Pick another model (this starts a fresh run).",
+    "bad_request": "The API rejected the request. Check the local logs; this usually needs a prompt or code fix, not a retry.",
+}
+_TRANSIENT_REMEDY = "This is usually temporary. Wait a minute and run again."
+
+
+def _execute_workflow_run(
+    business_input: BusinessProblemInput,
+    workflow_config: AppConfig,
+    run_id: str,
+    stop_after: str | None,
+    logger,
+) -> Any:
+    """Run the workflow (or one gated slice of it) and report progress and
+    errors through the Streamlit UI. Returns the report on success, or `None`
+    on failure (state and error messaging are already set as a side effect)."""
+    progress = st.progress(0)
+    status = st.empty()
+
+    try:
+        total_steps = len(WORKFLOW_STEPS)
+
+        def update_progress(index, step, output):
+            status.write(f"Completed {index} of {total_steps}: {TAB_LABELS.get(output.key, output.title)}")
+            progress.progress(index / total_steps)
+
+        with st.spinner("Running the consulting workflow..."):
+            report = run_consulting_workflow(
+                input_data=business_input,
+                config=workflow_config,
+                data_profile=st.session_state.get("data_profile"),
+                analysis_results=st.session_state.get("analysis_results", []),
+                progress_callback=update_progress,
+                run_id=run_id,
+                stop_after=stop_after,
+            )
+        status.success("Framing ready for review." if stop_after else "Analysis complete.")
+        return report
+    except AgentCallError as exc:
+        raw_output_path = getattr(exc, "raw_output_path", None)
+        st.session_state.pending_run_id = getattr(exc, "run_id", None)
+        if isinstance(exc, AgentTruncationError):
+            headline = "One agent ran out of output budget before finishing its response."
+            remedy = (
+                "Raise `ANTHROPIC_MAX_TOKENS` and run again. On Opus 5 that ceiling covers "
+                "thinking and response text together, so a long reasoning pass can crowd out "
+                "the answer."
+            )
+        elif isinstance(exc, AgentRefusalError):
+            headline = "One agent's request was declined by the model's safety classifiers."
+            remedy = (
+                "Rephrase the business brief and run again. Server-side fallbacks are on by "
+                "default, so this means the fallback model declined it too."
+            )
+        elif isinstance(exc, AgentContextBudgetError):
+            headline = "This run's accumulated context is too large for the selected model."
+            remedy = str(exc)
+        elif isinstance(exc, RunBudgetExceededError):
+            headline = "This run reached its cost cap before finishing."
+            remedy = str(exc)
+        elif isinstance(exc, AgentProviderError):
+            headline = f"The model API call failed: {exc}"
+            remedy = _PROVIDER_REMEDIES.get(exc.kind, _TRANSIENT_REMEDY if exc.retryable else "Check the local logs.")
+            if exc.request_id:
+                remedy += f" (Anthropic request id: `{exc.request_id}`)"
+        else:
+            headline = "One agent returned output that did not satisfy its schema."
+            remedy = "Review the saved output before changing prompts, then run again."
+
+        if st.session_state.pending_run_id:
+            remedy += " Completed steps were checkpointed, so running again will resume rather than restart."
+
+        st.session_state.error = headline
+        st.error(headline)
+        st.info(remedy)
+        if raw_output_path:
+            st.caption(f"Saved partial output: `{raw_output_path}`")
+        logger.warning(
+            "streamlit_error status=agent_call_failed raw_output_path=%s error_type=%s error_kind=%s run_id=%s",
+            raw_output_path,
+            type(exc).__name__,
+            getattr(exc, "kind", ""),
+            st.session_state.pending_run_id,
+        )
+        return None
+    except ResumeMismatchError as exc:
+        # The pre-check in main() normally prevents this; reaching it means
+        # the session state changed between the check and the run.
+        delete_run_state(exc.run_id)
+        st.session_state.pending_run_id = None
+        st.session_state.error = "The saved partial run no longer matches this request."
+        st.warning("The saved partial run no longer matches this request and was discarded. Run again to start fresh.")
+        logger.warning("streamlit_error status=resume_mismatch mismatches=%s", ",".join(exc.mismatches))
+        return None
+    except ValueError as exc:
+        st.session_state.error = str(exc)
+        st.session_state.pending_run_id = getattr(exc, "run_id", None)
+        st.error(str(exc))
+        logger.warning("streamlit_error status=value_error error_type=%s", type(exc).__name__)
+        return None
+    except RuntimeError as exc:
+        st.session_state.error = "The model request failed after retries."
+        st.session_state.pending_run_id = getattr(exc, "run_id", None)
+        resume_note = (
+            " Completed steps were checkpointed - running again will resume rather than restart."
+            if st.session_state.pending_run_id
+            else ""
+        )
+        st.error(
+            "The model request failed after retries. Please check your network connection and "
+            "try again." + resume_note
+        )
+        logger.warning("streamlit_error status=runtime_error error_type=%s message=%s", type(exc).__name__, exc)
+        return None
+    except Exception as exc:
+        st.session_state.error = "Analysis failed unexpectedly."
+        st.session_state.pending_run_id = getattr(exc, "run_id", None)
+        resume_note = (
+            " Completed steps were checkpointed - running again will resume rather than restart."
+            if st.session_state.pending_run_id
+            else ""
+        )
+        st.error(
+            "Analysis failed unexpectedly. Please check the local logs for details and try again."
+            + resume_note
+        )
+        logger.exception("streamlit_error status=unexpected error_type=%s", type(exc).__name__)
+        return None
+
+
+def render_hitl_review(hitl_review: dict[str, Any], config: AppConfig, logger) -> None:
+    """The human-in-the-loop gate (AUDIT_FINDINGS.md item 17): pause after
+    problem framing so a person can catch a mis-framed decision question
+    before eleven more agents spend time and money analyzing the wrong
+    problem. Piggybacks on the checkpoint/resume machinery built for C2 - the
+    partial report's run_id is already checkpointed after problem_framing, so
+    "continue" is just a resume with no `stop_after`."""
+    report = hitl_review["report"]
+    st.divider()
+    render_section_header(
+        "Review the Decision Framing",
+        "Confirm this is the right question before the rest of the workflow runs.",
+    )
+    if report.problem_framing:
+        st.markdown(f"**Decision question:** {report.problem_framing.decision_question}")
+        render_scq(report)
+        with st.expander("Success criteria and key unknowns", expanded=True):
+            st.markdown("**Success Criteria**")
+            _render_bullets(report.problem_framing.success_criteria)
+            st.markdown("**Key Unknowns**")
+            _render_bullets(report.problem_framing.key_unknowns)
+
+    col1, col2 = st.columns(2)
+    with col1:
+        if st.button("Looks right - continue the analysis", type="primary", use_container_width=True):
+            logger.info("hitl_decision decision=approve run_id=%s", hitl_review["run_id"])
+            st.session_state.hitl_review = None
+            workflow_config = hitl_review["workflow_config"]
+            full_report = _execute_workflow_run(
+                hitl_review["business_input"], workflow_config, hitl_review["run_id"], None, logger
+            )
+            if full_report is not None:
+                st.session_state.report = full_report
+                st.session_state.outputs = full_report.intermediate_results
+                st.session_state.last_run_usage = full_report.usage
+                st.session_state.pending_run_id = None
+            st.rerun()
+    with col2:
+        if st.button("Edit the business problem and reframe", use_container_width=True):
+            # The paused checkpoint will never be resumed; don't leave the
+            # user's brief on disk until the retention purge (F9).
+            delete_run_state(hitl_review["run_id"])
+            logger.info("hitl_decision decision=reframe run_id=%s", hitl_review["run_id"])
+            st.session_state.hitl_review = None
+            st.session_state.pending_run_id = None
+            st.rerun()
 
 
 def render_uploaded_data_profile_preview() -> None:

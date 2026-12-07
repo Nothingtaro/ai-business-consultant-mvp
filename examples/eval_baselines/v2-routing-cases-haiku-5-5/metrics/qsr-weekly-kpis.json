@@ -1,0 +1,10 @@
+{
+  "name": "QSR weekly KPIs",
+  "status": "done",
+  "wall_seconds": 10.909513400001742,
+  "mode": "single",
+  "steps": [
+    "advisor"
+  ],
+  "intent": "general_question"
+}

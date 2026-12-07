@@ -6,7 +6,21 @@
     "geography": "Bangkok, Thailand",
     "target_customers": "Urban office workers, university students, health-conscious consumers, and cafe delivery users aged 18-35",
     "constraints": "Delivery-only model; no dine-in store; must validate demand within 90 days; budget must cover equipment, ingredients, packaging, marketing, platform fees, and initial working capital",
-    "expected_output": "A go/no-go recommendation with pilot plan, unit economics, break-even assumptions, and key risks"
+    "expected_output": "A go/no-go recommendation with pilot plan, unit economics, break-even assumptions, and key risks",
+    "economics": {
+      "currency": "THB",
+      "revenue_basis": "new_customer",
+      "new_price_per_month": null,
+      "addressable_customers": 8000,
+      "gross_margin_pct": 65,
+      "one_off_investment": 150000,
+      "monthly_fixed_cost": 60000,
+      "marketing_spend_total": 100000,
+      "budget_ceiling": 500000,
+      "horizon_months": 18,
+      "monthly_churn_pct": 20,
+      "expected_conversion_pct": 3
+    }
   },
   {
     "name": "Increase Insurance Revenue from Mobile App Funnel",
@@ -15,7 +29,19 @@
     "geography": "Thailand",
     "target_customers": "Existing mobile app users who are eligible for motor, health, travel, or personal accident insurance offers",
     "constraints": "Must comply with insurance sales regulations; limited engineering capacity; no aggressive dark patterns; improvements should be testable within one quarter",
-    "expected_output": "A prioritized growth plan with funnel diagnostics, revenue assumptions, experiment roadmap, and expected financial impact"
+    "expected_output": "A prioritized growth plan with funnel diagnostics, revenue assumptions, experiment roadmap, and expected financial impact",
+    "economics": {
+      "currency": "THB",
+      "revenue_basis": "new_customer",
+      "addressable_customers": 500000,
+      "gross_margin_pct": 55,
+      "one_off_investment": 800000,
+      "monthly_fixed_cost": 150000,
+      "marketing_spend_total": 1200000,
+      "budget_ceiling": 3000000,
+      "horizon_months": 12,
+      "expected_conversion_pct": 1.5
+    }
   },
   {
     "name": "AI Quality Control for Telesales Calls",
@@ -24,7 +50,19 @@
     "geography": "Thailand",
     "target_customers": "Insurance, banking, telecom, and consumer finance telesales teams with high call volumes and compliance risk",
     "constraints": "Must protect customer privacy; Thai language call transcription quality may vary; pilot must integrate with existing call recording systems; management needs measurable QA productivity gains",
-    "expected_output": "A launch recommendation with target segment, MVP scope, financial assumptions, implementation risks, and pilot success criteria"
+    "expected_output": "A launch recommendation with target segment, MVP scope, financial assumptions, implementation risks, and pilot success criteria",
+    "economics": {
+      "currency": "THB",
+      "revenue_basis": "new_customer",
+      "addressable_customers": 40,
+      "gross_margin_pct": 70,
+      "one_off_investment": 1800000,
+      "monthly_fixed_cost": 80000,
+      "marketing_spend_total": 200000,
+      "budget_ceiling": 2500000,
+      "horizon_months": 18,
+      "expected_conversion_pct": 20
+    }
   },
   {
     "name": "Customer Segmentation for Car Insurance Renewal",
@@ -33,7 +71,18 @@
     "geography": "Thailand",
     "target_customers": "Existing car insurance policyholders approaching renewal within the next 90 days",
     "constraints": "Must use available customer, policy, claim, and interaction data; renewal campaigns must be operationally simple for agents; avoid unfair or non-compliant pricing treatment",
-    "expected_output": "A segmentation strategy with priority segments, renewal interventions, expected uplift, data requirements, and test design"
+    "expected_output": "A segmentation strategy with priority segments, renewal interventions, expected uplift, data requirements, and test design",
+    "economics": {
+      "currency": "THB",
+      "revenue_basis": "new_customer",
+      "addressable_customers": 60000,
+      "gross_margin_pct": 60,
+      "one_off_investment": 600000,
+      "monthly_fixed_cost": 100000,
+      "marketing_spend_total": 300000,
+      "budget_ceiling": 1500000,
+      "horizon_months": 12
+    }
   },
   {
     "name": "Data Analytics Service for SMEs",
@@ -42,6 +91,47 @@
     "geography": "Thailand and Southeast Asia pilot markets",
     "target_customers": "SMEs with 20-300 employees that use POS, ecommerce, CRM, or accounting systems but lack internal analytics teams",
     "constraints": "Must reach product-market validation within six months; limited brand awareness; integration scope must stay narrow for MVP; pricing must be affordable for SMEs",
-    "expected_output": "A market entry recommendation with target niche, service package, pricing assumptions, delivery model, and break-even logic"
+    "expected_output": "A market entry recommendation with target niche, service package, pricing assumptions, delivery model, and break-even logic",
+    "economics": {
+      "currency": "THB",
+      "revenue_basis": "new_customer",
+      "new_price_per_month": 15000,
+      "addressable_customers": 2000,
+      "gross_margin_pct": 75,
+      "one_off_investment": 1500000,
+      "monthly_fixed_cost": 250000,
+      "marketing_spend_total": 500000,
+      "budget_ceiling": 4000000,
+      "horizon_months": 18,
+      "monthly_churn_pct": 5,
+      "expected_conversion_pct": 8
+    }
+  },
+  {
+    "name": "SaaS Pro-to-Premium Upsell (Reviewed Case)",
+    "business_problem": "Should we launch, pilot, or reject a Premium subscription tier upsell offered to existing Pro subscribers?",
+    "budget": "25,000,000 THB Year 1 budget",
+    "geography": "Thailand",
+    "target_customers": "Existing Pro-tier subscribers paying 1,290 THB/month, eligible to upgrade to a 2,490 THB/month Premium tier",
+    "constraints": "Support team has a remaining buffer of 300 tickets/month after existing workload; engineering feasibility and PDPA readiness are not yet validated; must not exceed the 25M THB Year 1 budget before marketing",
+    "expected_output": "A go/no-go/pilot recommendation with corrected incremental economics, an 18-month cash model, a mathematically consistent pilot design, and decision gates tied to break-even and support capacity",
+    "economics": {
+      "currency": "THB",
+      "revenue_basis": "incremental_upgrade",
+      "baseline_price_per_month": 1290,
+      "new_price_per_month": 2490,
+      "addressable_customers": 3500,
+      "gross_margin_pct": 82,
+      "one_off_investment": 6000000,
+      "monthly_fixed_cost": 1800000,
+      "marketing_spend_total": 4000000,
+      "budget_ceiling": 25000000,
+      "horizon_months": 18,
+      "monthly_churn_pct": 3,
+      "expected_conversion_pct": 7,
+      "ramp_months": 6,
+      "tickets_per_customer_per_month": 1,
+      "monthly_ticket_buffer": 300
+    }
   }
 ]

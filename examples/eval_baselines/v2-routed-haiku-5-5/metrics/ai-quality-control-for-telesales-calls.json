@@ -1,0 +1,22 @@
+{
+  "name": "AI Quality Control for Telesales Calls",
+  "status": "done",
+  "wall_seconds": 312.5070390999972,
+  "mode": "full",
+  "steps": [
+    "problem_framing",
+    "issue_tree",
+    "hypotheses",
+    "analytics_plan",
+    "analysis_plan",
+    "financial_assumptions",
+    "capacity_model",
+    "experiment_design",
+    "insight_synthesis",
+    "options_evaluation",
+    "executive_memo",
+    "deck_outline",
+    "critic"
+  ],
+  "intent": "complex_problem"
+}

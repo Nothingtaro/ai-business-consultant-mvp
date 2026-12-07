@@ -1,0 +1,16 @@
+{
+  "name": "Checkout conversion drop",
+  "status": "done",
+  "wall_seconds": 118.17450599999938,
+  "mode": "selective",
+  "steps": [
+    "problem_framing",
+    "root_cause",
+    "issue_tree",
+    "hypotheses",
+    "insight_synthesis",
+    "options_evaluation",
+    "executive_memo"
+  ],
+  "intent": "problem_solving"
+}

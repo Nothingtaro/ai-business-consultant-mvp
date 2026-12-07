@@ -5,6 +5,10 @@ below: it may be used, changed and shared for noncommercial purposes only.
 Commercial use of any kind needs a separate written license from the
 copyright holder.
 
+The IBM Plex fonts in assets/report/fonts/ are not covered by this license.
+They are licensed under the SIL Open Font License 1.1
+(assets/report/fonts/OFL.txt).
+
 ---
 
 # PolyForm Noncommercial License 1.0.0

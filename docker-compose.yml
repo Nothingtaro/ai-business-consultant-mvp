@@ -1,0 +1,24 @@
+# The workspace on http://localhost:8000.
+#
+#   docker compose up --build
+#
+# Settings come from .env when it exists (see .env.example). Without
+# ANTHROPIC_API_KEY the recorded examples still replay, and a visitor can
+# paste their own key, which is never stored.
+services:
+  app:
+    build: .
+    image: ai-consulting-os:latest
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - workspace-state:/app/state   # SQLite: runs, history, daily spend
+      - workspace-logs:/app/logs     # run checkpoints and the app log
+    restart: unless-stopped
+
+volumes:
+  workspace-state:
+  workspace-logs:

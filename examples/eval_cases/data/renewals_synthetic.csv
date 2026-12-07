@@ -1,0 +1,401 @@
+customer_id,segment,region,channel,tenure_months,annual_premium_thb,claims_last_year,renewed
+C1000,Mid-market,Bangkok,Online,1,31400,3,0
+C1001,SME,South,Agent,54,21700,1,0
+C1002,Enterprise,North,Bank partner,71,152500,0,1
+C1003,Mid-market,Bangkok,Online,53,32500,1,0
+C1004,SME,South,Agent,37,16500,0,1
+C1005,Enterprise,South,Agent,79,151200,0,1
+C1006,Mid-market,Bangkok,Online,36,31000,0,1
+C1007,Mid-market,North,Agent,68,49600,1,1
+C1008,SME,Bangkok,Online,45,23000,0,0
+C1009,SME,South,Bank partner,3,21800,0,1
+C1010,SME,Central,Agent,51,11900,0,1
+C1011,Enterprise,Central,Agent,5,93100,1,1
+C1012,Mid-market,Bangkok,Bank partner,89,30300,1,1
+C1013,Mid-market,South,Online,58,57400,2,1
+C1014,SME,Bangkok,Agent,36,17900,1,1
+C1015,SME,Bangkok,Bank partner,47,19500,1,1
+C1016,Mid-market,Bangkok,Bank partner,59,29900,2,1
+C1017,SME,North,Online,25,18700,1,1
+C1018,Mid-market,Bangkok,Online,28,31900,2,1
+C1019,Mid-market,South,Agent,40,55200,1,1
+C1020,Mid-market,Central,Agent,25,49300,1,0
+C1021,SME,Bangkok,Online,73,6500,0,0
+C1022,Enterprise,Bangkok,Agent,10,73400,1,1
+C1023,Enterprise,Bangkok,Online,79,94900,0,0
+C1024,Mid-market,Central,Bank partner,34,48200,0,1
+C1025,SME,North,Agent,54,18400,0,1
+C1026,SME,Bangkok,Online,15,23000,2,0
+C1027,SME,North,Agent,37,13700,0,1
+C1028,SME,Bangkok,Bank partner,72,19300,0,0
+C1029,Mid-market,North,Agent,26,51100,1,1
+C1030,Mid-market,South,Online,13,27100,0,1
+C1031,Enterprise,North,Online,50,96700,1,1
+C1032,SME,Central,Agent,16,15800,0,1
+C1033,SME,North,Online,30,19800,0,1
+C1034,SME,Bangkok,Online,43,10500,1,1
+C1035,SME,Bangkok,Online,54,25400,0,1
+C1036,SME,Bangkok,Online,61,20400,2,1
+C1037,SME,Central,Bank partner,65,17300,0,1
+C1038,SME,North,Online,81,20300,0,1
+C1039,Mid-market,Central,Online,7,38000,1,1
+C1040,SME,South,Agent,35,22700,1,1
+C1041,Mid-market,Bangkok,Online,1,46000,2,1
+C1042,Mid-market,North,Online,1,39300,3,1
+C1043,SME,Bangkok,Online,21,16000,1,1
+C1044,Mid-market,Bangkok,Agent,57,42800,0,1
+C1045,Mid-market,North,Bank partner,85,24700,2,1
+C1046,SME,South,Agent,74,19000,0,1
+C1047,SME,Central,Online,62,20600,1,1
+C1048,Mid-market,Bangkok,Agent,74,42400,1,0
+C1049,SME,Central,Bank partner,17,20100,0,0
+C1050,SME,Bangkok,Agent,80,16300,0,1
+C1051,SME,South,Agent,85,26900,0,1
+C1052,Mid-market,North,Bank partner,10,44500,1,1
+C1053,Mid-market,Bangkok,Bank partner,45,41900,0,0
+C1054,Mid-market,Bangkok,Agent,79,43500,0,1
+C1055,Mid-market,Bangkok,Online,46,37800,1,1
+C1056,SME,South,Online,80,26900,0,0
+C1057,Mid-market,Central,Bank partner,89,50400,1,0
+C1058,SME,North,Agent,46,21900,0,1
+C1059,SME,Central,Online,6,18100,0,1
+C1060,Mid-market,Central,Online,33,23000,1,1
+C1061,SME,Bangkok,Online,21,17200,0,1
+C1062,Mid-market,South,Online,46,53000,0,1
+C1063,Mid-market,Bangkok,Online,56,47800,2,0
+C1064,Mid-market,Central,Agent,45,34100,0,0
+C1065,Mid-market,Central,Bank partner,19,48100,1,1
+C1066,Mid-market,Central,Bank partner,29,49700,0,1
+C1067,SME,South,Online,65,21700,0,1
+C1068,SME,Bangkok,Agent,3,20600,0,1
+C1069,SME,Central,Agent,21,21000,0,0
+C1070,SME,Bangkok,Online,85,16900,0,1
+C1071,SME,Central,Agent,10,14300,0,1
+C1072,Enterprise,Bangkok,Bank partner,40,87800,1,1
+C1073,SME,Bangkok,Agent,20,11500,0,1
+C1074,SME,Bangkok,Online,10,18900,0,1
+C1075,SME,Bangkok,Bank partner,41,17700,1,0
+C1076,SME,Bangkok,Agent,50,16200,1,0
+C1077,Mid-market,Central,Agent,17,39700,1,1
+C1078,Mid-market,Central,Online,8,55300,0,0
+C1079,Mid-market,Bangkok,Online,13,33900,1,1
+C1080,Mid-market,Bangkok,Online,62,36700,0,0
+C1081,SME,Bangkok,Online,82,19400,1,1
+C1082,Mid-market,Central,Bank partner,18,49900,0,1
+C1083,SME,Bangkok,Online,31,23800,2,0
+C1084,SME,Bangkok,Agent,33,17400,1,1
+C1085,SME,Bangkok,Agent,35,19200,0,1
+C1086,Mid-market,Central,Agent,24,42300,2,1
+C1087,SME,Bangkok,Agent,6,24100,0,1
+C1088,SME,Central,Agent,50,16800,0,1
+C1089,SME,Central,Online,34,15600,1,1
+C1090,SME,North,Agent,33,16700,1,0
+C1091,Mid-market,Central,Bank partner,26,44100,1,1
+C1092,SME,Central,Agent,89,17600,2,1
+C1093,SME,Bangkok,Agent,58,16400,1,1
+C1094,SME,North,Online,40,23900,0,0
+C1095,Mid-market,Central,Bank partner,20,35800,1,1
+C1096,SME,Bangkok,Agent,77,27200,0,1
+C1097,SME,Central,Agent,85,18400,0,1
+C1098,SME,Bangkok,Agent,4,25100,0,0
+C1099,Enterprise,Central,Online,89,133800,1,1
+C1100,Enterprise,North,Online,67,60600,0,1
+C1101,Mid-market,South,Agent,10,32200,2,0
+C1102,SME,South,Agent,72,14600,1,1
+C1103,Enterprise,Central,Online,11,115100,1,1
+C1104,Mid-market,Central,Bank partner,5,44600,3,1
+C1105,Mid-market,North,Online,11,43400,1,1
+C1106,SME,Bangkok,Online,44,12900,1,1
+C1107,SME,North,Agent,59,12600,1,1
+C1108,SME,Central,Agent,39,12300,0,1
+C1109,Enterprise,Bangkok,Agent,12,108600,1,1
+C1110,SME,Bangkok,Online,19,18400,0,1
+C1111,SME,North,Bank partner,81,22500,0,1
+C1112,SME,Bangkok,Bank partner,92,17900,1,1
+C1113,Mid-market,Bangkok,Bank partner,72,31300,0,1
+C1114,SME,Bangkok,Bank partner,10,17200,0,1
+C1115,Enterprise,Bangkok,Bank partner,78,43400,2,1
+C1116,Mid-market,Bangkok,Agent,66,48600,0,1
+C1117,Mid-market,North,Agent,50,58300,1,1
+C1118,SME,Bangkok,Agent,14,16400,0,1
+C1119,Mid-market,North,Online,95,27400,0,1
+C1120,Mid-market,South,Agent,43,48500,1,1
+C1121,Mid-market,Bangkok,Bank partner,5,54800,1,1
+C1122,SME,Bangkok,Online,20,18500,3,1
+C1123,SME,Central,Online,39,19300,0,0
+C1124,SME,Bangkok,Agent,6,21100,1,1
+C1125,SME,Bangkok,Agent,31,14800,0,0
+C1126,SME,South,Agent,45,21500,0,1
+C1127,SME,South,Bank partner,91,12500,0,1
+C1128,SME,North,Online,9,19300,1,1
+C1129,Mid-market,Bangkok,Online,55,46900,1,1
+C1130,SME,Central,Agent,87,15500,0,0
+C1131,Enterprise,North,Agent,77,148500,0,1
+C1132,Mid-market,Bangkok,Online,88,31800,0,0
+C1133,SME,Central,Online,17,13700,1,1
+C1134,Mid-market,Bangkok,Online,77,39600,0,0
+C1135,SME,Bangkok,Agent,93,13600,0,0
+C1136,Enterprise,Central,Bank partner,31,184300,0,1
+C1137,SME,Bangkok,Agent,48,13400,0,1
+C1138,Mid-market,Bangkok,Bank partner,51,38000,0,1
+C1139,SME,North,Agent,47,13300,0,1
+C1140,SME,South,Agent,28,15700,1,0
+C1141,SME,Central,Bank partner,93,15500,0,1
+C1142,Enterprise,North,Agent,91,50900,0,1
+C1143,Mid-market,South,Online,37,40800,1,1
+C1144,SME,Bangkok,Online,77,17200,2,0
+C1145,SME,Bangkok,Agent,38,20000,0,0
+C1146,SME,Bangkok,Online,76,9600,1,1
+C1147,SME,Bangkok,Bank partner,56,17800,0,0
+C1148,SME,North,Bank partner,45,26000,0,0
+C1149,SME,Bangkok,Agent,13,18500,0,1
+C1150,Mid-market,Central,Online,63,35000,0,1
+C1151,Enterprise,Bangkok,Agent,31,127000,0,1
+C1152,SME,Bangkok,Agent,21,21600,0,1
+C1153,Mid-market,South,Agent,19,15700,0,1
+C1154,SME,Bangkok,Bank partner,94,11300,0,0
+C1155,Mid-market,Bangkok,Bank partner,10,14600,1,1
+C1156,SME,Bangkok,Online,76,15100,0,0
+C1157,Mid-market,Central,Online,83,51200,1,0
+C1158,Mid-market,Central,Online,3,39100,0,0
+C1159,Mid-market,Central,Online,56,28800,0,1
+C1160,SME,Bangkok,Online,55,12900,0,1
+C1161,Enterprise,Bangkok,Online,35,151400,0,1
+C1162,SME,North,Agent,64,17100,0,1
+C1163,SME,Central,Agent,39,17200,0,1
+C1164,Mid-market,Central,Bank partner,42,41500,0,1
+C1165,SME,Central,Online,41,22300,0,1
+C1166,Mid-market,North,Bank partner,77,36800,0,1
+C1167,Mid-market,Bangkok,Agent,61,32800,1,1
+C1168,SME,Bangkok,Online,37,9500,0,1
+C1169,Enterprise,Central,Agent,89,145000,0,1
+C1170,SME,Bangkok,Agent,77,20200,0,0
+C1171,SME,North,Agent,89,19200,1,1
+C1172,SME,Central,Agent,70,21900,0,0
+C1173,Enterprise,North,Bank partner,38,119200,0,0
+C1174,SME,South,Agent,74,26000,1,1
+C1175,SME,Central,Online,32,14200,0,1
+C1176,SME,South,Online,26,21000,1,1
+C1177,Enterprise,Central,Online,43,140900,1,1
+C1178,Enterprise,South,Online,93,146200,1,1
+C1179,Mid-market,Bangkok,Agent,54,34800,0,1
+C1180,Enterprise,Central,Bank partner,37,157000,1,0
+C1181,Enterprise,Central,Bank partner,44,115200,1,0
+C1182,SME,Bangkok,Online,28,18900,0,0
+C1183,SME,Bangkok,Online,63,17600,1,1
+C1184,Mid-market,South,Agent,34,38600,2,1
+C1185,Mid-market,Central,Bank partner,53,25800,0,0
+C1186,SME,Bangkok,Agent,36,10900,0,1
+C1187,SME,Bangkok,Agent,31,14800,1,1
+C1188,Mid-market,Bangkok,Agent,93,34200,0,1
+C1189,SME,Bangkok,Online,33,19600,0,1
+C1190,Enterprise,South,Online,7,136300,1,1
+C1191,SME,Bangkok,Online,36,15100,2,1
+C1192,SME,Bangkok,Online,51,15700,0,1
+C1193,Mid-market,Central,Agent,9,36100,1,1
+C1194,SME,Bangkok,Bank partner,30,12500,0,1
+C1195,SME,Bangkok,Online,16,15500,1,1
+C1196,Mid-market,North,Online,48,50200,0,1
+C1197,Enterprise,Central,Agent,69,128100,1,0
+C1198,SME,South,Bank partner,93,21200,0,1
+C1199,SME,Central,Agent,37,17400,0,1
+C1200,Mid-market,Central,Agent,83,43500,2,0
+C1201,Enterprise,North,Online,21,95000,0,1
+C1202,SME,South,Agent,75,14700,0,0
+C1203,SME,North,Agent,54,13400,0,1
+C1204,SME,South,Online,73,14200,0,1
+C1205,SME,North,Agent,72,15500,1,1
+C1206,SME,South,Bank partner,51,13300,1,1
+C1207,Mid-market,Bangkok,Agent,25,41200,0,0
+C1208,SME,North,Online,50,20900,0,0
+C1209,SME,Bangkok,Online,79,11700,0,0
+C1210,Mid-market,Central,Online,93,39900,3,0
+C1211,Mid-market,Central,Online,89,39200,1,1
+C1212,SME,South,Online,18,19400,1,0
+C1213,Mid-market,South,Bank partner,57,57300,0,1
+C1214,Mid-market,Bangkok,Agent,10,29900,0,0
+C1215,Mid-market,North,Agent,64,48900,0,1
+C1216,SME,North,Online,95,18100,0,1
+C1217,SME,Bangkok,Bank partner,5,22100,3,0
+C1218,Enterprise,Bangkok,Agent,63,121100,1,1
+C1219,SME,Bangkok,Online,90,19400,0,1
+C1220,SME,North,Bank partner,81,22800,0,1
+C1221,SME,Central,Online,38,17400,0,1
+C1222,Mid-market,South,Bank partner,10,42300,1,0
+C1223,Enterprise,Central,Online,88,107100,1,1
+C1224,SME,South,Online,88,17500,0,1
+C1225,Enterprise,Bangkok,Agent,56,104600,2,1
+C1226,SME,North,Bank partner,93,8600,0,1
+C1227,Mid-market,Bangkok,Agent,1,35100,2,1
+C1228,Mid-market,Central,Online,59,34700,1,1
+C1229,SME,North,Online,4,16200,0,0
+C1230,SME,South,Online,89,12500,0,0
+C1231,SME,North,Online,65,12400,0,0
+C1232,Enterprise,Bangkok,Online,87,78500,0,1
+C1233,Mid-market,Bangkok,Bank partner,54,50700,0,1
+C1234,Enterprise,Bangkok,Online,8,97800,1,1
+C1235,Mid-market,Bangkok,Online,3,45500,2,0
+C1236,SME,Central,Agent,32,19300,0,1
+C1237,Mid-market,North,Online,71,41200,1,1
+C1238,SME,North,Online,15,24300,0,0
+C1239,SME,South,Agent,81,13700,0,1
+C1240,Mid-market,North,Agent,23,37900,0,0
+C1241,Mid-market,North,Online,48,36000,1,1
+C1242,SME,Bangkok,Online,20,23100,1,1
+C1243,SME,Bangkok,Online,45,12300,0,1
+C1244,Mid-market,Central,Agent,43,29400,1,1
+C1245,Enterprise,South,Agent,1,78800,2,0
+C1246,Mid-market,Bangkok,Agent,54,41200,0,1
+C1247,SME,Central,Online,75,18800,1,1
+C1248,SME,Central,Bank partner,89,17100,2,0
+C1249,SME,Bangkok,Agent,32,16500,0,1
+C1250,Mid-market,Bangkok,Online,84,30600,2,0
+C1251,Enterprise,South,Agent,84,159400,0,1
+C1252,SME,Central,Agent,94,17800,0,0
+C1253,SME,Bangkok,Agent,36,18300,0,1
+C1254,SME,South,Agent,81,15300,1,1
+C1255,Mid-market,Bangkok,Online,54,43400,1,1
+C1256,Mid-market,South,Bank partner,6,41700,0,0
+C1257,SME,Bangkok,Agent,26,10900,0,0
+C1258,SME,Central,Online,64,19300,1,1
+C1259,Mid-market,Bangkok,Online,16,46300,0,1
+C1260,SME,Bangkok,Bank partner,42,20300,1,0
+C1261,Mid-market,South,Online,74,34900,0,1
+C1262,SME,Bangkok,Agent,15,21000,0,1
+C1263,SME,Bangkok,Online,48,22700,2,0
+C1264,Enterprise,Bangkok,Agent,21,122500,0,1
+C1265,SME,North,Bank partner,51,22500,0,0
+C1266,SME,North,Agent,23,8600,0,0
+C1267,SME,South,Online,92,24400,0,0
+C1268,SME,Bangkok,Agent,8,19500,2,0
+C1269,SME,Bangkok,Online,92,22300,2,1
+C1270,SME,Bangkok,Bank partner,76,13100,0,1
+C1271,SME,Central,Online,82,14700,1,1
+C1272,SME,South,Online,81,18600,1,0
+C1273,Mid-market,North,Bank partner,18,38400,2,1
+C1274,Mid-market,Central,Bank partner,89,43000,1,0
+C1275,SME,Bangkok,Agent,57,22300,0,1
+C1276,SME,South,Online,92,10900,0,1
+C1277,SME,Central,Online,84,21900,0,1
+C1278,Enterprise,Bangkok,Online,56,144900,1,1
+C1279,Enterprise,Bangkok,Agent,36,116800,0,1
+C1280,SME,Bangkok,Agent,12,12100,1,1
+C1281,SME,Bangkok,Bank partner,10,20000,0,0
+C1282,SME,Bangkok,Bank partner,38,8300,0,1
+C1283,SME,Central,Bank partner,78,20600,0,1
+C1284,Mid-market,Central,Bank partner,49,29600,1,1
+C1285,SME,Bangkok,Online,46,18200,0,1
+C1286,SME,Bangkok,Online,24,17500,2,1
+C1287,SME,South,Online,54,22700,2,0
+C1288,SME,North,Online,61,17300,0,0
+C1289,SME,Central,Online,94,15200,0,1
+C1290,Mid-market,Bangkok,Agent,70,48900,0,1
+C1291,SME,South,Online,58,23100,0,1
+C1292,Enterprise,Bangkok,Agent,87,133500,0,1
+C1293,SME,Bangkok,Agent,41,16500,0,0
+C1294,Mid-market,South,Online,89,45300,2,1
+C1295,Enterprise,Central,Online,36,122200,0,0
+C1296,Enterprise,North,Agent,13,144900,1,1
+C1297,Mid-market,Central,Bank partner,40,25700,5,1
+C1298,Mid-market,Central,Bank partner,13,36600,0,1
+C1299,Mid-market,Bangkok,Agent,12,32200,0,1
+C1300,Mid-market,Bangkok,Agent,84,29000,0,0
+C1301,SME,Bangkok,Agent,76,13600,0,1
+C1302,SME,Bangkok,Online,22,17600,0,0
+C1303,SME,South,Bank partner,80,25200,1,0
+C1304,Enterprise,Bangkok,Agent,7,102400,3,1
+C1305,SME,Central,Online,28,15200,0,1
+C1306,SME,North,Agent,68,18900,0,1
+C1307,Mid-market,North,Agent,29,41700,0,1
+C1308,SME,Bangkok,Bank partner,70,19100,1,0
+C1309,SME,Central,Agent,84,15200,0,1
+C1310,SME,South,Agent,7,17600,1,0
+C1311,SME,Central,Online,3,11600,0,1
+C1312,SME,North,Online,90,18500,0,1
+C1313,SME,South,Bank partner,50,19800,0,1
+C1314,SME,North,Bank partner,49,17100,1,1
+C1315,SME,Bangkok,Agent,45,11500,0,0
+C1316,SME,Central,Agent,42,22000,0,1
+C1317,Mid-market,Bangkok,Online,66,42500,0,0
+C1318,SME,Central,Agent,56,15100,0,0
+C1319,Enterprise,South,Bank partner,16,113000,1,0
+C1320,Enterprise,Central,Online,60,165400,0,1
+C1321,SME,Bangkok,Agent,64,13900,0,0
+C1322,SME,Bangkok,Bank partner,11,15800,0,1
+C1323,SME,South,Agent,36,22900,1,0
+C1324,Mid-market,Bangkok,Online,76,51200,0,1
+C1325,Mid-market,Bangkok,Online,59,49000,1,1
+C1326,Mid-market,Bangkok,Online,13,41100,0,1
+C1327,SME,Bangkok,Online,4,19000,1,1
+C1328,Mid-market,Central,Online,56,36300,1,1
+C1329,SME,Central,Bank partner,44,21500,1,0
+C1330,Mid-market,Bangkok,Bank partner,92,43800,0,1
+C1331,SME,Bangkok,Online,50,11700,0,0
+C1332,Mid-market,Bangkok,Agent,89,43200,1,1
+C1333,Enterprise,Bangkok,Online,21,101000,2,0
+C1334,SME,Bangkok,Bank partner,43,13000,1,0
+C1335,Mid-market,Central,Agent,14,49100,0,1
+C1336,SME,Bangkok,Online,55,16100,0,0
+C1337,Mid-market,Bangkok,Online,18,34800,1,0
+C1338,SME,Bangkok,Agent,47,11000,0,0
+C1339,Enterprise,Bangkok,Online,33,150800,0,1
+C1340,SME,Bangkok,Agent,18,13500,0,1
+C1341,Enterprise,Bangkok,Online,10,126200,0,0
+C1342,Mid-market,South,Bank partner,49,35600,0,1
+C1343,Mid-market,Bangkok,Bank partner,90,48900,1,0
+C1344,Mid-market,Central,Online,19,39500,2,1
+C1345,Mid-market,Central,Agent,39,37400,1,0
+C1346,Enterprise,Bangkok,Online,22,158000,1,1
+C1347,SME,Bangkok,Bank partner,77,19000,0,1
+C1348,Mid-market,North,Online,40,34800,0,0
+C1349,SME,North,Bank partner,93,17300,0,0
+C1350,Mid-market,Bangkok,Agent,24,45500,4,0
+C1351,SME,Bangkok,Bank partner,8,8900,0,0
+C1352,Mid-market,Bangkok,Agent,56,50200,1,1
+C1353,Mid-market,Central,Agent,62,43800,0,1
+C1354,SME,Central,Online,95,13900,0,1
+C1355,SME,Bangkok,Agent,83,18500,1,1
+C1356,Mid-market,Bangkok,Agent,84,42600,1,1
+C1357,Mid-market,South,Agent,61,43000,0,0
+C1358,SME,Bangkok,Online,35,20400,0,1
+C1359,Mid-market,Central,Online,41,49000,2,1
+C1360,Enterprise,North,Agent,13,114600,0,1
+C1361,SME,Bangkok,Online,41,12400,0,1
+C1362,SME,Bangkok,Bank partner,35,15300,0,1
+C1363,SME,Bangkok,Agent,4,25700,0,1
+C1364,Mid-market,South,Agent,20,41700,2,1
+C1365,SME,Bangkok,Bank partner,51,18400,0,1
+C1366,Mid-market,Bangkok,Bank partner,36,61900,0,0
+C1367,Mid-market,Bangkok,Online,95,37300,0,1
+C1368,SME,Bangkok,Bank partner,46,18300,2,0
+C1369,Enterprise,Central,Agent,92,106500,3,1
+C1370,Mid-market,Bangkok,Agent,63,42900,0,1
+C1371,SME,Central,Online,4,17900,0,1
+C1372,SME,Central,Agent,20,17100,0,0
+C1373,SME,North,Online,68,12200,0,1
+C1374,SME,Bangkok,Online,52,15900,0,1
+C1375,SME,South,Online,29,21700,1,1
+C1376,Enterprise,Central,Online,50,98400,1,0
+C1377,SME,Bangkok,Agent,86,17200,1,1
+C1378,SME,North,Agent,37,14700,0,1
+C1379,Mid-market,South,Agent,5,53300,0,0
+C1380,Mid-market,Bangkok,Online,30,41100,0,1
+C1381,Enterprise,South,Agent,89,130200,0,1
+C1382,Mid-market,Central,Agent,73,66300,2,1
+C1383,SME,Central,Agent,80,12800,0,1
+C1384,SME,South,Agent,87,20700,1,0
+C1385,Enterprise,Bangkok,Bank partner,12,107800,0,1
+C1386,Mid-market,North,Agent,27,33500,1,1
+C1387,Enterprise,Bangkok,Bank partner,6,170500,0,1
+C1388,SME,North,Agent,1,16000,0,1
+C1389,Enterprise,Central,Online,80,132500,1,0
+C1390,Mid-market,Bangkok,Online,90,41400,0,1
+C1391,SME,Bangkok,Agent,15,15500,0,0
+C1392,Mid-market,Bangkok,Bank partner,69,34400,1,1
+C1393,Mid-market,Bangkok,Bank partner,51,32300,0,1
+C1394,SME,Bangkok,Bank partner,7,22400,0,1
+C1395,SME,Bangkok,Agent,87,20500,1,0
+C1396,Mid-market,Bangkok,Agent,83,45000,1,1
+C1397,SME,Bangkok,Online,54,27100,0,1
+C1398,SME,North,Agent,68,13900,0,1
+C1399,SME,North,Online,38,18300,0,1

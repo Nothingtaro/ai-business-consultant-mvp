@@ -12,8 +12,9 @@ LOG_DIR = Path("logs")
 APP_LOG_PATH = LOG_DIR / "app.log"
 FAILED_OUTPUT_DIR = LOG_DIR / "failed_llm_outputs"
 SENSITIVE_PATTERNS = (
+    # Covers both the bare `sk-…` form and Anthropic's `sk-ant-…` keys.
     re.compile(r"sk-[A-Za-z0-9_-]{10,}"),
-    re.compile(r"(?i)(OPENAI_API_KEY|API_KEY|TOKEN|SECRET|PASSWORD)=([^,\s]+)"),
+    re.compile(r"(?i)(ANTHROPIC_API_KEY|ANTHROPIC_AUTH_TOKEN|API_KEY|TOKEN|SECRET|PASSWORD)=([^,\s]+)"),
 )
 
 

@@ -1,15 +1,5 @@
 Create a practical analysis plan for testing the issue tree and hypotheses.
 
-Business problem: {business_problem}
-Budget: {budget}
-Geography: {geography}
-Target customers: {target_customers}
-Constraints: {constraints}
-Expected output: {expected_output}
-
-Prior workflow outputs:
-{prior_work}
-
 Create a structured output with:
 - Workstreams, questions, analyses, data needs, owners, and time estimates.
 - A data request list with the data name, purpose, likely owner, priority, required fields, and assumption to use if missing.

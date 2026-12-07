@@ -1,15 +1,5 @@
 Translate the generated hypotheses into an analytics plan.
 
-Business problem: {business_problem}
-Budget: {budget}
-Geography: {geography}
-Target customers: {target_customers}
-Constraints: {constraints}
-Expected output: {expected_output}
-
-Prior workflow outputs:
-{prior_work}
-
 Create one analytics plan row for each important hypothesis. Each row must include:
 - hypothesis
 - analytical_question

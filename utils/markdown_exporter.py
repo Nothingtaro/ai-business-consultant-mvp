@@ -7,38 +7,258 @@ from core.schemas import FinalConsultingReport
 
 
 def build_markdown_report(report: FinalConsultingReport) -> str:
-    """Build the complete client-ready markdown consulting report."""
-    sections = [
-        "# AI Consulting OS Strategy Work Product",
-        _report_intro(),
-        _uploaded_data_profile(report),
-        _saved_analysis_results(report),
-        _executive_summary(report),
-        _decision_question(report),
-        _scq(report),
-        _success_criteria(report),
-        _issue_tree(report),
-        _hypothesis_tree(report),
-        _analytics_plan(report),
-        _insight_synthesis(report),
-        _kpi_driver_tree(report),
-        _data_request_list(report),
-        _evidence_register(report),
-        _assumption_register(report),
-        _strategic_options_matrix(report),
-        _recommendation(report),
-        _expected_impact(report),
-        _scenario_sensitivity_analysis(report),
-        _risk_register(report),
-        _action_plan(report),
-        _decision_roadmap(report),
-        _stakeholder_lens(report),
-        _partner_review(report),
-        _slide_storyline(report),
-        _consulting_work_automated(report),
-        _human_judgment_needed(report),
+    """Build the client-ready markdown work product.
+
+    A v2 report (`execution_plan` set) contains only the sections its plan
+    ran, so single- and selective-mode requests export what was asked for
+    rather than 27 headings of "Not provided". A full run and every v1 report
+    export the complete document.
+
+    What the client reads is the analysis, not how it was made: the agent
+    list, the partner-review score and red-team notes, and product
+    boilerplate are run notes and stay in the app.
+    Sections with nothing to say are left out, and headings are sentence case.
+    """
+    plan = report.execution_plan
+    if report.conversation_reply is not None:
+        # A chat reply is not a consulting document: no title block, no basis line.
+        return report.conversation_reply.reply.strip() + "\n"
+    if plan is not None and plan.mode == "single":
+        sections = [
+            _title(report),
+            _direct_answer(report),
+            _data_insight(report),
+            _saved_analysis_results(report),
+            _web_research(report),
+        ]
+    elif plan is not None and plan.mode == "selective":
+        ran = set(plan.steps)
+        sections = [
+            _title(report),
+            _uploaded_data_profile(report),
+            _data_insight(report),
+            _executive_summary(report),
+            _decision_question(report) if "problem_framing" in ran else "",
+            _scq(report) if "problem_framing" in ran else "",
+            _root_cause(report),
+            _issue_tree(report) if "issue_tree" in ran else "",
+            _hypothesis_tree(report) if "hypotheses" in ran else "",
+            _insight_synthesis(report) if "insight_synthesis" in ran else "",
+            _scenario_sensitivity_analysis(report) if "financial_assumptions" in ran else "",
+            _options_evaluation(report),
+            _recommendation(report) if "executive_memo" in ran else "",
+            _priority_actions(report),
+            _risk_register(report) if "executive_memo" in ran else "",
+            _slide_storyline(report) if "deck_outline" in ran else "",
+            _web_research(report),
+        ]
+    else:
+        sections = [
+            _title(report),
+            _uploaded_data_profile(report),
+            _saved_analysis_results(report),
+            _data_insight(report),
+            _executive_summary(report),
+            _decision_question(report),
+            _scq(report),
+            _success_criteria(report),
+            _root_cause(report),
+            _issue_tree(report),
+            _hypothesis_tree(report),
+            _analytics_plan(report),
+            _insight_synthesis(report),
+            _kpi_driver_tree(report),
+            _data_request_list(report),
+            _evidence_register(report),
+            _assumption_register(report),
+            _options_evaluation(report),
+            _strategic_options_matrix(report),
+            _recommendation(report),
+            _expected_impact(report),
+            _scenario_sensitivity_analysis(report),
+            _risk_register(report),
+            _priority_actions(report),
+            _action_plan(report),
+            _decision_roadmap(report),
+            _stakeholder_lens(report),
+            _slide_storyline(report),
+            _web_research(report),
+        ]
+    model_titles = {result.title for result in report.data_analysis_results}
+    sections = [_EMPTY_SUBSECTION.sub("", section) if section else section for section in sections]
+    kept = [_sentence_case_headings(section, model_titles) for section in sections if _has_content(section)]
+    return "\n\n".join(kept).strip() + "\n"
+
+
+_EMPTY_BODIES = {"", "not provided.", "not provided", "- not provided."}
+# "### Next 30 days" followed only by "Not provided." (up to the next heading or the end).
+_EMPTY_SUBSECTION = re.compile(r"\n*^### [^\n]+\n+(?:- )?Not provided\.\s*(?=^#|\Z)", re.M)
+
+
+def _title(report: FinalConsultingReport) -> str:
+    """The decision as the title, and one honest line on what the document is."""
+    framing = report.problem_framing
+    question = (framing.decision_question if framing and framing.decision_question.strip()
+                else report.business_input.problem)
+    question = _short_title(" ".join(question.split()))
+    basis = ("Preliminary draft built from the brief and stated assumptions; "
+             "figures marked illustrative are not validated against data.")
+    if report.data_profile or report.data_analysis_results:
+        basis = "Preliminary draft built from the brief, the uploaded data and stated assumptions."
+    return f"# {question}\n\n*{basis} {datetime.now():%d %B %Y}.*"
+
+
+def _short_title(question: str) -> str:
+    """A title is one line: keep the main clause of a long decision question
+    ("Should we launch X with Y, and if so, ..." -> "Should we launch X with Y?").
+    The full question follows in its own section."""
+    if len(question) <= 110:
+        return question
+    # Split only where a second question starts, never inside a list ("keep, modify or retire").
+    second = (r",?\s+(?:and|or|but)\s+(?:if\b|should\b|what\b|how\b|which\b|when\b|whether\b)"
+              r"|,\s+(?:given|while|considering|based on|so that|without)\b|;\s+|\s+-\s+")
+    head = re.split(second, question, maxsplit=1)[0].rstrip(" ,.;:")
+    if len(head) > 140:
+        return "Decision memo"
+    return head + ("?" if question.endswith("?") and not head.endswith("?") else "")
+
+
+def _has_content(section: str) -> bool:
+    """False for an empty section, or a heading whose only body is a
+    placeholder: a heading over "Not provided." tells the reader nothing."""
+    if not section or not section.strip():
+        return False
+    if not section.lstrip().startswith("#"):
+        return True
+    body = [line for line in section.strip().splitlines()[1:] if line.strip()]
+    return " ".join(body).strip().lower() not in _EMPTY_BODIES
+
+
+_KEEP_CASE = re.compile(r"^([A-Z0-9/&+]{2,}s?|I)$")
+
+
+def _lower_word(word: str) -> str:
+    """Lower-case a heading word, keeping acronyms: 'CEO' stays, '90-Day' -> '90-day'."""
+    return "-".join(part if _KEEP_CASE.match(part.rstrip(":,")) else part.lower() for part in word.split("-"))
+
+
+def _sentence_case_headings(section: str, model_titles: set[str]) -> str:
+    """'## Key Unknowns That Could Change The Answer' becomes '## Key unknowns
+    that could change the answer'. Acronyms (SCQ, KPI, CEO) and numbers keep
+    their case; a heading that carries a model-written title keeps its own."""
+    lines = []
+    for line in section.splitlines():
+        match = re.match(r"^(##|###) (.+)$", line)
+        if match and match.group(2) not in model_titles:
+            words = match.group(2).split(" ")
+            first = words[0] if _KEEP_CASE.match(words[0].rstrip(":,")) else words[0][:1] + _lower_word(words[0][1:])
+            line = f"{match.group(1)} {' '.join([first, *(_lower_word(w) for w in words[1:])])}"
+        lines.append(line)
+    return "\n".join(lines)
+
+
+def _direct_answer(report: FinalConsultingReport) -> str:
+    answer = report.advisor_answer
+    if answer is None:
+        return ""
+    parts = ["## Answer", answer.answer, "### Key Points", _bullets(answer.key_points)]
+    if answer.assumptions:
+        parts += ["### Assumptions", _bullets(answer.assumptions)]
+    if answer.caveats:
+        parts += ["### Caveats", _bullets(answer.caveats)]
+    if answer.recommended_next_step:
+        parts.append(f"**Recommended next step:** {answer.recommended_next_step}")
+    if answer.deeper_analysis_recommended:
+        parts.append(f"**A structured analysis is recommended:** {answer.deeper_analysis_reason}")
+    return "\n\n".join(parts)
+
+
+def _data_insight(report: FinalConsultingReport) -> str:
+    insight = report.data_insight
+    if insight is None:
+        return ""
+    return "\n\n".join([
+        "## Data Analysis",
+        f"**{_clean(insight.headline)}**",
+        "### Findings", _bullets(insight.findings),
+        "### Business Implications", _bullets(insight.business_implications),
+        "### Data Limitations", _bullets(insight.data_limitations),
+        "### Recommended Next Analyses", _bullets(insight.recommended_next_analyses),
+    ])
+
+
+def _root_cause(report: FinalConsultingReport) -> str:
+    rc = report.root_cause
+    if rc is None:
+        return ""
+    rows = [(d.driver, "; ".join(d.sub_drivers), d.likelihood, d.evidence_for, d.test) for d in rc.driver_tree]
+    return "\n\n".join([
+        "## Root Cause Analysis",
+        f"**Symptom:** {_clean(rc.symptom)}",
+        _table(["Driver", "Sub-drivers", "Likelihood", "Evidence so far", "Test"], rows),
+        "### Most Likely Root Causes", _bullets(rc.most_likely_root_causes),
+        "### Ruled Out or Unlikely", _bullets(rc.ruled_out_or_unlikely),
+        "### Validation Plan", _bullets(rc.validation_plan),
+    ])
+
+
+def _options_evaluation(report: FinalConsultingReport) -> str:
+    ev = report.options_evaluation
+    if ev is None or not ev.options:
+        return ""
+    criteria = [c.name for c in ev.criteria]
+    headers = ["Rank", "Option", *[f"{c.name} ({c.weight_pct:g}%)" for c in ev.criteria], "Weighted score", "Key risk"]
+    rows = []
+    for option in ev.options:
+        by_name = {score.criterion: score.score for score in option.scores}
+        label = option.option + (" (do nothing)" if option.is_do_nothing else "")
+        rows.append((option.rank, label, *[by_name.get(name, "-") for name in criteria],
+                     f"{option.weighted_score:.2f}", option.key_risk))
+    parts = [
+        "## Options Evaluation",
+        "Weighted scores (1-5) are computed from the criterion scores, not estimated.",
+        _table(headers, rows),
+        f"**Leading option:** {_clean(ev.leading_option)} (margin {ev.margin_over_next:.2f})",
+        f"**Decisive trade-off:** {_clean(ev.decisive_tradeoff)}",
     ]
-    return "\n\n".join(section for section in sections if section).strip() + "\n"
+    if ev.warnings:
+        parts += ["### Caveats", _bullets(ev.warnings)]
+    return "\n\n".join(parts)
+
+
+def _web_research(report: FinalConsultingReport) -> str:
+    research = report.web_research
+    if research is None:
+        return ""
+    facts = [
+        f"{_clean(f.claim)}" + (f" ({f.as_of})" if f.as_of else "") + " " + "".join(f"[{i}]" for i in f.source_ids)
+        + f" - confidence {f.confidence}"
+        for f in research.facts
+    ]
+    sources = [f"[{s.id}] [{_clean(s.title) or s.url}]({s.url})" + (f" - {s.page_age}" if s.page_age else "") for s in research.sources]
+    parts = [
+        "## Web Research",
+        f"Public sources found by {research.searches} web search(es); not verified by the team.",
+        _clean(research.summary),
+    ]
+    if facts:
+        parts += ["### Facts", _bullets(facts)]
+    if research.gaps:
+        parts += ["### Not found online", _bullets(research.gaps)]
+    if sources:
+        parts += ["### Sources", "  \n".join(sources)]
+    return "\n\n".join(p for p in parts if p)
+
+
+def _priority_actions(report: FinalConsultingReport) -> str:
+    actions = report.action_plan.priority_actions
+    if not actions:
+        return ""
+    rows = [(a.priority, a.action, a.impact, a.effort, a.owner, a.timing, a.success_metric, a.addresses)
+            for a in actions]
+    return "## Priority Actions\n\n" + _table(
+        ["Priority", "Action", "Impact", "Effort", "Owner", "Timing", "Success metric", "Addresses"], rows
+    )
 
 
 def build_full_report(report: FinalConsultingReport) -> str:
@@ -53,15 +273,6 @@ def safe_filename(name: str = "consulting_report.md") -> str:
     return f"{stem}_{timestamp}.{extension}"
 
 
-def _report_intro() -> str:
-    return (
-        "This first-pass strategy and analytics work product was generated by an AI-powered consulting "
-        "operating system. It is designed to accelerate repeatable consulting tasks, reduce dependency "
-        "on external advisory cycles, and shorten time to an initial executive-ready view. It should be "
-        "reviewed, challenged, and refined by human decision-makers before business use."
-    )
-
-
 def _executive_summary(report: FinalConsultingReport) -> str:
     bullets = []
     if report.problem_framing:
@@ -71,14 +282,12 @@ def _executive_summary(report: FinalConsultingReport) -> str:
         bullets.extend(report.executive_memo.rationale[:3])
     if report.expected_impact:
         bullets.append(f"Expected impact: {report.expected_impact[0]}")
-    if report.critic:
-        bullets.append(f"Partner review: {report.critic.overall_score}/5 - {report.critic.final_verdict}")
     return "## Executive Summary\n\n" + _bullets(bullets)
 
 
 def _uploaded_data_profile(report: FinalConsultingReport) -> str:
     if not report.data_profile:
-        return "## Uploaded Data Profile\n\nNo dataset uploaded. Analysis is based on the written business context and explicit assumptions."
+        return ""  # the title line already says the work rests on the brief and assumptions
     profile = report.data_profile
     missing_rows = [
         (
@@ -106,7 +315,7 @@ def _uploaded_data_profile(report: FinalConsultingReport) -> str:
 
 def _saved_analysis_results(report: FinalConsultingReport) -> str:
     if not report.data_analysis_results:
-        return "## Saved Dataset Analysis Results\n\nNo predefined dataset analyses were saved for this run."
+        return ""
     sections = ["## Saved Dataset Analysis Results"]
     for result in report.data_analysis_results:
         sections.append(
@@ -389,48 +598,26 @@ def _stakeholder_lens(report: FinalConsultingReport) -> str:
     return "## Stakeholder Lens: CEO / CFO / COO / Data Team\n\n" + _table(["Stakeholder", "Likely Lens"], rows)
 
 
-def _partner_review(report: FinalConsultingReport) -> str:
-    if not report.critic:
-        return "## Partner Review / Red Team Critique\n\nNot provided."
-    return (
-        "## Partner Review / Red Team Critique\n\n"
-        f"**Overall score:** {report.critic.overall_score}/5\n\n"
-        "### Strengths\n\n"
-        f"{_bullets(report.critic.strengths)}\n\n"
-        "### Weaknesses\n\n"
-        f"{_bullets(report.critic.weaknesses)}\n\n"
-        "### Critical Gaps\n\n"
-        f"{_bullets(report.critic.critical_gaps)}\n\n"
-        "### Red Team Challenges\n\n"
-        f"{_bullets(report.critic.red_team_challenges)}\n\n"
-        "### Recommended Improvements\n\n"
-        f"{_bullets(report.critic.recommended_improvements)}\n\n"
-        f"**Final verdict:** {report.critic.final_verdict}"
-    )
-
-
 def _slide_storyline(report: FinalConsultingReport) -> str:
     if not report.deck_outline:
         return "## Slide Storyline Using Pyramid Principle\n\nNot provided."
     rows = [
-        (str(slide.slide_number), slide.title, slide.pyramid_role, slide.core_message, slide.suggested_visual, _join(slide.key_bullets))
+        (str(slide.slide_number), slide.action_title or slide.title, slide.so_what, slide.pyramid_role, slide.suggested_visual, slide.source_note)
         for slide in report.deck_outline.slides
     ]
-    return (
+    sections = [
         "## Slide Storyline Using Pyramid Principle\n\n"
         "### Governing Thought And Supporting Arguments\n\n"
         f"{_bullets(report.deck_outline.pyramid_principle_storyline)}\n\n"
-        "### Slide Storyline\n\n"
-        f"{_table(['Slide', 'Title', 'Pyramid Role', 'Core Message', 'Suggested Visual', 'Key Bullets'], rows)}"
-    )
-
-
-def _consulting_work_automated(report: FinalConsultingReport) -> str:
-    return "## Consulting Work Automated\n\n" + _bullets(report.consulting_work_automated)
-
-
-def _human_judgment_needed(report: FinalConsultingReport) -> str:
-    return "## Human Consultant / Executive Judgment Still Needed\n\n" + _bullets(report.human_judgment_needed)
+        "### Action Titles\n\n"
+        f"{_table(['Slide', 'Action Title', 'So What', 'Pyramid Role', 'Suggested Visual', 'Basis'], rows)}"
+    ]
+    if report.deck_outline.decisions_requested:
+        sections.append(
+            "### Decisions Requested\n\n"
+            f"{_bullets(report.deck_outline.decisions_requested)}"
+        )
+    return "\n\n".join(sections)
 
 
 def _split_filename(name: str) -> tuple[str, str]:
@@ -449,10 +636,17 @@ def _bullets(items: list[str]) -> str:
 def _table(headers: list[str], rows: list[tuple[object, ...]]) -> str:
     if not rows:
         return "Not provided."
-    header_row = "| " + " | ".join(headers) + " |"
-    divider = "| " + " | ".join("---" for _ in headers) + " |"
-    body = ["| " + " | ".join(_clean(value) for value in row) + " |" for row in rows]
+    # A column that is empty in every row is dropped, not printed as a
+    # column of placeholders.
+    keep = [i for i in range(len(headers)) if any(not _is_placeholder(row[i]) for row in rows)]
+    header_row = "| " + " | ".join(headers[i] for i in keep) + " |"
+    divider = "| " + " | ".join("---" for _ in keep) + " |"
+    body = ["| " + " | ".join(_clean(row[i]) for i in keep) + " |" for row in rows]
     return "\n".join([header_row, divider, *body])
+
+
+def _is_placeholder(value: object) -> bool:
+    return str(value or "").strip().lower() in _EMPTY_BODIES
 
 
 def _join(items: list[str]) -> str:
@@ -468,6 +662,6 @@ def _format_number(value: float | None, is_ratio: bool = False) -> str:
         return "Not provided."
     if is_ratio:
         return f"{value * 100:.1f}%"
-    if float(value).is_integer():
-        return f"{value:,.0f}"
+    if float(value).is_integer() or abs(value) >= 100:
+        return f"{value:,.0f}"  # cents on a six-figure sum is false precision
     return f"{value:,.2f}"

@@ -1,0 +1,22 @@
+{
+  "name": "AI call-centre rollout",
+  "status": "done",
+  "wall_seconds": 233.05787030000283,
+  "mode": "full",
+  "steps": [
+    "problem_framing",
+    "issue_tree",
+    "hypotheses",
+    "analytics_plan",
+    "analysis_plan",
+    "financial_assumptions",
+    "capacity_model",
+    "experiment_design",
+    "insight_synthesis",
+    "options_evaluation",
+    "executive_memo",
+    "deck_outline",
+    "critic"
+  ],
+  "intent": "complex_problem"
+}
