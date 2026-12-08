@@ -21,12 +21,6 @@ build/
 dist/
 *.egg-info/
 
-# Streamlit local state
-.streamlit/
-!.streamlit/
-!.streamlit/config.toml
-.streamlit/secrets.toml
-
 # Logs and local run output
 logs/
 *.log

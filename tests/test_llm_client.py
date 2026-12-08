@@ -455,7 +455,7 @@ def test_sdk_errors_become_classified_provider_errors(exc, kind, retryable):
     assert excinfo.value.kind == kind
     assert excinfo.value.retryable is retryable
     # Still an AgentCallError, so the workflow's checkpoint/logging path and
-    # app.py's handler both see it without a new except clause.
+    # the API's error handler both see it without a new except clause.
     assert isinstance(excinfo.value, AgentCallError)
 
 

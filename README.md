@@ -106,7 +106,7 @@ npm install
 npm run dev                       # http://localhost:5173, proxies /api to port 8000
 ```
 
-To serve the workspace from the API process instead, run `npm run build` in `web/` and open http://localhost:8000. The v1 Streamlit app remains as the A/B reference: `streamlit run app.py` ([docs](docs/v1-streamlit-workflow.md)).
+To serve the workspace from the API process instead, run `npm run build` in `web/` and open http://localhost:8000.
 
 ## Testing and evaluation
 
@@ -162,7 +162,7 @@ python scripts/run_v2_eval.py run --set samples --out eval_outputs/v2-samples # 
 | Variable | Default | Description |
 |---|---|---|
 | `ANTHROPIC_API_KEY` | none | Needed for live runs. A visitor can paste their own key instead; the API never stores or logs it. |
-| `ANTHROPIC_MODEL` | `claude-opus-5` | Model for the Streamlit app and the v1 scripts; `.env.example` sets `claude-haiku-5-5`. The React workspace ignores it and defaults to `claude-haiku-5-5`. |
+| `ANTHROPIC_MODEL` | `claude-opus-5` | Model for the v1 chain's scripts; `.env.example` sets `claude-haiku-5-5`. The React workspace ignores it and defaults to `claude-haiku-5-5`. |
 | `ANTHROPIC_MAX_TOKENS` | `32000` | Output ceiling per agent call. A truncated reply is retried once at double, up to 64K. |
 | `MAX_RUN_COST_USD` | `10` | Spend cap per run, checked before every call. `0` turns it off. |
 | `MAX_VISITOR_DAILY_COST_USD` | `1` | Daily spend per visitor on the server's key (UTC day). `0` turns it off. |
@@ -192,8 +192,7 @@ assets/report/  memo and deck templates, style sheets, IBM Plex fonts (OFL)
 scripts/        evaluation, recording and deck preview scripts
 examples/       sample cases, eval sets, baselines and recorded runs
 tests/          offline test suite
-docs/           deployment, evaluation results, v1 workflow, images
-app.py          legacy Streamlit UI (v1 fixed chain)
+docs/           deployment, evaluation results, v1 chain, images
 ```
 
 ## Limitations
@@ -212,7 +211,7 @@ app.py          legacy Streamlit UI (v1 fixed chain)
 |---|---|
 | [docs/evaluation-results.md](docs/evaluation-results.md) | Measured v1 vs v2 results |
 | [docs/deployment.md](docs/deployment.md) | Docker, hosting, Pango, spending caps |
-| [docs/v1-streamlit-workflow.md](docs/v1-streamlit-workflow.md) | The 12-step v1 chain, Streamlit features, demo recording |
+| [docs/v1-fixed-chain.md](docs/v1-fixed-chain.md) | The 12-step v1 chain kept as the A/B reference, and how to record a run |
 
 ## License
 

@@ -58,23 +58,3 @@ Suggested settings for a public demo:
 | `TRUST_PROXY_HEADERS` | `1` only behind a proxy that overwrites `X-Forwarded-For` | Otherwise every visitor shares the proxy's IP, or a client can spoof its own |
 
 While a run on the demo key works, it holds its whole run cap against the daily caps, because its final cost is only known when it ends. The unused part comes back when it finishes. `MAX_RUN_COST_USD` therefore also sets how many runs can work at once: with the values above, two per visitor and ten in all. Left at the default of $10, one run would hold a visitor's whole $1 allowance.
-
-## Streamlit (v1 fixed chain)
-
-### Streamlit Community Cloud
-
-1. Create a new app from the repository with entry point `app.py`.
-2. Add secrets:
-
-```toml
-ANTHROPIC_API_KEY = "your_anthropic_api_key_here"
-ANTHROPIC_MODEL = "claude-haiku-5-5"
-```
-
-With no key and at least one recorded run in `examples/runs/`, the app boots into demo mode, so a public link costs nothing. `runtime.txt` requests Python 3.11. `logs/` and `eval_outputs/` are ephemeral on hosted platforms.
-
-### Render
-
-- Build: `pip install -r requirements.txt`
-- Start: `streamlit run app.py --server.port $PORT --server.address 0.0.0.0`
-- Environment: `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`

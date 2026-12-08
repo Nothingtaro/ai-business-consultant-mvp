@@ -11,7 +11,7 @@ produces; `resume_mismatches` says which of them changed.
 Compared on resume (a change in any of these means the completed steps no
 longer belong to this run):
     input_hash     business input + uploaded data profile + saved analyses
-    model          one model per run (see app.py's model picker docstring)
+    model          one model per run
     prompts_hash   every prompt template the agents load
     knowledge_hash every knowledge-base file (standards and playbooks)
     schemas_hash   the output contracts in core/schemas.py

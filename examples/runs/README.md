@@ -1,5 +1,4 @@
-Recorded runs replayed by the workspace's "Recorded examples" and the
-Streamlit demo mode, at no cost.
+Recorded runs replayed by the workspace's "Recorded examples", at no cost.
 
 Each file is `<case-slug>.run.json`: one real v2 execution on
 `claude-haiku-5-5`, copied unchanged from `examples/eval_baselines/`, with the

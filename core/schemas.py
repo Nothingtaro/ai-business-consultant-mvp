@@ -684,7 +684,7 @@ class DeckSlide(BaseModel):
     convention the deck is built around: a full-sentence takeaway that carries
     the argument on its own, so a reader who only reads titles still follows the
     whole story. The older descriptive fields stay because the Markdown export
-    and the Streamlit storyline tab render them.
+    renders them.
     """
 
     slide_number: int

@@ -28,7 +28,6 @@ from core.schemas import AgentResult, CriticOutput, ExecutiveMemoOutput, DeckOut
 from core.workflow import (
     WORKFLOW_STEPS,
     ResumeMismatchError,
-    checkpoint_mismatches,
     run_consulting_workflow,
 )
 from tests.test_workflow_smoke import FIXTURES, business_input, isolated_run_state  # noqa: F401
@@ -144,7 +143,6 @@ def test_resume_with_the_same_inputs_still_resumes(scripted, business_input, iso
     settings["fail_once_at"] = WORKFLOW_STEPS[4].key
     with pytest.raises(RuntimeError):
         run_consulting_workflow(business_input, opus(), run_id="r1")
-    assert checkpoint_mismatches("r1", business_input, opus()) == []
 
     calls.clear()
     report = run_consulting_workflow(business_input, opus(), run_id="r1")
@@ -168,13 +166,9 @@ def test_a_checkpoint_without_a_manifest_is_not_resumed(scripted, business_input
         manifest=None,
     )
     save_run_state(legacy)
-    assert checkpoint_mismatches("legacy", business_input, opus()) == ["manifest_missing"]
-    with pytest.raises(ResumeMismatchError):
+    with pytest.raises(ResumeMismatchError) as excinfo:
         run_consulting_workflow(business_input, opus(), run_id="legacy")
-
-
-def test_checkpoint_mismatches_is_none_without_a_checkpoint(business_input, isolated_run_state):
-    assert checkpoint_mismatches("never-saved", business_input, opus()) is None
+    assert excinfo.value.mismatches == ["manifest_missing"]
 
 
 def test_a_prompt_edit_changes_the_manifest(business_input, tmp_path):
