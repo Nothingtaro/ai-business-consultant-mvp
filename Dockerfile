@@ -9,7 +9,7 @@
 # /app/logs; mount both on persistent volumes (docker-compose.yml does).
 
 # --- 1. Build the React workspace ---------------------------------------------
-FROM node:22-alpine AS web
+FROM node:26-alpine AS web
 WORKDIR /web
 COPY web/package.json web/package-lock.json ./
 RUN npm ci --no-audit --no-fund
