@@ -108,6 +108,8 @@ npm run dev                       # http://localhost:5173, proxies /api to port 
 
 To serve the workspace from the API process instead, run `npm run build` in `web/` and open http://localhost:8000.
 
+`requirements.txt` and `requirements-dev.txt` are locks: exact versions with hashes, for every platform. To change a dependency, edit `requirements.in` or `requirements-dev.in` and rebuild the locks with the `uv pip compile` commands at the top of `requirements.in`.
+
 ## Testing and evaluation
 
 These commands need no API key and spend nothing:
@@ -147,7 +149,8 @@ python scripts/run_v2_eval.py run --set samples --out eval_outputs/v2-samples # 
 - Checkpoints are written atomically after every layer. A manifest hashes the input, model, prompts, schemas and knowledge base, so a resume from a checkpoint made with different inputs is refused.
 - FastAPI holds no business logic. It runs the orchestrator in a background thread and streams plan and step events over server-sent events.
 - No agent has a side effect. Data analysis picks one of a fixed set of pandas analyses, and code validates the columns. Uploaded data and web text are fenced as untrusted. Web research is opt-in and never routed: it runs Anthropic's server-side search and fetch in a separate call, source links come from the API's results, and claims that cite no real source are dropped.
-- Runs belong to an anonymous HttpOnly cookie. Only its SHA-256 hash is stored, in SQLite, and another visitor's run answers 404. On the server's key, spend is capped per visitor and for everyone per UTC day, and runs are limited per IP per hour.
+- Runs belong to an anonymous HttpOnly cookie. Only its SHA-256 hash is stored, in SQLite, and another visitor's run answers 404. On the server's key, spend is capped per visitor and for everyone per UTC day, and runs are limited per IP per hour. By default a conversation is deleted 30 days after its latest message.
+- The page is served with a Content Security Policy that allows only its own scripts and styles, and is never framed. API responses are not cached, and HSTS is sent over https.
 - Stop takes effect at the next safe point. The call in flight finishes and is saved, and Resume continues without paying for finished steps.
 - Exports carry the analysis only. The agent list, the critic's score and empty sections stay out.
 - The memo revision reads its own context from the memo call's cache, and the deck is written once, after it.
@@ -172,7 +175,8 @@ python scripts/run_v2_eval.py run --set samples --out eval_outputs/v2-samples # 
 | `MAX_UPLOADS_PER_IP_PER_HOUR` | `30` | Dataset uploads per client IP per rolling hour. `0` turns it off. |
 | `MAX_EXPORTS_PER_IP_PER_HOUR` | `60` | Downloads (memo, deck, PowerPoint, Markdown) per client IP per rolling hour. `0` turns it off. |
 | `MAX_DATASETS_MB` | `512` | Memory all uploaded tables may hold together; the oldest leave first. `0` turns it off. |
-| `TRUST_PROXY_HEADERS` | off | Read the client IP from `X-Forwarded-For`. Set it only behind a proxy that overwrites that header. |
+| `RUN_RETENTION_DAYS` | `30` | A conversation and its checkpoints are deleted this many days after its latest message. `0` keeps everything. |
+| `FORWARDED_ALLOW_IPS` | `127.0.0.1` | Read by uvicorn: the reverse proxy whose `X-Forwarded-For` and `X-Forwarded-Proto` are trusted. Set it to the proxy's address, never `*`. |
 | `MAX_RUN_SECONDS` | `1800` | A run still going after this long stops at its next safe point; Resume continues it. `0` turns it off. |
 | `ANTHROPIC_FALLBACKS` | `1` | Re-serve a refusal on the fallback model, for models that have one (not Haiku 5.5). |
 | `ANTHROPIC_CACHE_CONTEXT` | `0` | Cache the shared context. Off, because each agent's output schema is part of the cache key, so no other agent can read the entry. |
@@ -214,7 +218,8 @@ docs/           deployment, evaluation results, v1 chain, images
 | Document | What it covers |
 |---|---|
 | [docs/evaluation-results.md](docs/evaluation-results.md) | Measured v1 vs v2 results |
-| [docs/deployment.md](docs/deployment.md) | Docker, hosting, Pango, spending caps |
+| [docs/deployment.md](docs/deployment.md) | Docker, hosting, Pango, spending caps, reverse proxy, retention |
+| [SECURITY.md](SECURITY.md) | How to report a vulnerability privately |
 | [docs/v1-fixed-chain.md](docs/v1-fixed-chain.md) | The 12-step v1 chain kept as the A/B reference, and how to record a run |
 
 ## License

@@ -234,14 +234,3 @@ def test_server_key_runs_are_limited_per_ip_but_a_visitors_own_key_is_not(api_cl
     assert own_key.status_code == 202
 
 
-def test_forwarded_for_is_ignored_unless_the_proxy_is_trusted(api_client, monkeypatch):
-    monkeypatch.setenv("MAX_SERVER_KEY_RUNS_PER_IP_PER_HOUR", "1")
-    monkeypatch.setattr(api, "run_orchestrated", _instant_run)
-    first = api_client.post("/api/runs", json={"problem": "First"}, headers={"X-Forwarded-For": "1.1.1.1"})
-    _wait(api_client, first.json()["run_id"])
-    spoofed = api_client.post("/api/runs", json={"problem": "Second"}, headers={"X-Forwarded-For": "2.2.2.2"})
-    assert spoofed.status_code == 429  # same real client, header not trusted
-
-    monkeypatch.setenv("TRUST_PROXY_HEADERS", "1")
-    behind_proxy = api_client.post("/api/runs", json={"problem": "Third"}, headers={"X-Forwarded-For": "3.3.3.3"})
-    assert behind_proxy.status_code == 202

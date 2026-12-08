@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from datetime import date
 from pathlib import Path
 
@@ -159,7 +159,9 @@ def model_option(model_id: str) -> ModelOption | None:
 
 @dataclass(frozen=True)
 class AppConfig:
-    api_key: str
+    # Out of repr, so a config that reaches a log line or a traceback's
+    # locals does not carry the key.
+    api_key: str = field(repr=False)
     model: str = DEFAULT_MODEL
     prompts_dir: Path = DEFAULT_PROMPTS_DIR
     max_tokens: int = DEFAULT_MAX_TOKENS
