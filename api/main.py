@@ -30,24 +30,26 @@ import hashlib
 import io
 import json
 import os
-from collections import deque
 import re
 import secrets
 import threading
 import time
 from dataclasses import dataclass, field, replace
 from datetime import date, datetime, timedelta, timezone
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
 import pandas as pd
 from fastapi import Depends, FastAPI, File, HTTPException, Request, UploadFile
+from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from api import store as store_module
+from api import guards, store as store_module
+from api.guards import number_from_env as _number_from_env
 from core.config import MODEL_OPTIONS, AppConfig, budget_from_env
 from core.demo_runs import load_demo_runs, slugify
 from core.orchestrator import FULL_STEPS, USER_MODES, RunCancelledError, RunNeedsInputError, run_orchestrated
@@ -78,8 +80,22 @@ SAMPLE_CASES_PATH = Path("examples/sample_cases.json")
 BASELINE_RUNS_DIR = Path("examples/eval_baselines/v1-fixed-chain-haiku-5-5/runs")
 WEB_DIST = Path("web/dist")
 MAX_UPLOAD_BYTES = 20 * 1024 * 1024
+# Room for the multipart framing around the file itself.
+UPLOAD_OVERHEAD_BYTES = 64 * 1024
+# Every other body is a small JSON request; the largest the UI sends is a few KB.
+MAX_JSON_BODY_BYTES = 1024 * 1024
+
+
+def _body_limit(path: str) -> tuple[int, str]:
+    """The most a request to `path` may send, read per request (api/guards.py)."""
+    if path == "/api/datasets":
+        return (MAX_UPLOAD_BYTES + UPLOAD_OVERHEAD_BYTES,
+                f"The file is larger than {MAX_UPLOAD_BYTES // (1024 * 1024)} MB. Upload a smaller extract.")
+    return MAX_JSON_BODY_BYTES, "The request is too large."
+
 
 app = FastAPI(title="AI Consulting OS API", version="2.0")
+app.add_middleware(guards.BodySizeLimit, limit_for=_body_limit)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
@@ -97,6 +113,9 @@ class Dataset:
     frame: pd.DataFrame
     profile: DataProfile
     visitor: str = ""
+    created: float = field(default_factory=time.monotonic)
+    # Bytes the frame holds in memory, counted against MAX_DATASETS_MB.
+    size: int = 0
 
 
 ACTIVE = ("queued", "running")
@@ -222,6 +241,7 @@ class RunRecord:
 _lock = threading.Lock()
 _runs: dict[str, RunRecord] = {}
 _datasets: dict[str, Dataset] = {}
+_datasets_lock = threading.Lock()
 _store: store_module.RunStore | None = None
 
 
@@ -317,29 +337,6 @@ MAX_ACTIVE_RUNS_PER_VISITOR = 2
 # MAX_RUN_SECONDS=0 turns it off.
 DEFAULT_MAX_RUN_SECONDS = 1800.0
 
-# Runs on the server's key per client IP per rolling hour. The daily caps are
-# per visitor cookie, and a new cookie is one cleared cookie away; without this,
-# one client could spend the whole day's server allowance for everyone. A
-# visitor's own key is their money and is not limited. In memory, so a restart
-# resets it - the daily dollar caps in SQLite still hold.
-# MAX_SERVER_KEY_RUNS_PER_IP_PER_HOUR=0 turns it off.
-DEFAULT_MAX_SERVER_KEY_RUNS_PER_IP_PER_HOUR = 30
-_IP_WINDOW_SECONDS = 3600.0
-_ip_runs: dict[str, deque[float]] = {}
-_ip_lock = threading.Lock()
-
-
-def _number_from_env(name: str, default: float) -> float:
-    raw = os.getenv(name, "").strip()
-    if not raw:
-        return default
-    try:
-        value = float(raw)
-    except ValueError:
-        return default
-    return value if value >= 0 else default
-
-
 def client_ip(request: Request) -> str:
     """The caller's address. `X-Forwarded-For` is honoured only when
     TRUST_PROXY_HEADERS=1, because any client can send that header: set it
@@ -349,27 +346,6 @@ def client_ip(request: Request) -> str:
         if forwarded.strip():
             return forwarded.split(",")[0].strip()
     return request.client.host if request.client else "unknown"
-
-
-def _guard_ip(ip: str, uses_server_key: bool) -> None:
-    """Refuse a server-key run once this IP has started the hourly limit."""
-    if not uses_server_key:
-        return
-    limit = int(_number_from_env("MAX_SERVER_KEY_RUNS_PER_IP_PER_HOUR", DEFAULT_MAX_SERVER_KEY_RUNS_PER_IP_PER_HOUR))
-    if limit <= 0:
-        return
-    now = time.monotonic()
-    with _ip_lock:
-        recent = _ip_runs.setdefault(ip, deque())
-        while recent and now - recent[0] > _IP_WINDOW_SECONDS:
-            recent.popleft()
-        if len(recent) >= limit:
-            raise HTTPException(
-                429,
-                "Too many runs on the demo key from this network in the last hour. "
-                "Add your own API key in Settings, or try again later.",
-            )
-        recent.append(now)
 
 
 def _day_start_iso() -> str:
@@ -433,8 +409,9 @@ def _admit(
     record: RunRecord, config: AppConfig, *, uses_server_key: bool, ip: str | None = None, already_spent: float = 0.0
 ) -> AppConfig:
     """Check the caps and reserve the run's share as one step. `ip` is given
-    for a new request (it counts toward the hourly limit), not for a run
-    that continues. Every admitted run must reach `_release`.
+    for a new or resumed run (it counts toward the hourly per-IP limits,
+    api/guards.py), not for a run that continues after its pre-flight.
+    Every admitted run must reach `_release`.
 
     The reservation is what the run has spent plus the most it may still
     spend: its cap minus `already_spent`, the part of its spend the
@@ -445,7 +422,7 @@ def _admit(
             raise HTTPException(409, "This run is already working.")
         config = _guard_spend(record.visitor, uses_server_key, config, already_spent)
         if ip is not None:
-            _guard_ip(ip, uses_server_key)
+            guards.take(ip, guards.RUNS, *((guards.SERVER_KEY_RUNS,) if uses_server_key else ()))
         record.carried_usd = max(record.cost_usd - already_spent, 0.0)
         record.reserved_usd = 0.0
         if uses_server_key:
@@ -464,22 +441,32 @@ def _release(record: RunRecord) -> None:
 # --- Request models -------------------------------------------------------------
 
 
+# Lengths for request fields. Every value is stored with its run, so none is
+# unbounded; each is far above what the UI or the sample cases send.
+BRIEF_FIELD_CHARS = 2000
+ID_CHARS = 64
+API_KEY_CHARS = 256
+
+
 class RunRequest(BaseModel):
     problem: str = Field(min_length=3, max_length=8000)
-    budget: str = "Not specified"
-    geography: str = "Not specified"
-    target_customers: str = "Not specified"
-    constraints: str = "Not specified"
-    expected_output: str = "Not specified"
+    budget: str = Field(default="Not specified", max_length=BRIEF_FIELD_CHARS)
+    geography: str = Field(default="Not specified", max_length=BRIEF_FIELD_CHARS)
+    target_customers: str = Field(default="Not specified", max_length=BRIEF_FIELD_CHARS)
+    constraints: str = Field(default="Not specified", max_length=BRIEF_FIELD_CHARS)
+    expected_output: str = Field(default="Not specified", max_length=BRIEF_FIELD_CHARS)
     economics: EconomicsInput | None = None
-    mode: str = "auto"
-    model: str | None = None
-    dataset_id: str | None = None
-    follow_up_of: str | None = Field(default=None, description="Reuse a finished run's results, e.g. for a deck.")
+    mode: str = Field(default="auto", max_length=ID_CHARS)
+    model: str | None = Field(default=None, max_length=ID_CHARS)
+    dataset_id: str | None = Field(default=None, max_length=ID_CHARS)
+    follow_up_of: str | None = Field(default=None, max_length=ID_CHARS,
+                                     description="Reuse a finished run's results, e.g. for a deck.")
     web_research: bool = Field(default=False, description="Search the public web for facts before the agents run (extra cost).")
-    thread_id: str | None = Field(default=None, description="Post this message as a follow-up in an existing chat thread.")
+    thread_id: str | None = Field(default=None, max_length=ID_CHARS,
+                                  description="Post this message as a follow-up in an existing chat thread.")
     skip_preflight: bool = Field(default=False, description="Start at once: no clarifying questions, no plan approval.")
-    api_key: str | None = Field(default=None, description="Visitor's own key; never stored or returned.")
+    api_key: str | None = Field(default=None, max_length=API_KEY_CHARS,
+                                description="Visitor's own key; never stored or returned.")
 
 
 # --- Metadata ---------------------------------------------------------------------
@@ -576,20 +563,77 @@ def demo_run(slug: str) -> dict[str, Any]:
 # --- Datasets -----------------------------------------------------------------------
 
 
-@app.post("/api/datasets")
+# Uploaded tables live in memory only, so they are bounded: a visitor keeps
+# their newest few, each expires after a day, and all of them together stay
+# under MAX_DATASETS_MB (the oldest leave first). A run that already started
+# holds its own reference to its table; a later resume or follow-up asks for
+# the file again, as it does after a restart.
+MAX_DATASETS_PER_VISITOR = 3
+DATASET_TTL_SECONDS = 24 * 3600.0
+DEFAULT_MAX_DATASETS_MB = 512.0
+
+
+def _upload_allowance(request: Request) -> None:
+    guards.take(client_ip(request), guards.UPLOADS)
+
+
+def _expire_datasets(now: float) -> None:
+    """Drop expired tables. Call with `_datasets_lock` held."""
+    for dataset in [d for d in _datasets.values() if now - d.created > DATASET_TTL_SECONDS]:
+        del _datasets[dataset.id]
+
+
+def _keep_dataset(dataset: Dataset) -> None:
+    """Hold a new table, making room under the per-visitor and memory caps."""
+    budget = int(_number_from_env("MAX_DATASETS_MB", DEFAULT_MAX_DATASETS_MB) * 1024 * 1024)
+    if budget and dataset.size > budget:
+        raise HTTPException(413, "This table is too large for the server to hold. Upload a smaller extract.")
+    with _datasets_lock:
+        _expire_datasets(time.monotonic())
+        mine = sorted((d for d in _datasets.values() if d.visitor == dataset.visitor), key=lambda d: d.created)
+        for old in mine[: max(len(mine) - MAX_DATASETS_PER_VISITOR + 1, 0)]:
+            del _datasets[old.id]
+        if budget:
+            total = dataset.size + sum(d.size for d in _datasets.values())
+            for old in sorted(_datasets.values(), key=lambda d: d.created):
+                if total <= budget:
+                    break
+                del _datasets[old.id]
+                total -= old.size
+        _datasets[dataset.id] = dataset
+
+
+def _owned_dataset(dataset_id: str | None, visitor: str) -> Dataset | None:
+    """The visitor's table, or None when it is missing, expired or another visitor's."""
+    if not dataset_id:
+        return None
+    with _datasets_lock:
+        _expire_datasets(time.monotonic())
+        dataset = _datasets.get(dataset_id)
+    return dataset if dataset is not None and dataset.visitor == visitor else None
+
+
+def _read_table(raw: bytes, name: str) -> tuple[pd.DataFrame, DataProfile, int]:
+    frame, profile = profile_uploaded_dataset(io.BytesIO(raw), name)
+    return frame, profile, int(frame.memory_usage(deep=True).sum())
+
+
+@app.post("/api/datasets", dependencies=[Depends(_upload_allowance)])
 async def upload_dataset(file: UploadFile = File(...), visitor: str = Depends(current_visitor)) -> dict[str, Any]:
     name = file.filename or "upload"
     if not name.lower().endswith((".csv", ".xlsx", ".xls")):
         raise HTTPException(400, "Upload a CSV or Excel file (.csv, .xlsx).")
-    raw = await file.read()
+    raw = await file.read(MAX_UPLOAD_BYTES + 1)  # one byte past the cap is enough to know
     if len(raw) > MAX_UPLOAD_BYTES:
-        raise HTTPException(413, "The file is larger than 20 MB. Upload a smaller extract.")
+        raise HTTPException(413, f"The file is larger than {MAX_UPLOAD_BYTES // (1024 * 1024)} MB. Upload a smaller extract.")
     try:
-        frame, profile = profile_uploaded_dataset(io.BytesIO(raw), name)
+        # Parsing takes seconds on a large file: off the event loop, so every
+        # other request (and every open event stream) keeps moving meanwhile.
+        frame, profile, size = await run_in_threadpool(_read_table, raw, name)
     except Exception as exc:  # pandas raises many types for malformed files
         raise HTTPException(400, f"The file could not be read as a table: {exc}") from exc
     dataset_id = f"ds_{secrets.token_hex(6)}"
-    _datasets[dataset_id] = Dataset(dataset_id, frame, profile, visitor)
+    _keep_dataset(Dataset(dataset_id, frame, profile, visitor, size=size))
     return {"dataset_id": dataset_id, "profile": profile.model_dump(mode="json")}
 
 
@@ -611,8 +655,8 @@ def _config_for(body_model: str | None, api_key: str | None) -> tuple[AppConfig,
 def _inputs_for(body: RunRequest, visitor: str) -> tuple[BusinessProblemInput, Dataset | None, list | None]:
     """The run's inputs, checked for ownership: a dataset or a source run
     from another visitor is reported as missing, never shown to exist."""
-    dataset = _datasets.get(body.dataset_id) if body.dataset_id else None
-    if body.dataset_id and (dataset is None or dataset.visitor != visitor):
+    dataset = _owned_dataset(body.dataset_id, visitor)
+    if body.dataset_id and dataset is None:
         raise HTTPException(404, "That dataset is no longer loaded. Upload it again.")
     prior = None
     if body.follow_up_of:
@@ -666,8 +710,9 @@ def start_run(
 
 
 class RerunRequest(BaseModel):
-    model: str
-    api_key: str | None = Field(default=None, description="Visitor's own key; never stored or returned.")
+    model: str = Field(max_length=ID_CHARS)
+    api_key: str | None = Field(default=None, max_length=API_KEY_CHARS,
+                                description="Visitor's own key; never stored or returned.")
 
 
 @app.post("/api/runs/{run_id}/rerun", status_code=202)
@@ -754,10 +799,9 @@ def _as_follow_up(body: RunRequest, visitor: str) -> tuple[RunRequest, list]:
     carried = {k: v for k, v in root.rerun_body.items()
                if k in ("budget", "geography", "target_customers", "constraints", "expected_output", "economics")}
     dataset_id = root.rerun_body.get("dataset_id")
-    dataset = _datasets.get(dataset_id) if dataset_id else None
     composed = body.model_copy(update={
         **carried, "problem": problem, "follow_up_of": None,
-        "dataset_id": dataset_id if dataset and dataset.visitor == visitor else None,
+        "dataset_id": dataset_id if _owned_dataset(dataset_id, visitor) else None,
     })
     return composed, list(prior.values())
 
@@ -808,7 +852,8 @@ def delete_thread(thread_id: str, visitor: str = Depends(current_visitor)) -> Re
 
 
 class KeyOnly(BaseModel):
-    api_key: str | None = Field(default=None, description="Visitor's own key; never stored or returned.")
+    api_key: str | None = Field(default=None, max_length=API_KEY_CHARS,
+                                description="Visitor's own key; never stored or returned.")
 
 
 @app.post("/api/runs/{run_id}/cancel", status_code=202)
@@ -856,7 +901,8 @@ class AnswerRequest(BaseModel):
     answers: list[Answer] = Field(default_factory=list, max_length=5)
     note: str = Field(default="", max_length=2000, description="Anything else the user typed instead of picking.")
     focused: bool = Field(default=False, description="Run a focused analysis instead of the full plan.")
-    api_key: str | None = Field(default=None, description="Visitor's own key; never stored or returned.")
+    api_key: str | None = Field(default=None, max_length=API_KEY_CHARS,
+                                description="Visitor's own key; never stored or returned.")
 
 
 @app.post("/api/runs/{run_id}/answer", status_code=202)
@@ -1205,51 +1251,71 @@ def _report_for_export(run_id: str, visitor: str) -> FinalConsultingReport:
     return record.report
 
 
-@app.get("/api/runs/{run_id}/export.md")
+def _export_allowance(request: Request) -> None:
+    guards.take(client_ip(request), guards.EXPORTS)
+
+
+@app.get("/api/runs/{run_id}/export.md", dependencies=[Depends(_export_allowance)])
 def export_markdown(run_id: str, visitor: str = Depends(current_visitor)) -> Response:
     text = build_markdown_report(_report_for_export(run_id, visitor))
     return Response(text, media_type="text/markdown; charset=utf-8",
                     headers={"Content-Disposition": f'attachment; filename="{run_id.replace(":", "-")}.md"'})
 
 
-@app.get("/api/runs/{run_id}/export.pptx")
+@app.get("/api/runs/{run_id}/export.pptx", dependencies=[Depends(_export_allowance)])
 def export_pptx(run_id: str, visitor: str = Depends(current_visitor)) -> Response:
     """The deck as an editable PowerPoint file, page for page the PDF deck, so it
     needs the run's storyline as the PDF deck does."""
     from utils.pptx_exporter import PPTX_MIME_TYPE, build_pptx_report
 
-    report, created = _exportable(run_id, visitor, needs_storyline=True)
-    data = build_pptx_report(report, run_id=run_id, prepared_on=created)
-    return Response(data, media_type=PPTX_MIME_TYPE, headers={"Content-Disposition": _attachment(report, "deck", created, "pptx")})
+    return _document(run_id, visitor, build_pptx_report, "deck", "pptx", PPTX_MIME_TYPE, needs_storyline=True)
 
 
-@app.get("/api/runs/{run_id}/export.pdf")
+@app.get("/api/runs/{run_id}/export.pdf", dependencies=[Depends(_export_allowance)])
 def export_pdf(run_id: str, visitor: str = Depends(current_visitor)) -> Response:
     """The decision memo. Rendering needs Pango on the server; a
     server without it answers 503 and the Markdown export still works."""
     from utils.pdf_exporter import build_pdf_report
 
-    return _pdf_export(run_id, visitor, build_pdf_report, "decision-memo")
+    return _document(run_id, visitor, build_pdf_report, "decision-memo", "pdf", "application/pdf")
 
 
-@app.get("/api/runs/{run_id}/deck.pdf")
+@app.get("/api/runs/{run_id}/deck.pdf", dependencies=[Depends(_export_allowance)])
 def export_deck_pdf(run_id: str, visitor: str = Depends(current_visitor)) -> Response:
     """The deck as a 16:9 PDF, the main client document. It needs the
     run's storyline: a run without one (a quick answer) answers 409."""
     from utils.deck_pdf_exporter import build_deck_pdf
 
-    return _pdf_export(run_id, visitor, build_deck_pdf, "deck", needs_storyline=True)
+    return _document(run_id, visitor, build_deck_pdf, "deck", "pdf", "application/pdf", needs_storyline=True)
 
 
-def _pdf_export(run_id: str, visitor: str, build, kind: str, *, needs_storyline: bool = False) -> Response:
+def _document(run_id: str, visitor: str, build, kind: str, extension: str, media_type: str, *,
+              needs_storyline: bool = False) -> Response:
+    """Build a client document: in one of the few render slots (api/guards.py),
+    or, for a recorded example, from the day's cached copy."""
     from utils.pdf_exporter import PdfUnavailableError
 
     report, created = _exportable(run_id, visitor, needs_storyline=needs_storyline)
     try:
-        data = build(report, run_id=run_id, prepared_on=created)
+        if run_id.startswith("demo:"):
+            data = _demo_document(run_id, build, date.today())
+        else:
+            with guards.render_slot():
+                data = build(report, run_id=run_id, prepared_on=created)
     except PdfUnavailableError as exc:
         raise HTTPException(503, str(exc)) from exc
-    return Response(data, media_type="application/pdf", headers={"Content-Disposition": _attachment(report, kind, created, "pdf")})
+    return Response(data, media_type=media_type, headers={"Content-Disposition": _attachment(report, kind, created, extension)})
+
+
+@lru_cache(maxsize=64)
+def _demo_document(run_id: str, build, day: date) -> bytes:
+    """A recorded example's document, built once a day. Examples are the same
+    for every visitor and need no cookie, so without this a public link could
+    be called in a loop for a render each time. The day is part of the key
+    because the document prints it."""
+    report = _report_for_export(run_id, "")
+    with guards.render_slot():
+        return build(report, run_id=run_id, prepared_on=day)
 
 
 def _exportable(run_id: str, visitor: str, *, needs_storyline: bool) -> tuple[FinalConsultingReport, date | None]:

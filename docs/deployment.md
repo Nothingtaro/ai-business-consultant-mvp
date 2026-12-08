@@ -56,5 +56,8 @@ Suggested settings for a public demo:
 | `MAX_DAILY_COST_USD` | `5` | Everyone's daily spend on the demo key |
 | `MAX_SERVER_KEY_RUNS_PER_IP_PER_HOUR` | `30` | A new visitor cookie resets the per-visitor cap; this one follows the client IP |
 | `TRUST_PROXY_HEADERS` | `1` only behind a proxy that overwrites `X-Forwarded-For` | Otherwise every visitor shares the proxy's IP, or a client can spoof its own |
+| `MAX_DATASETS_MB` | about a quarter of the container's memory | Uploaded tables stay in memory until they expire or are pushed out |
 
 While a run on the demo key works, it holds its whole run cap against the daily caps, because its final cost is only known when it ends. The unused part comes back when it finishes. `MAX_RUN_COST_USD` therefore also sets how many runs can work at once: with the values above, two per visitor and ten in all. Left at the default of $10, one run would hold a visitor's whole $1 allowance.
+
+The API also limits what any request costs the server, whoever's key it carries: runs, uploads and downloads per client IP per hour (see the configuration table in the README), a 1 MB cap on request bodies and 20 MB on uploads, and two document renders at a time. Behind a proxy without `TRUST_PROXY_HEADERS=1`, every visitor has the proxy's address, so the per-IP limits apply to all visitors together. Set the proxy's own body limit to about 21 MB, so it refuses oversized uploads before they reach the app.

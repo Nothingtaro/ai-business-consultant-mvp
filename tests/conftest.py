@@ -57,6 +57,7 @@ def api_client(monkeypatch, tmp_path):
     visitor cookie across requests, like a browser."""
     from fastapi.testclient import TestClient
 
+    import api.guards as api_guards
     import api.main as api
 
     monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-ant-test")
@@ -64,7 +65,8 @@ def api_client(monkeypatch, tmp_path):
     monkeypatch.setattr(api, "_store", None)
     api._runs.clear()
     api._datasets.clear()
-    api._ip_runs.clear()
+    api_guards.reset()
+    api._demo_document.cache_clear()
     api._executing.clear()
     yield TestClient(api.app)
     # No run thread may outlive its test: a run ends by writing to this
