@@ -1,0 +1,10 @@
+{
+  "name": "Greeting",
+  "status": "done",
+  "wall_seconds": 5.480923599912785,
+  "mode": "single",
+  "steps": [
+    "conversation"
+  ],
+  "intent": "conversation"
+}

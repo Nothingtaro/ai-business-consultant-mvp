@@ -1,16 +1,22 @@
 #!/usr/bin/env python
-"""Evaluate v2 dynamic orchestration against the v1 fixed chain (README: Results).
+"""Measure the routed workspace (README: Results), and compare it with the v1
+fixed chain or with another version of itself.
 
-Three steps, each spends money only where marked:
+Each step spends money only where marked:
 
     # 1. Routing accuracy: one router call per case (cheap), plan computed offline.
-    python scripts/run_v2_eval.py routing --model claude-haiku-5-5
+    python scripts/run_v2_eval.py routing --model claude-haiku-5-5 --out <dir>/routing_results.json
 
     # 2. Run cases end to end with v2 (spends money; runs cases in parallel).
-    python scripts/run_v2_eval.py run --set samples --out examples/eval_baselines/v2-routed-haiku-5-5
-    python scripts/run_v2_eval.py run --set routing --out examples/eval_baselines/v2-routing-cases-haiku-5-5
+    #    The prompts are copied into <dir>/prompts, the version the runs were made with.
+    python scripts/run_v2_eval.py run --set samples --out examples/eval_baselines/v2-2026-12-haiku-5-5
+    python scripts/run_v2_eval.py run --set routing --out examples/eval_baselines/v2-2026-12-routing-cases-haiku-5-5
 
-    # 3. Compare (offline, unless --judge is given).
+    # 3a. Results of one version (offline, unless --judge is given): cost and time
+    #     by request type, every run, the saved judge scores and routing accuracy.
+    python scripts/run_v2_eval.py summary <dir> [<dir> ...] [--routing-results <file>] [--judge MODEL]
+
+    # 3b. v1 against v2 (offline, unless --judge is given).
     python scripts/run_v2_eval.py compare --v1 examples/eval_baselines/v1-fixed-chain-haiku-5-5 \
         --v2 examples/eval_baselines/v2-routed-haiku-5-5 --routing-runs examples/eval_baselines/v2-routing-cases-haiku-5-5 \
         [--judge claude-haiku-5-5] --out docs/evaluation-results.md
@@ -33,6 +39,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import statistics
 import sys
 import time
@@ -155,6 +162,9 @@ def cmd_run(args) -> int:
     out = Path(args.out)
     (out / "runs").mkdir(parents=True, exist_ok=True)
     (out / "metrics").mkdir(parents=True, exist_ok=True)
+    # The prompts these runs are made with, so a later run can be compared
+    # knowing what changed in between.
+    shutil.copytree(config.prompts_dir, out / "prompts", dirs_exist_ok=True)
 
     def one(case):
         frame, profile = load_data(case)
@@ -184,7 +194,130 @@ def cmd_run(args) -> int:
     return 1 if failed else 0
 
 
-# --- 3. compare ---------------------------------------------------------------------------
+# --- 3a. summary ---------------------------------------------------------------------------
+#
+# The results of one version, read from its run directories: what each kind of
+# request cost and took, every run, the judge's saved scores, and routing
+# accuracy. Offline, so the published tables can be rebuilt without a key.
+# `--judge` first scores every report that has a memo (a chat reply or a single
+# answer is not a consulting report) and saves the verdicts beside the runs.
+
+INTENT_ORDER = ["conversation", "general_question", "data_analysis", "report_design", "problem_solving",
+                "complex_problem"]
+
+
+def _judgements(directory: Path) -> dict[str, dict]:
+    """Saved verdicts by case name, from the directory's judge-<model>.json files."""
+    verdicts: dict[str, dict] = {}
+    for path in sorted(directory.glob("judge-*.json")):
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        for name, verdict in saved.get("verdicts", {}).items():
+            verdicts[name] = {**verdict, "judge_model": saved.get("model")}
+    return verdicts
+
+
+def save_judgements(directory: Path, model: str) -> Path:
+    """Score every report with a memo in `directory` (spends money) and save
+    the verdicts as judge-<model>.json."""
+    from scripts.run_eval_harness import run_judge
+
+    verdicts = {}
+    for name, report in sorted(_reports(directory).items()):
+        if report.executive_memo is None:
+            continue
+        generation_model = report.usage.steps[0].model if report.usage.steps else "unknown"
+        verdicts[name] = run_judge(report, model, generation_model).model_dump()
+        print(f"  judged {name}: {verdicts[name]['overall_score']}", flush=True)
+    path = directory / f"judge-{model}.json"
+    path.write_text(json.dumps({"model": model, "verdicts": verdicts}, indent=2, ensure_ascii=False), encoding="utf-8")
+    return path
+
+
+def summary_rows(directory: Path) -> list[dict]:
+    reports, metrics, judged = _reports(directory), _metrics(directory), _judgements(directory)
+    rows = []
+    for name, m in sorted(metrics.items()):
+        row = {"name": name, "status": m["status"], "intent": m.get("intent"), "mode": m.get("mode"),
+               "agents": len(m.get("steps") or []), "wall": m.get("wall_seconds"),
+               "judge": (judged.get(name) or {}).get("overall_score")}
+        report = reports.get(name)
+        if report is not None:
+            row.update(_row(report, m.get("wall_seconds")))
+        rows.append(row)
+    return rows
+
+
+def _spread(values: list[float], fmt: str) -> str:
+    """The mean, with the range when the values differ."""
+    mean, low, high = fmt.format(statistics.mean(values)), fmt.format(min(values)), fmt.format(max(values))
+    return mean if low == high else f"{mean} ({low}–{high})"
+
+
+def routing_markdown(results: list[dict]) -> list[str]:
+    n = len(results)
+    lines = ["## Routing accuracy", "",
+             f"- Exact intent: {sum(r['exact'] for r in results)} of {n}",
+             f"- Acceptable intent: {sum(r['acceptable'] for r in results)} of {n}",
+             f"- Under-triggered (a required agent missing): {sum(bool(r['under']) for r in results)}",
+             f"- Over-triggered (an excluded agent ran): {sum(bool(r['over']) for r in results)}",
+             "", "| Case | Expected | Got | Plan | Missing | Extra |", "|---|---|---|---|---|---|"]
+    for r in results:
+        lines.append(f"| {r['name']} | {r['expected']} | {r['got'] or '—'} | {r['mode'] or '—'} | "
+                     f"{', '.join(r['under']) or '—'} | {', '.join(r['over']) or '—'} |")
+    return lines
+
+
+def summary_markdown(directories: list[Path], routing: list[dict] | None = None) -> str:
+    rows = [row for directory in directories for row in summary_rows(directory)]
+    done = [r for r in rows if r["status"] == "done"]
+    order = {intent: i for i, intent in enumerate(INTENT_ORDER)}
+    groups: dict[tuple, list[dict]] = {}
+    for r in done:
+        groups.setdefault((r["intent"], r["mode"]), []).append(r)
+
+    lines = ["## By request type", "", "| Intent | Plan | Runs | Agents | Cost per run | Time per run |",
+             "|---|---|---:|---:|---:|---:|"]
+    for (intent, mode), group in sorted(groups.items(), key=lambda kv: (order.get(kv[0][0], 99), str(kv[0][1]))):
+        lines.append(f"| {intent} | {mode} | {len(group)} | {_spread([r['agents'] for r in group], '{:.0f}')} | "
+                     f"{_spread([r['cost'] for r in group], '${:.4f}')} | "
+                     f"{_spread([r['wall'] for r in group], '{:.0f} s')} |")
+    failed = [r["name"] for r in rows if r["status"] != "done"]
+    lines += ["", f"{len(done)} of {len(rows)} runs completed." + (f" Failed: {', '.join(failed)}." if failed else ""),
+              "", "## Runs", "", "| Case | Intent | Plan | Agents | Calls | Cost | Time | Judge |",
+              "|---|---|---|---:|---:|---:|---:|---:|"]
+    for r in sorted(rows, key=lambda r: (order.get(r["intent"], 99), r["name"])):
+        if r["status"] != "done":
+            lines.append(f"| {r['name']} | {r['intent'] or '—'} | failed | | | | | |")
+            continue
+        judge = r["judge"] if r["judge"] is not None else "—"
+        lines.append(f"| {r['name']} | {r['intent']} | {r['mode']} | {r['agents']} | {r['calls']} | "
+                     f"${r['cost']:.4f} | {r['wall']:.0f} s | {judge} |")
+    scores = [r["judge"] for r in done if r["judge"] is not None]
+    if scores:
+        lines += ["", f"Judge: mean {statistics.mean(scores):.2f} over {len(scores)} reports, on a 1-5 scale where 5 "
+                      "means executive-ready without further work."]
+    if routing:
+        lines += ["", *routing_markdown(routing)]
+    return "\n".join(lines) + "\n"
+
+
+def cmd_summary(args) -> int:
+    directories = [Path(d) for d in args.runs]
+    if args.judge:
+        print(f"Judging every report with a memo on {args.judge}. This calls the API.")
+        for directory in directories:
+            print(f"Saved {save_judgements(directory, args.judge)}")
+    routing = json.loads(Path(args.routing_results).read_text(encoding="utf-8")) if args.routing_results else None
+    text = summary_markdown(directories, routing)
+    if args.out:
+        Path(args.out).write_text(text, encoding="utf-8")
+        print(f"Saved {args.out}")
+    else:
+        print(text)
+    return 0
+
+
+# --- 3b. compare ---------------------------------------------------------------------------
 
 
 def _reports(directory: Path) -> dict[str, FinalConsultingReport]:
@@ -521,6 +654,12 @@ def main() -> int:
     p.add_argument("--routing-results", default="eval_outputs/routing_results.json")
     p.add_argument("--judge", default=None)
     p.add_argument("--out", default="docs/evaluation-results.md")
+    p = sub.add_parser("summary")
+    p.add_argument("runs", nargs="+", help="Run directories.")
+    p.add_argument("--routing-results", default=None, help="routing_results.json written by the routing step.")
+    p.add_argument("--judge", default=None, metavar="MODEL",
+                   help="Score every report with a memo first and save the verdicts (spends money).")
+    p.add_argument("--out", default=None)
     p = sub.add_parser("budget")
     p.add_argument("--a", required=True, help="Run directory.")
     p.add_argument("--b", default=None, help="Second run directory to compare with.")
@@ -533,8 +672,8 @@ def main() -> int:
     p.add_argument("--estimate", action="store_true", help="Print the pairs and an estimated cost; call nothing.")
     p.add_argument("--out", default="eval_outputs/pairwise.md")
     args = parser.parse_args()
-    return {"routing": cmd_routing, "run": cmd_run, "compare": cmd_compare, "budget": cmd_budget,
-            "pairwise": cmd_pairwise}[args.command](args)
+    return {"routing": cmd_routing, "run": cmd_run, "summary": cmd_summary, "compare": cmd_compare,
+            "budget": cmd_budget, "pairwise": cmd_pairwise}[args.command](args)
 
 
 if __name__ == "__main__":

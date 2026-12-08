@@ -1,0 +1,1205 @@
+{
+  "name": "Renewal rate by segment",
+  "report": {
+    "action_plan": {
+      "next_30_days": [],
+      "next_60_days": [],
+      "next_90_days": [],
+      "priority_actions": []
+    },
+    "advisor_answer": null,
+    "analysis_plan": null,
+    "analytics_plan": null,
+    "assumption_register": [],
+    "business_input": {
+      "budget": "Not specified",
+      "constraints": "Not specified",
+      "economics": null,
+      "expected_output": "Not specified",
+      "geography": "Not specified",
+      "problem": "Which customer segment in the uploaded file has the highest renewal rate, and how big is the gap?",
+      "target_customers": "Not specified"
+    },
+    "capacity_model": null,
+    "consulting_work_automated": [
+      "Problem framing and decision-question sharpening",
+      "Issue tree and hypothesis tree generation",
+      "Analytics plan and data request drafting",
+      "Assumption-led KPI, driver, scenario, and sensitivity structure",
+      "Strategic option comparison and recommendation drafting",
+      "Executive memo, slide storyline, and partner-style critique"
+    ],
+    "conversation_reply": null,
+    "critic": null,
+    "data_analysis_results": [
+      {
+        "analysis_type": "segmentation",
+        "input_columns_used": [
+          "segment",
+          "renewed"
+        ],
+        "key_metrics": {
+          "bottom_segments_by_performance": [
+            {
+              "attractiveness_score": 2,
+              "average_index_vs_overall": 95.5582,
+              "interpretation_label": "low priority",
+              "metric_average": 0.6712962962962963,
+              "metric_max": 1,
+              "metric_median": 1.0,
+              "metric_min": 0,
+              "metric_share_pct": 51.6,
+              "metric_total": 145,
+              "missing_metric_count": 0,
+              "rank": 3,
+              "row_share_pct": 54.0,
+              "rows": 216,
+              "segment": "SME",
+              "segment_name": "SME"
+            },
+            {
+              "attractiveness_score": 3,
+              "average_index_vs_overall": 103.23,
+              "interpretation_label": "low priority",
+              "metric_average": 0.7251908396946565,
+              "metric_max": 1,
+              "metric_median": 1.0,
+              "metric_min": 0,
+              "metric_share_pct": 33.81,
+              "metric_total": 95,
+              "missing_metric_count": 0,
+              "rank": 2,
+              "row_share_pct": 32.75,
+              "rows": 131,
+              "segment": "Mid-market",
+              "segment_name": "Mid-market"
+            },
+            {
+              "attractiveness_score": 4,
+              "average_index_vs_overall": 110.1188,
+              "interpretation_label": "low priority",
+              "metric_average": 0.7735849056603774,
+              "metric_max": 1,
+              "metric_median": 1.0,
+              "metric_min": 0,
+              "metric_share_pct": 14.59,
+              "metric_total": 41,
+              "missing_metric_count": 0,
+              "rank": 1,
+              "row_share_pct": 13.25,
+              "rows": 53,
+              "segment": "Enterprise",
+              "segment_name": "Enterprise"
+            }
+          ],
+          "business_interpretation": {
+            "attractive_segments": [
+              "No segment clearly over-indexed above the minimum size threshold of 5 rows."
+            ],
+            "business_actions_to_consider": [
+              "Use Enterprise as the first candidate for deeper customer/product/channel diagnostics.",
+              "Review whether SME is attractive because of true performance or simply because it is large.",
+              "Validate profitability, acquisition cost, operational fit, and repeatability before prioritizing investment."
+            ],
+            "data_limitations": [
+              "Segmentation is descriptive and does not explain causality.",
+              "Small segments can look attractive due to noise; use the minimum-size threshold to avoid overreacting.",
+              "A segment can have high total contribution because it is large, even if average performance is weak."
+            ],
+            "segments_requiring_validation": [
+              "No segments fell below the minimum sample threshold."
+            ],
+            "underperforming_segments": [
+              "No large underperforming segment was clearly detected."
+            ]
+          },
+          "excluded_metric_rows": 0,
+          "highest_average_segment_min_size": "Enterprise",
+          "metric_total": 281,
+          "minimum_segment_size": 5,
+          "overall_average": 0.7025,
+          "recommended_actions": [
+            "Prioritize the highest-scoring segment segments for deeper validation against profitability and operational feasibility.",
+            "Investigate large underperforming segment segments to identify whether mix, pricing, conversion, or service model explains lower renewed.",
+            "Run a small A/B test or targeted campaign before scaling spend based on segment differences.",
+            "Improve data collection for segments flagged as insufficient sample or high-cardinality.",
+            "Validate segment profitability before treating high metric performance as strategic attractiveness.",
+            "Use attractive segments as candidates for hypothesis refinement and insight synthesis."
+          ],
+          "scoring_logic": "1-5 score based on performance index vs overall average, segment row share, sample reliability, and concentration risk. Scores are directional and intended for prioritization.",
+          "segment_count": 3,
+          "segments_with_insufficient_sample": [],
+          "top_3_metric_share_pct": 100.0,
+          "top_segment_by_total": "SME",
+          "top_segments_by_performance": [
+            {
+              "attractiveness_score": 4,
+              "average_index_vs_overall": 110.1188,
+              "interpretation_label": "low priority",
+              "metric_average": 0.7735849056603774,
+              "metric_max": 1,
+              "metric_median": 1.0,
+              "metric_min": 0,
+              "metric_share_pct": 14.59,
+              "metric_total": 41,
+              "missing_metric_count": 0,
+              "rank": 1,
+              "row_share_pct": 13.25,
+              "rows": 53,
+              "segment": "Enterprise",
+              "segment_name": "Enterprise"
+            },
+            {
+              "attractiveness_score": 3,
+              "average_index_vs_overall": 103.23,
+              "interpretation_label": "low priority",
+              "metric_average": 0.7251908396946565,
+              "metric_max": 1,
+              "metric_median": 1.0,
+              "metric_min": 0,
+              "metric_share_pct": 33.81,
+              "metric_total": 95,
+              "missing_metric_count": 0,
+              "rank": 2,
+              "row_share_pct": 32.75,
+              "rows": 131,
+              "segment": "Mid-market",
+              "segment_name": "Mid-market"
+            },
+            {
+              "attractiveness_score": 2,
+              "average_index_vs_overall": 95.5582,
+              "interpretation_label": "low priority",
+              "metric_average": 0.6712962962962963,
+              "metric_max": 1,
+              "metric_median": 1.0,
+              "metric_min": 0,
+              "metric_share_pct": 51.6,
+              "metric_total": 145,
+              "missing_metric_count": 0,
+              "rank": 3,
+              "row_share_pct": 54.0,
+              "rows": 216,
+              "segment": "SME",
+              "segment_name": "SME"
+            }
+          ],
+          "top_segments_by_total_contribution": [
+            {
+              "attractiveness_score": 2,
+              "average_index_vs_overall": 95.5582,
+              "interpretation_label": "low priority",
+              "metric_average": 0.6712962962962963,
+              "metric_max": 1,
+              "metric_median": 1.0,
+              "metric_min": 0,
+              "metric_share_pct": 51.6,
+              "metric_total": 145,
+              "missing_metric_count": 0,
+              "rank": 3,
+              "row_share_pct": 54.0,
+              "rows": 216,
+              "segment": "SME",
+              "segment_name": "SME"
+            },
+            {
+              "attractiveness_score": 3,
+              "average_index_vs_overall": 103.23,
+              "interpretation_label": "low priority",
+              "metric_average": 0.7251908396946565,
+              "metric_max": 1,
+              "metric_median": 1.0,
+              "metric_min": 0,
+              "metric_share_pct": 33.81,
+              "metric_total": 95,
+              "missing_metric_count": 0,
+              "rank": 2,
+              "row_share_pct": 32.75,
+              "rows": 131,
+              "segment": "Mid-market",
+              "segment_name": "Mid-market"
+            },
+            {
+              "attractiveness_score": 4,
+              "average_index_vs_overall": 110.1188,
+              "interpretation_label": "low priority",
+              "metric_average": 0.7735849056603774,
+              "metric_max": 1,
+              "metric_median": 1.0,
+              "metric_min": 0,
+              "metric_share_pct": 14.59,
+              "metric_total": 41,
+              "missing_metric_count": 0,
+              "rank": 1,
+              "row_share_pct": 13.25,
+              "rows": 53,
+              "segment": "Enterprise",
+              "segment_name": "Enterprise"
+            }
+          ],
+          "usable_row_count": 400,
+          "weight_column": "None"
+        },
+        "limitations": [
+          "Segmentation is descriptive and may reflect customer mix, channel mix, seasonality, or operational differences.",
+          "Attractiveness scores are simple directional heuristics, not a substitute for profitability, capacity, or causal analysis.",
+          "Use this as a prioritization lens; validate root causes with deeper cuts or additional evidence before making major decisions."
+        ],
+        "result_table": [
+          {
+            "attractiveness_score": 2,
+            "average_index_vs_overall": 95.5582,
+            "interpretation_label": "low priority",
+            "metric_average": 0.6712962962962963,
+            "metric_max": 1,
+            "metric_median": 1.0,
+            "metric_min": 0,
+            "metric_share_pct": 51.6,
+            "metric_total": 145,
+            "missing_metric_count": 0,
+            "rank": 3,
+            "row_share_pct": 54.0,
+            "rows": 216,
+            "segment": "SME",
+            "segment_name": "SME"
+          },
+          {
+            "attractiveness_score": 3,
+            "average_index_vs_overall": 103.23,
+            "interpretation_label": "low priority",
+            "metric_average": 0.7251908396946565,
+            "metric_max": 1,
+            "metric_median": 1.0,
+            "metric_min": 0,
+            "metric_share_pct": 33.81,
+            "metric_total": 95,
+            "missing_metric_count": 0,
+            "rank": 2,
+            "row_share_pct": 32.75,
+            "rows": 131,
+            "segment": "Mid-market",
+            "segment_name": "Mid-market"
+          },
+          {
+            "attractiveness_score": 4,
+            "average_index_vs_overall": 110.1188,
+            "interpretation_label": "low priority",
+            "metric_average": 0.7735849056603774,
+            "metric_max": 1,
+            "metric_median": 1.0,
+            "metric_min": 0,
+            "metric_share_pct": 14.59,
+            "metric_total": 41,
+            "missing_metric_count": 0,
+            "rank": 1,
+            "row_share_pct": 13.25,
+            "rows": 53,
+            "segment": "Enterprise",
+            "segment_name": "Enterprise"
+          }
+        ],
+        "suggested_next_steps": [
+          "Prioritize the highest-scoring segment segments for deeper validation against profitability and operational feasibility.",
+          "Investigate large underperforming segment segments to identify whether mix, pricing, conversion, or service model explains lower renewed.",
+          "Run a small A/B test or targeted campaign before scaling spend based on segment differences.",
+          "Improve data collection for segments flagged as insufficient sample or high-cardinality.",
+          "Validate segment profitability before treating high metric performance as strategic attractiveness.",
+          "Use attractive segments as candidates for hypothesis refinement and insight synthesis."
+        ],
+        "summary": "Segmentation compared renewed across 3 segment segment(s). The largest contributor is SME, and the highest-performing segment above the minimum size threshold is Enterprise.",
+        "title": "Segmentation Analysis: renewed by segment",
+        "warnings": [
+          "One segment contributes at least 50% of the total metric, indicating concentration risk."
+        ]
+      }
+    ],
+    "data_gaps": [],
+    "data_insight": {
+      "business_implications": [
+        "Interpretation: if the gap holds, Enterprise and Mid-market are the better renewal bets, and SME is where the largest absolute number of non-renewals sits (216 customers minus 145 renewals, a derived count of 71). Retention effort on SME may therefore recover more customers in total even though its rate is lowest.",
+        "Interpretation: the decision is about where to direct retention investment. The renewal-rate lead alone does not justify shifting spend away from SME, because SME drives about half of all renewals and a small rate improvement there could matter more in absolute terms.",
+        "Interpretation: before reallocating budget or acquisition spend toward Enterprise, validate the result with profitability, cost-to-serve, and premium-per-customer data. A high renewal rate on a low-premium segment would be worth less than the same rate on a high-premium one.",
+        "Interpretation: the renewal gap is descriptive. It does not show whether Enterprise customers renew because of segment itself, or because of tenure, premium, claims history, region, or channel mix, all of which are in the file but were not analysed here."
+      ],
+      "data_limitations": [
+        "Sample size: Enterprise has 53 rows, which is small enough that a 10-point gap could reflect noise. The analysis reported no segments below its minimum size of 5, but that threshold is far below what is needed to conclude that a rate difference is real.",
+        "No statistical significance test, confidence interval, or p-value was reported for the segment differences. Any ranking here is directional only.",
+        "Missing values: none detected (missing_metric_count 0 for every segment). Duplicates: 0.",
+        "Period covered: unknown. No date columns were detected, so the analysis cannot show whether renewal rates are stable over time or affected by seasonality.",
+        "Selection effects: the file is labelled synthetic. Renewal outcomes may reflect how customers were acquired, through which channel and in which region, rather than segment alone. The file also includes region and channel columns that the analysis did not cut by.",
+        "Correlation is not causation. The analysis is descriptive and does not establish why any segment renews more often.",
+        "Warning reported by the analysis: one segment (SME) contributes at least 50% of the total renewal metric, indicating concentration risk. The top_3_metric_share_pct of 100.0 is trivially true because there are only three segments and should not be read as evidence of concentration beyond that warning.",
+        "Inconsistent label: Enterprise is ranked 1 with attractiveness_score 4 but labelled 'low priority', and the analysis states that no segment cleared the over-index threshold. These heuristic outputs should not drive decisions."
+      ],
+      "findings": [
+        "Renewal rate by segment (metric_average on the renewed flag, 0 or 1): Enterprise 0.774 (n=53), Mid-market 0.725 (n=131), SME 0.671 (n=216). Overall average is 0.703 across 400 usable rows.",
+        "Enterprise's average_index_vs_overall is 110.1, Mid-market's is 103.2, and SME's is 95.558. Only Enterprise and Mid-market sit above the overall average; SME sits below it.",
+        "The Enterprise-to-SME gap is 10.3 percentage points (0.774 minus 0.671, a derived difference from the computed averages). The Enterprise-to-Mid-market gap is smaller, at 4.9 points (0.774 minus 0.725, derived). The gap between the top and bottom segments is modest rather than dramatic.",
+        "SME holds 54.0% of rows and 51.6% of renewals (metric_total 145 of 281). The analysis flags this as concentration risk, so the overall renewal rate is driven mainly by SME, even though SME is the weakest of the three on renewal rate.",
+        "Interpretation: Enterprise leads on renewal rate, but it is the smallest segment (13.25% of rows, 53 records). The analysis did not test whether a 10-point gap is larger than sampling noise, and the segment labels it 'low priority' with attractiveness_score 4, which conflicts with its rank 1 and is likely a heuristic artefact. Do not read the label as a verdict on Enterprise's value."
+      ],
+      "headline": "Enterprise has the highest renewal rate at 0.774 (metric_average, 41 of 53 renewed), 10.3 percentage points above SME at 0.671 and above the overall average of 0.703, but the sample is small and the gap is untested, so treat it as a lead to validate rather than a settled finding.",
+      "recommended_next_analyses": [
+        "Test whether the Enterprise and SME renewal gap is statistically meaningful: run a two-proportion test or bootstrap confidence interval on the renewed flag by segment. Data needed: the existing renewed and segment columns, which are already in the file.",
+        "Control for mix: cross-tabulate renewed by segment within tenure_months bands, annual_premium_thb bands, claims_last_year, region, and channel to see whether the segment effect survives once these drivers are held constant. Data needed: the existing columns; no new data.",
+        "Add economics: compare annual_premium_thb and claims_last_year by segment, then estimate renewed premium per segment (renewal rate times average premium, labelled as an assumption-led proxy) to show which segment contributes most value. Data needed: confirmed premium and claims definitions, plus acquisition and servicing cost by segment, which the file does not contain."
+      ]
+    },
+    "data_profile": {
+      "categorical_summary": {
+        "channel": {
+          "top_values": {
+            "Agent": 156,
+            "Bank partner": 86,
+            "Online": 158
+          },
+          "unique_count": 3
+        },
+        "customer_id": {
+          "top_values": {
+            "C1000": 1,
+            "C1001": 1,
+            "C1002": 1,
+            "C1003": 1,
+            "C1004": 1
+          },
+          "unique_count": 400
+        },
+        "region": {
+          "top_values": {
+            "Bangkok": 183,
+            "Central": 95,
+            "North": 63,
+            "South": 59
+          },
+          "unique_count": 4
+        },
+        "segment": {
+          "top_values": {
+            "Enterprise": 53,
+            "Mid-market": 131,
+            "SME": 216
+          },
+          "unique_count": 3
+        }
+      },
+      "column_count": 8,
+      "column_names": [
+        "customer_id",
+        "segment",
+        "region",
+        "channel",
+        "tenure_months",
+        "annual_premium_thb",
+        "claims_last_year",
+        "renewed"
+      ],
+      "data_quality_notes": [
+        "No obvious structural quality issues detected from metadata profiling."
+      ],
+      "date_columns_detected": [],
+      "duplicate_row_count": 0,
+      "file_name": "renewals_synthetic.csv",
+      "inferred_dtypes": {
+        "annual_premium_thb": "int64",
+        "channel": "str",
+        "claims_last_year": "int64",
+        "customer_id": "str",
+        "region": "str",
+        "renewed": "int64",
+        "segment": "str",
+        "tenure_months": "int64"
+      },
+      "missing_percentages": {
+        "annual_premium_thb": 0.0,
+        "channel": 0.0,
+        "claims_last_year": 0.0,
+        "customer_id": 0.0,
+        "region": 0.0,
+        "renewed": 0.0,
+        "segment": 0.0,
+        "tenure_months": 0.0
+      },
+      "missing_values": {
+        "annual_premium_thb": 0,
+        "channel": 0,
+        "claims_last_year": 0,
+        "customer_id": 0,
+        "region": 0,
+        "renewed": 0,
+        "segment": 0,
+        "tenure_months": 0
+      },
+      "numeric_summary": {
+        "annual_premium_thb": {
+          "count": 400.0,
+          "max": 184300.0,
+          "mean": 38718.5,
+          "median": 23000,
+          "min": 6500.0,
+          "p25": 17275,
+          "p75": 43400,
+          "std": 35739.3223
+        },
+        "claims_last_year": {
+          "count": 400.0,
+          "max": 5.0,
+          "mean": 0.57,
+          "median": 0,
+          "min": 0.0,
+          "p25": 0,
+          "p75": 1,
+          "std": 0.7916
+        },
+        "renewed": {
+          "count": 400.0,
+          "max": 1.0,
+          "mean": 0.7025,
+          "median": 1,
+          "min": 0.0,
+          "p25": 0,
+          "p75": 1,
+          "std": 0.4577
+        },
+        "tenure_months": {
+          "count": 400.0,
+          "max": 95.0,
+          "mean": 47.74,
+          "median": 46,
+          "min": 1.0,
+          "p25": 23,
+          "p75": 73.25,
+          "std": 27.9817
+        }
+      },
+      "possible_analysis_suggestions": [
+        "Compare numeric KPIs across customer, product, geography, or segment dimensions.",
+        "Profile categorical distributions and identify high-volume or high-value segments.",
+        "Check correlations or driver relationships across numeric fields."
+      ],
+      "row_count": 400,
+      "sample_rows": [
+        {
+          "annual_premium_thb": 31400,
+          "channel": "Online",
+          "claims_last_year": 3,
+          "customer_id": "C1000",
+          "region": "Bangkok",
+          "renewed": 0,
+          "segment": "Mid-market",
+          "tenure_months": 1
+        },
+        {
+          "annual_premium_thb": 21700,
+          "channel": "Agent",
+          "claims_last_year": 1,
+          "customer_id": "C1001",
+          "region": "South",
+          "renewed": 0,
+          "segment": "SME",
+          "tenure_months": 54
+        },
+        {
+          "annual_premium_thb": 152500,
+          "channel": "Bank partner",
+          "claims_last_year": 0,
+          "customer_id": "C1002",
+          "region": "North",
+          "renewed": 1,
+          "segment": "Enterprise",
+          "tenure_months": 71
+        },
+        {
+          "annual_premium_thb": 32500,
+          "channel": "Online",
+          "claims_last_year": 1,
+          "customer_id": "C1003",
+          "region": "Bangkok",
+          "renewed": 0,
+          "segment": "Mid-market",
+          "tenure_months": 53
+        },
+        {
+          "annual_premium_thb": 16500,
+          "channel": "Agent",
+          "claims_last_year": 0,
+          "customer_id": "C1004",
+          "region": "South",
+          "renewed": 1,
+          "segment": "SME",
+          "tenure_months": 37
+        }
+      ]
+    },
+    "data_request_list": [],
+    "decision_roadmap": [
+      "Align on the decision question, success criteria, and non-negotiable constraints.",
+      "Validate the highest-risk assumptions with the requested data and targeted analysis.",
+      "Compare strategic options using expected impact, investment, risk, and confidence.",
+      "Make a stage-gate decision: proceed, pilot, defer, or stop."
+    ],
+    "deck_outline": null,
+    "evidence_register": [],
+    "execution_plan": {
+      "decision": {
+        "archetype": "other",
+        "capabilities": [
+          "data_analyst"
+        ],
+        "clarification": {
+          "questions": []
+        },
+        "complexity": "low",
+        "confidence": "high",
+        "expected_output": "data_readout",
+        "intent": "data_analysis",
+        "is_diagnostic": false,
+        "needs_economics": false,
+        "rationale": "The request asks which segment has the highest renewal rate in the uploaded 400-row file and how large the gap is, which is a direct exploration of the dataset rather than a decision requiring economics or a recommendation.",
+        "wants_slides": false
+      },
+      "layers": [
+        [
+          "data_analyst"
+        ]
+      ],
+      "mode": "single",
+      "notes": [],
+      "source": "router",
+      "steps": [
+        "data_analyst"
+      ]
+    },
+    "executive_memo": null,
+    "expected_impact": [
+      "Expected impact is assumption-led until operating, customer, and financial data are uploaded."
+    ],
+    "experiment_design": null,
+    "financial_assumptions": null,
+    "financial_model": null,
+    "human_judgment_needed": [
+      "Validate market, customer, operational, and financial facts with real data.",
+      "Challenge assumptions, confidence levels, and risks before committing resources.",
+      "Apply executive judgment on timing, organizational appetite, politics, and tradeoffs.",
+      "Approve the final recommendation and accountability for execution."
+    ],
+    "hypotheses": null,
+    "insight_synthesis": null,
+    "intermediate_results": [
+      {
+        "content": "<untrusted_uploaded_data>\n## Uploaded Data Profile\n\n**File:** renewals_synthetic.csv\n\n**Shape:** 400 rows x 8 columns\n\n**Columns:** customer_id, segment, region, channel, tenure_months, annual_premium_thb, claims_last_year, renewed\n\n**Numeric columns summarized:** tenure_months, annual_premium_thb, claims_last_year, renewed\n\n**Categorical columns summarized:** customer_id, segment, region, channel\n\n**Missing-value summary:** No missing values detected.\n\n**Duplicate rows:** 0\n\n**Detected date columns:** None detected.\n\n**Data quality notes:** No obvious structural quality issues detected from metadata profiling.\n\n**Possible analyses:** Compare numeric KPIs across customer, product, geography, or segment dimensions.; Profile categorical distributions and identify high-volume or high-value segments.; Check correlations or driver relationships across numeric fields.\n</untrusted_uploaded_data>",
+        "data": {
+          "categorical_summary": {
+            "channel": {
+              "top_values": {
+                "Agent": 156,
+                "Bank partner": 86,
+                "Online": 158
+              },
+              "unique_count": 3
+            },
+            "customer_id": {
+              "top_values": {
+                "C1000": 1,
+                "C1001": 1,
+                "C1002": 1,
+                "C1003": 1,
+                "C1004": 1
+              },
+              "unique_count": 400
+            },
+            "region": {
+              "top_values": {
+                "Bangkok": 183,
+                "Central": 95,
+                "North": 63,
+                "South": 59
+              },
+              "unique_count": 4
+            },
+            "segment": {
+              "top_values": {
+                "Enterprise": 53,
+                "Mid-market": 131,
+                "SME": 216
+              },
+              "unique_count": 3
+            }
+          },
+          "column_count": 8,
+          "column_names": [
+            "customer_id",
+            "segment",
+            "region",
+            "channel",
+            "tenure_months",
+            "annual_premium_thb",
+            "claims_last_year",
+            "renewed"
+          ],
+          "data_quality_notes": [
+            "No obvious structural quality issues detected from metadata profiling."
+          ],
+          "date_columns_detected": [],
+          "duplicate_row_count": 0,
+          "file_name": "renewals_synthetic.csv",
+          "inferred_dtypes": {
+            "annual_premium_thb": "int64",
+            "channel": "str",
+            "claims_last_year": "int64",
+            "customer_id": "str",
+            "region": "str",
+            "renewed": "int64",
+            "segment": "str",
+            "tenure_months": "int64"
+          },
+          "missing_percentages": {
+            "annual_premium_thb": 0.0,
+            "channel": 0.0,
+            "claims_last_year": 0.0,
+            "customer_id": 0.0,
+            "region": 0.0,
+            "renewed": 0.0,
+            "segment": 0.0,
+            "tenure_months": 0.0
+          },
+          "missing_values": {
+            "annual_premium_thb": 0,
+            "channel": 0,
+            "claims_last_year": 0,
+            "customer_id": 0,
+            "region": 0,
+            "renewed": 0,
+            "segment": 0,
+            "tenure_months": 0
+          },
+          "numeric_summary": {
+            "annual_premium_thb": {
+              "count": 400.0,
+              "max": 184300.0,
+              "mean": 38718.5,
+              "median": 23000,
+              "min": 6500.0,
+              "p25": 17275,
+              "p75": 43400,
+              "std": 35739.3223
+            },
+            "claims_last_year": {
+              "count": 400.0,
+              "max": 5.0,
+              "mean": 0.57,
+              "median": 0,
+              "min": 0.0,
+              "p25": 0,
+              "p75": 1,
+              "std": 0.7916
+            },
+            "renewed": {
+              "count": 400.0,
+              "max": 1.0,
+              "mean": 0.7025,
+              "median": 1,
+              "min": 0.0,
+              "p25": 0,
+              "p75": 1,
+              "std": 0.4577
+            },
+            "tenure_months": {
+              "count": 400.0,
+              "max": 95.0,
+              "mean": 47.74,
+              "median": 46,
+              "min": 1.0,
+              "p25": 23,
+              "p75": 73.25,
+              "std": 27.9817
+            }
+          },
+          "possible_analysis_suggestions": [
+            "Compare numeric KPIs across customer, product, geography, or segment dimensions.",
+            "Profile categorical distributions and identify high-volume or high-value segments.",
+            "Check correlations or driver relationships across numeric fields."
+          ],
+          "row_count": 400,
+          "sample_rows": [
+            {
+              "annual_premium_thb": 31400,
+              "channel": "Online",
+              "claims_last_year": 3,
+              "customer_id": "C1000",
+              "region": "Bangkok",
+              "renewed": 0,
+              "segment": "Mid-market",
+              "tenure_months": 1
+            },
+            {
+              "annual_premium_thb": 21700,
+              "channel": "Agent",
+              "claims_last_year": 1,
+              "customer_id": "C1001",
+              "region": "South",
+              "renewed": 0,
+              "segment": "SME",
+              "tenure_months": 54
+            },
+            {
+              "annual_premium_thb": 152500,
+              "channel": "Bank partner",
+              "claims_last_year": 0,
+              "customer_id": "C1002",
+              "region": "North",
+              "renewed": 1,
+              "segment": "Enterprise",
+              "tenure_months": 71
+            },
+            {
+              "annual_premium_thb": 32500,
+              "channel": "Online",
+              "claims_last_year": 1,
+              "customer_id": "C1003",
+              "region": "Bangkok",
+              "renewed": 0,
+              "segment": "Mid-market",
+              "tenure_months": 53
+            },
+            {
+              "annual_premium_thb": 16500,
+              "channel": "Agent",
+              "claims_last_year": 0,
+              "customer_id": "C1004",
+              "region": "South",
+              "renewed": 1,
+              "segment": "SME",
+              "tenure_months": 37
+            }
+          ]
+        },
+        "key": "data_profile",
+        "title": "Uploaded Data Profile"
+      },
+      {
+        "content": "```json\n{\"headline\":\"Enterprise has the highest renewal rate at 0.774 (metric_average, 41 of 53 renewed), 10.3 percentage points above SME at 0.671 and above the overall average of 0.703, but the sample is small and the gap is untested, so treat it as a lead to validate rather than a settled finding.\",\"findings\":[\"Renewal rate by segment (metric_average on the renewed flag, 0 or 1): Enterprise 0.774 (n=53), Mid-market 0.725 (n=131), SME 0.671 (n=216). Overall average is 0.703 across 400 usable rows.\",\"Enterprise's average_index_vs_overall is 110.1, Mid-market's is 103.2, and SME's is 95.558. Only Enterprise and Mid-market sit above the overall average; SME sits below it.\",\"The Enterprise-to-SME gap is 10.3 percentage points (0.774 minus 0.671, a derived difference from the computed averages). The Enterprise-to-Mid-market gap is smaller, at 4.9 points (0.774 minus 0.725, derived). The gap between the top and bottom segments is modest rather than dramatic.\",\"SME holds 54.0% of rows and 51.6% of renewals (metric_total 145 of 281). The analysis flags this as concentration risk, so the overall renewal rate is driven mainly by SME, even though SME is the weakest of the three on renewal rate.\",\"Interpretation: Enterprise leads on renewal rate, but it is the smallest segment (13.25% of rows, 53 records). The analysis did not test whether a 10-point gap is larger than sampling noise, and the segment labels it 'low priority' with attractiveness_score 4, which conflicts with its rank 1 and is likely a heuristic artefact. Do not read the label as a verdict on Enterprise's value.\"],\"business_implications\":[\"Interpretation: if the gap holds, Enterprise and Mid-market are the better renewal bets, and SME is where the largest absolute number of non-renewals sits (216 customers minus 145 renewals, a derived count of 71). Retention effort on SME may therefore recover more customers in total even though its rate is lowest.\",\"Interpretation: the decision is about where to direct retention investment. The renewal-rate lead alone does not justify shifting spend away from SME, because SME drives about half of all renewals and a small rate improvement there could matter more in absolute terms.\",\"Interpretation: before reallocating budget or acquisition spend toward Enterprise, validate the result with profitability, cost-to-serve, and premium-per-customer data. A high renewal rate on a low-premium segment would be worth less than the same rate on a high-premium one.\",\"Interpretation: the renewal gap is descriptive. It does not show whether Enterprise customers renew because of segment itself, or because of tenure, premium, claims history, region, or channel mix, all of which are in the file but were not analysed here.\"],\"data_limitations\":[\"Sample size: Enterprise has 53 rows, which is small enough that a 10-point gap could reflect noise. The analysis reported no segments below its minimum size of 5, but that threshold is far below what is needed to conclude that a rate difference is real.\",\"No statistical significance test, confidence interval, or p-value was reported for the segment differences. Any ranking here is directional only.\",\"Missing values: none detected (missing_metric_count 0 for every segment). Duplicates: 0.\",\"Period covered: unknown. No date columns were detected, so the analysis cannot show whether renewal rates are stable over time or affected by seasonality.\",\"Selection effects: the file is labelled synthetic. Renewal outcomes may reflect how customers were acquired, through which channel and in which region, rather than segment alone. The file also includes region and channel columns that the analysis did not cut by.\",\"Correlation is not causation. The analysis is descriptive and does not establish why any segment renews more often.\",\"Warning reported by the analysis: one segment (SME) contributes at least 50% of the total renewal metric, indicating concentration risk. The top_3_metric_share_pct of 100.0 is trivially true because there are only three segments and should not be read as evidence of concentration beyond that warning.\",\"Inconsistent label: Enterprise is ranked 1 with attractiveness_score 4 but labelled 'low priority', and the analysis states that no segment cleared the over-index threshold. These heuristic outputs should not drive decisions.\"],\"recommended_next_analyses\":[\"Test whether the Enterprise and SME renewal gap is statistically meaningful: run a two-proportion test or bootstrap confidence interval on the renewed flag by segment. Data needed: the existing renewed and segment columns, which are already in the file.\",\"Control for mix: cross-tabulate renewed by segment within tenure_months bands, annual_premium_thb bands, claims_last_year, region, and channel to see whether the segment effect survives once these drivers are held constant. Data needed: the existing columns; no new data.\",\"Add economics: compare annual_premium_thb and claims_last_year by segment, then estimate renewed premium per segment (renewal rate times average premium, labelled as an assumption-led proxy) to show which segment contributes most value. Data needed: confirmed premium and claims definitions, plus acquisition and servicing cost by segment, which the file does not contain.\"]}\n```",
+        "data": {
+          "analysis_choice": {
+            "analysis_type": "segmentation",
+            "metric_column": "renewed",
+            "queries": [
+              {
+                "aggregation": "count",
+                "date_column": "",
+                "filter_column": "",
+                "filter_value": "",
+                "group_column": "segment",
+                "limit": 25,
+                "metric_column": "",
+                "operation": "group_aggregate",
+                "period": "month",
+                "purpose": "Customer count per segment to judge whether renewal-rate gaps rest on enough records",
+                "second_column": ""
+              }
+            ],
+            "rationale": "The request asks which customer segment has the highest renewal rate, so comparing the mean of the numeric renewed flag across the segment categories answers it directly.",
+            "segment_column": "segment",
+            "weight_column": ""
+          },
+          "analysis_result": {
+            "analysis_type": "segmentation",
+            "input_columns_used": [
+              "segment",
+              "renewed"
+            ],
+            "key_metrics": {
+              "bottom_segments_by_performance": [
+                {
+                  "attractiveness_score": 2,
+                  "average_index_vs_overall": 95.5582,
+                  "interpretation_label": "low priority",
+                  "metric_average": 0.6712962962962963,
+                  "metric_max": 1,
+                  "metric_median": 1.0,
+                  "metric_min": 0,
+                  "metric_share_pct": 51.6,
+                  "metric_total": 145,
+                  "missing_metric_count": 0,
+                  "rank": 3,
+                  "row_share_pct": 54.0,
+                  "rows": 216,
+                  "segment": "SME",
+                  "segment_name": "SME"
+                },
+                {
+                  "attractiveness_score": 3,
+                  "average_index_vs_overall": 103.23,
+                  "interpretation_label": "low priority",
+                  "metric_average": 0.7251908396946565,
+                  "metric_max": 1,
+                  "metric_median": 1.0,
+                  "metric_min": 0,
+                  "metric_share_pct": 33.81,
+                  "metric_total": 95,
+                  "missing_metric_count": 0,
+                  "rank": 2,
+                  "row_share_pct": 32.75,
+                  "rows": 131,
+                  "segment": "Mid-market",
+                  "segment_name": "Mid-market"
+                },
+                {
+                  "attractiveness_score": 4,
+                  "average_index_vs_overall": 110.1188,
+                  "interpretation_label": "low priority",
+                  "metric_average": 0.7735849056603774,
+                  "metric_max": 1,
+                  "metric_median": 1.0,
+                  "metric_min": 0,
+                  "metric_share_pct": 14.59,
+                  "metric_total": 41,
+                  "missing_metric_count": 0,
+                  "rank": 1,
+                  "row_share_pct": 13.25,
+                  "rows": 53,
+                  "segment": "Enterprise",
+                  "segment_name": "Enterprise"
+                }
+              ],
+              "business_interpretation": {
+                "attractive_segments": [
+                  "No segment clearly over-indexed above the minimum size threshold of 5 rows."
+                ],
+                "business_actions_to_consider": [
+                  "Use Enterprise as the first candidate for deeper customer/product/channel diagnostics.",
+                  "Review whether SME is attractive because of true performance or simply because it is large.",
+                  "Validate profitability, acquisition cost, operational fit, and repeatability before prioritizing investment."
+                ],
+                "data_limitations": [
+                  "Segmentation is descriptive and does not explain causality.",
+                  "Small segments can look attractive due to noise; use the minimum-size threshold to avoid overreacting.",
+                  "A segment can have high total contribution because it is large, even if average performance is weak."
+                ],
+                "segments_requiring_validation": [
+                  "No segments fell below the minimum sample threshold."
+                ],
+                "underperforming_segments": [
+                  "No large underperforming segment was clearly detected."
+                ]
+              },
+              "excluded_metric_rows": 0,
+              "highest_average_segment_min_size": "Enterprise",
+              "metric_total": 281,
+              "minimum_segment_size": 5,
+              "overall_average": 0.7025,
+              "recommended_actions": [
+                "Prioritize the highest-scoring segment segments for deeper validation against profitability and operational feasibility.",
+                "Investigate large underperforming segment segments to identify whether mix, pricing, conversion, or service model explains lower renewed.",
+                "Run a small A/B test or targeted campaign before scaling spend based on segment differences.",
+                "Improve data collection for segments flagged as insufficient sample or high-cardinality.",
+                "Validate segment profitability before treating high metric performance as strategic attractiveness.",
+                "Use attractive segments as candidates for hypothesis refinement and insight synthesis."
+              ],
+              "scoring_logic": "1-5 score based on performance index vs overall average, segment row share, sample reliability, and concentration risk. Scores are directional and intended for prioritization.",
+              "segment_count": 3,
+              "segments_with_insufficient_sample": [],
+              "top_3_metric_share_pct": 100.0,
+              "top_segment_by_total": "SME",
+              "top_segments_by_performance": [
+                {
+                  "attractiveness_score": 4,
+                  "average_index_vs_overall": 110.1188,
+                  "interpretation_label": "low priority",
+                  "metric_average": 0.7735849056603774,
+                  "metric_max": 1,
+                  "metric_median": 1.0,
+                  "metric_min": 0,
+                  "metric_share_pct": 14.59,
+                  "metric_total": 41,
+                  "missing_metric_count": 0,
+                  "rank": 1,
+                  "row_share_pct": 13.25,
+                  "rows": 53,
+                  "segment": "Enterprise",
+                  "segment_name": "Enterprise"
+                },
+                {
+                  "attractiveness_score": 3,
+                  "average_index_vs_overall": 103.23,
+                  "interpretation_label": "low priority",
+                  "metric_average": 0.7251908396946565,
+                  "metric_max": 1,
+                  "metric_median": 1.0,
+                  "metric_min": 0,
+                  "metric_share_pct": 33.81,
+                  "metric_total": 95,
+                  "missing_metric_count": 0,
+                  "rank": 2,
+                  "row_share_pct": 32.75,
+                  "rows": 131,
+                  "segment": "Mid-market",
+                  "segment_name": "Mid-market"
+                },
+                {
+                  "attractiveness_score": 2,
+                  "average_index_vs_overall": 95.5582,
+                  "interpretation_label": "low priority",
+                  "metric_average": 0.6712962962962963,
+                  "metric_max": 1,
+                  "metric_median": 1.0,
+                  "metric_min": 0,
+                  "metric_share_pct": 51.6,
+                  "metric_total": 145,
+                  "missing_metric_count": 0,
+                  "rank": 3,
+                  "row_share_pct": 54.0,
+                  "rows": 216,
+                  "segment": "SME",
+                  "segment_name": "SME"
+                }
+              ],
+              "top_segments_by_total_contribution": [
+                {
+                  "attractiveness_score": 2,
+                  "average_index_vs_overall": 95.5582,
+                  "interpretation_label": "low priority",
+                  "metric_average": 0.6712962962962963,
+                  "metric_max": 1,
+                  "metric_median": 1.0,
+                  "metric_min": 0,
+                  "metric_share_pct": 51.6,
+                  "metric_total": 145,
+                  "missing_metric_count": 0,
+                  "rank": 3,
+                  "row_share_pct": 54.0,
+                  "rows": 216,
+                  "segment": "SME",
+                  "segment_name": "SME"
+                },
+                {
+                  "attractiveness_score": 3,
+                  "average_index_vs_overall": 103.23,
+                  "interpretation_label": "low priority",
+                  "metric_average": 0.7251908396946565,
+                  "metric_max": 1,
+                  "metric_median": 1.0,
+                  "metric_min": 0,
+                  "metric_share_pct": 33.81,
+                  "metric_total": 95,
+                  "missing_metric_count": 0,
+                  "rank": 2,
+                  "row_share_pct": 32.75,
+                  "rows": 131,
+                  "segment": "Mid-market",
+                  "segment_name": "Mid-market"
+                },
+                {
+                  "attractiveness_score": 4,
+                  "average_index_vs_overall": 110.1188,
+                  "interpretation_label": "low priority",
+                  "metric_average": 0.7735849056603774,
+                  "metric_max": 1,
+                  "metric_median": 1.0,
+                  "metric_min": 0,
+                  "metric_share_pct": 14.59,
+                  "metric_total": 41,
+                  "missing_metric_count": 0,
+                  "rank": 1,
+                  "row_share_pct": 13.25,
+                  "rows": 53,
+                  "segment": "Enterprise",
+                  "segment_name": "Enterprise"
+                }
+              ],
+              "usable_row_count": 400,
+              "weight_column": "None"
+            },
+            "limitations": [
+              "Segmentation is descriptive and may reflect customer mix, channel mix, seasonality, or operational differences.",
+              "Attractiveness scores are simple directional heuristics, not a substitute for profitability, capacity, or causal analysis.",
+              "Use this as a prioritization lens; validate root causes with deeper cuts or additional evidence before making major decisions."
+            ],
+            "result_table": [
+              {
+                "attractiveness_score": 2,
+                "average_index_vs_overall": 95.5582,
+                "interpretation_label": "low priority",
+                "metric_average": 0.6712962962962963,
+                "metric_max": 1,
+                "metric_median": 1.0,
+                "metric_min": 0,
+                "metric_share_pct": 51.6,
+                "metric_total": 145,
+                "missing_metric_count": 0,
+                "rank": 3,
+                "row_share_pct": 54.0,
+                "rows": 216,
+                "segment": "SME",
+                "segment_name": "SME"
+              },
+              {
+                "attractiveness_score": 3,
+                "average_index_vs_overall": 103.23,
+                "interpretation_label": "low priority",
+                "metric_average": 0.7251908396946565,
+                "metric_max": 1,
+                "metric_median": 1.0,
+                "metric_min": 0,
+                "metric_share_pct": 33.81,
+                "metric_total": 95,
+                "missing_metric_count": 0,
+                "rank": 2,
+                "row_share_pct": 32.75,
+                "rows": 131,
+                "segment": "Mid-market",
+                "segment_name": "Mid-market"
+              },
+              {
+                "attractiveness_score": 4,
+                "average_index_vs_overall": 110.1188,
+                "interpretation_label": "low priority",
+                "metric_average": 0.7735849056603774,
+                "metric_max": 1,
+                "metric_median": 1.0,
+                "metric_min": 0,
+                "metric_share_pct": 14.59,
+                "metric_total": 41,
+                "missing_metric_count": 0,
+                "rank": 1,
+                "row_share_pct": 13.25,
+                "rows": 53,
+                "segment": "Enterprise",
+                "segment_name": "Enterprise"
+              }
+            ],
+            "suggested_next_steps": [
+              "Prioritize the highest-scoring segment segments for deeper validation against profitability and operational feasibility.",
+              "Investigate large underperforming segment segments to identify whether mix, pricing, conversion, or service model explains lower renewed.",
+              "Run a small A/B test or targeted campaign before scaling spend based on segment differences.",
+              "Improve data collection for segments flagged as insufficient sample or high-cardinality.",
+              "Validate segment profitability before treating high metric performance as strategic attractiveness.",
+              "Use attractive segments as candidates for hypothesis refinement and insight synthesis."
+            ],
+            "summary": "Segmentation compared renewed across 3 segment segment(s). The largest contributor is SME, and the highest-performing segment above the minimum size threshold is Enterprise.",
+            "title": "Segmentation Analysis: renewed by segment",
+            "warnings": [
+              "One segment contributes at least 50% of the total metric, indicating concentration risk."
+            ]
+          },
+          "business_implications": [
+            "Interpretation: if the gap holds, Enterprise and Mid-market are the better renewal bets, and SME is where the largest absolute number of non-renewals sits (216 customers minus 145 renewals, a derived count of 71). Retention effort on SME may therefore recover more customers in total even though its rate is lowest.",
+            "Interpretation: the decision is about where to direct retention investment. The renewal-rate lead alone does not justify shifting spend away from SME, because SME drives about half of all renewals and a small rate improvement there could matter more in absolute terms.",
+            "Interpretation: before reallocating budget or acquisition spend toward Enterprise, validate the result with profitability, cost-to-serve, and premium-per-customer data. A high renewal rate on a low-premium segment would be worth less than the same rate on a high-premium one.",
+            "Interpretation: the renewal gap is descriptive. It does not show whether Enterprise customers renew because of segment itself, or because of tenure, premium, claims history, region, or channel mix, all of which are in the file but were not analysed here."
+          ],
+          "data_limitations": [
+            "Sample size: Enterprise has 53 rows, which is small enough that a 10-point gap could reflect noise. The analysis reported no segments below its minimum size of 5, but that threshold is far below what is needed to conclude that a rate difference is real.",
+            "No statistical significance test, confidence interval, or p-value was reported for the segment differences. Any ranking here is directional only.",
+            "Missing values: none detected (missing_metric_count 0 for every segment). Duplicates: 0.",
+            "Period covered: unknown. No date columns were detected, so the analysis cannot show whether renewal rates are stable over time or affected by seasonality.",
+            "Selection effects: the file is labelled synthetic. Renewal outcomes may reflect how customers were acquired, through which channel and in which region, rather than segment alone. The file also includes region and channel columns that the analysis did not cut by.",
+            "Correlation is not causation. The analysis is descriptive and does not establish why any segment renews more often.",
+            "Warning reported by the analysis: one segment (SME) contributes at least 50% of the total renewal metric, indicating concentration risk. The top_3_metric_share_pct of 100.0 is trivially true because there are only three segments and should not be read as evidence of concentration beyond that warning.",
+            "Inconsistent label: Enterprise is ranked 1 with attractiveness_score 4 but labelled 'low priority', and the analysis states that no segment cleared the over-index threshold. These heuristic outputs should not drive decisions."
+          ],
+          "findings": [
+            "Renewal rate by segment (metric_average on the renewed flag, 0 or 1): Enterprise 0.774 (n=53), Mid-market 0.725 (n=131), SME 0.671 (n=216). Overall average is 0.703 across 400 usable rows.",
+            "Enterprise's average_index_vs_overall is 110.1, Mid-market's is 103.2, and SME's is 95.558. Only Enterprise and Mid-market sit above the overall average; SME sits below it.",
+            "The Enterprise-to-SME gap is 10.3 percentage points (0.774 minus 0.671, a derived difference from the computed averages). The Enterprise-to-Mid-market gap is smaller, at 4.9 points (0.774 minus 0.725, derived). The gap between the top and bottom segments is modest rather than dramatic.",
+            "SME holds 54.0% of rows and 51.6% of renewals (metric_total 145 of 281). The analysis flags this as concentration risk, so the overall renewal rate is driven mainly by SME, even though SME is the weakest of the three on renewal rate.",
+            "Interpretation: Enterprise leads on renewal rate, but it is the smallest segment (13.25% of rows, 53 records). The analysis did not test whether a 10-point gap is larger than sampling noise, and the segment labels it 'low priority' with attractiveness_score 4, which conflicts with its rank 1 and is likely a heuristic artefact. Do not read the label as a verdict on Enterprise's value."
+          ],
+          "headline": "Enterprise has the highest renewal rate at 0.774 (metric_average, 41 of 53 renewed), 10.3 percentage points above SME at 0.671 and above the overall average of 0.703, but the sample is small and the gap is untested, so treat it as a lead to validate rather than a settled finding.",
+          "query_results": [
+            {
+              "description": "row count by segment, highest first (all 3 groups)",
+              "operation": "group_aggregate",
+              "purpose": "Customer count per segment to judge whether renewal-rate gaps rest on enough records",
+              "rows": [
+                {
+                  "rows": 216,
+                  "segment": "SME",
+                  "value": 216
+                },
+                {
+                  "rows": 131,
+                  "segment": "Mid-market",
+                  "value": 131
+                },
+                {
+                  "rows": 53,
+                  "segment": "Enterprise",
+                  "value": 53
+                }
+              ]
+            }
+          ],
+          "recommended_next_analyses": [
+            "Test whether the Enterprise and SME renewal gap is statistically meaningful: run a two-proportion test or bootstrap confidence interval on the renewed flag by segment. Data needed: the existing renewed and segment columns, which are already in the file.",
+            "Control for mix: cross-tabulate renewed by segment within tenure_months bands, annual_premium_thb bands, claims_last_year, region, and channel to see whether the segment effect survives once these drivers are held constant. Data needed: the existing columns; no new data.",
+            "Add economics: compare annual_premium_thb and claims_last_year by segment, then estimate renewed premium per segment (renewal rate times average premium, labelled as an assumption-led proxy) to show which segment contributes most value. Data needed: confirmed premium and claims definitions, plus acquisition and servicing cost by segment, which the file does not contain."
+          ]
+        },
+        "key": "data_analyst",
+        "title": "Data Analysis"
+      }
+    ],
+    "issue_tree": null,
+    "key_business_objective": "Clarify the decision and identify the highest-value path forward.",
+    "kpi_driver_tree": [],
+    "market_customer_competitor_considerations": [
+      "Market / geography: Not specified",
+      "Customer segment: Not specified"
+    ],
+    "memo_before_revision": null,
+    "options_evaluation": null,
+    "problem_framing": null,
+    "root_cause": null,
+    "situation_context": [
+      "Business problem: Which customer segment in the uploaded file has the highest renewal rate, and how big is the gap?",
+      "Geography: Not specified",
+      "Target customers: Not specified",
+      "Budget: Not specified",
+      "Constraints: Not specified"
+    ],
+    "stakeholder_lens": {
+      "CEO": [
+        "Strategic fit, growth upside, competitive timing, and decision clarity."
+      ],
+      "CFO": [
+        "Investment required, downside exposure, payback logic, and assumption sensitivity."
+      ],
+      "COO": [
+        "Operational feasibility, execution capacity, process change, and near-term risks."
+      ],
+      "Data Team": [
+        "Data availability, metric definitions, instrumentation gaps, and validation plan."
+      ]
+    },
+    "strategic_options": [],
+    "unsupported_figures": {},
+    "usage": {
+      "steps": [
+        {
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cost_usd": 0.000469,
+          "input_tokens": 3881,
+          "latency_seconds": 1.955,
+          "model": "claude-haiku-5-5",
+          "output_tokens": 161,
+          "step_key": "router",
+          "step_title": "Request Routing"
+        },
+        {
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cost_usd": 0.002604,
+          "input_tokens": 11421,
+          "latency_seconds": 77.065,
+          "model": "claude-haiku-5-5",
+          "output_tokens": 2923,
+          "step_key": "data_analyst",
+          "step_title": "Data Analysis"
+        }
+      ]
+    },
+    "web_research": null
+  }
+}

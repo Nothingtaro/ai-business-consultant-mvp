@@ -1,0 +1,17 @@
+{
+  "name": "Gym morning utilisation",
+  "status": "done",
+  "wall_seconds": 137.64392069994938,
+  "mode": "selective",
+  "steps": [
+    "problem_framing",
+    "root_cause",
+    "issue_tree",
+    "hypotheses",
+    "financial_assumptions",
+    "insight_synthesis",
+    "options_evaluation",
+    "executive_memo"
+  ],
+  "intent": "problem_solving"
+}

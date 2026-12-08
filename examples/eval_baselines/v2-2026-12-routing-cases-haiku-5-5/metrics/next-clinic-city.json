@@ -1,0 +1,16 @@
+{
+  "name": "Next clinic city",
+  "status": "done",
+  "wall_seconds": 142.90815050003584,
+  "mode": "selective",
+  "steps": [
+    "problem_framing",
+    "issue_tree",
+    "hypotheses",
+    "financial_assumptions",
+    "insight_synthesis",
+    "options_evaluation",
+    "executive_memo"
+  ],
+  "intent": "problem_solving"
+}

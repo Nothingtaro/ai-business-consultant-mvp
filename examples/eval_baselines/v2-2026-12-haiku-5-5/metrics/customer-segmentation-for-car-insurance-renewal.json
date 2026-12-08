@@ -1,0 +1,18 @@
+{
+  "name": "Customer Segmentation for Car Insurance Renewal",
+  "status": "done",
+  "wall_seconds": 127.10807949991431,
+  "mode": "selective",
+  "steps": [
+    "problem_framing",
+    "issue_tree",
+    "hypotheses",
+    "financial_assumptions",
+    "capacity_model",
+    "experiment_design",
+    "insight_synthesis",
+    "options_evaluation",
+    "executive_memo"
+  ],
+  "intent": "problem_solving"
+}

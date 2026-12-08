@@ -2,7 +2,7 @@
 
 AI Consulting OS turns a business question, and optionally a CSV or Excel file, into a first-draft consulting answer. The answer comes first. The root cause, the options scored against doing nothing, the next actions and the evidence follow it.
 
-A router reads each request and runs only the agents it needs. On Claude Haiku 5.5, a general question costs about $0.001 and takes about 10 seconds. A full engagement with a deck runs 13 agents, costs $0.06 to $0.08 and takes 4 to 5 minutes.
+A router reads each request and runs only the agents it needs. On Claude Haiku 5.5, a general question costs about $0.0015 and takes about 11 seconds. A complex decision runs up to 12 agents, costs about $0.05 and takes 3 to 4.5 minutes; asking for a deck adds one more.
 
 The output is a draft for a person to review. The memo and deck state on the cover which model wrote them, what code computed, and that no consultant has reviewed them.
 
@@ -54,23 +54,24 @@ The deck and memo pages come from a later run of the matcha-shop sample case wit
 
 ## Results
 
-Recorded runs on Claude Haiku 5.5, comparing the v1 fixed chain of 12 agents with v2 routing ([docs/evaluation-results.md](docs/evaluation-results.md)). The committed baselines reproduce every row except routing accuracy offline (see [Testing and evaluation](#testing-and-evaluation)).
+Measured in December 2026 on Claude Haiku 5.5 with the current prompts: 22 requests run end to end, routed as a visitor's would be, and all 22 completed ([docs/evaluation-results.md](docs/evaluation-results.md)). The committed runs rebuild the table without an API key (see [Testing and evaluation](#testing-and-evaluation)).
 
-| | v1 fixed chain | v2 routed |
-|---|---:|---:|
-| Complex cases completed | 5 of 6 | 6 of 6 |
-| Complex case: wall time | 386 s | 286 s (-26%) |
-| Complex case: cost | $0.088 | $0.083 (-6%) |
-| General question: cost, time | ~$0.088, ~6 min | ~$0.001, ~10 s |
-| Data question on an uploaded file | ~$0.088, ~6 min | ~$0.003, ~20 s |
-| Diagnostic problem (selective plan) | ~$0.088, ~6 min | ~$0.024, ~2 min |
-| Routing: acceptable intent, under-triggered | n/a | 20 of 21, 0 |
+| Request | Runs | Plan | Agents | Cost per run | Time per run |
+|---|---:|---|---:|---:|---:|
+| Not a consulting request | 2 | Single | 1 | $0.0007 | 5 s |
+| General question | 3 | Single | 1 | $0.0015 | 11 s |
+| Question about an uploaded table | 3 | Single | 1 | $0.0032 | 78 s |
+| Deck from findings | 1 | Selective | 3 | $0.016 | 112 s |
+| Problem solving | 8 | Selective | 7–9 | $0.024 | 129 s |
+| Complex decision | 5 | Full | 9–12 | $0.048 | 222 s |
 
-v1 has no router, so its figures for the last four rows are its complex-case average. The routing set has since grown to 24 cases, and the three new ones have not been measured yet.
+The router chose an acceptable intent for all 25 routing cases and the expected one for 23, and it never left out a required agent. It is not deterministic: two of the six sample engagements ran as problem-solving plans, which have no critic.
 
-A later change wrote the deck once, after the memo revision. On fresh runs of the same six cases, it cut a full run with a deck from $0.074 to $0.059 and from 335 s to 263 s.
+Data questions are slower than their cost suggests. Of the 78 seconds, about 66 go to the model call that picks the analysis, which returns under 300 tokens. That call is the next fix.
 
-Quality is the weak point. A Haiku 5.5 judge with a skeptical-reviewer rubric, where 5 means executive-ready without further work, scored v1 2.2 and v2 2.0. Routing cut cost and time but did not raise judged quality. The judge's reasons exposed an engine bug, since fixed: a pilot conversion rate given as a percentage was clamped to 99.9%. They also found inconsistent units and price bases across sections, which is not fixed yet. Later changes to the memo and deck were compared pairwise by a Sonnet 5.5 judge.
+Quality is the weak point. A Haiku 5.5 judge with a skeptical-reviewer rubric, where 5 means executive-ready without further work, scored the six sample reports 2.17 on average. Its main complaint, in all six, was figures that disagree between sections: a break-even in the summary that differs from the model's, or a cost basis left unsettled. The engines compute each figure once; the disagreement comes from prose that restates them.
+
+Routing replaced a fixed chain that ran all 12 agents on every request, at about $0.09 and six minutes whatever was asked.
 
 ## Quick start
 
@@ -119,31 +120,29 @@ pip install -r requirements-dev.txt     # adds pytest and pypdf
 python -m pytest -q                     # agents are scripted, the client is faked
 npm --prefix web run typecheck
 python scripts/run_eval_harness.py      # regression checks over the recorded runs in examples/runs/
-python scripts/run_v2_eval.py budget --a examples/eval_baselines/v2-routed-haiku-5-5
-mkdir -p eval_outputs
-python scripts/run_v2_eval.py compare --out eval_outputs/compare.md \
-  --v1 examples/eval_baselines/v1-fixed-chain-haiku-5-5 \
-  --v2 examples/eval_baselines/v2-routed-haiku-5-5 \
-  --routing-runs examples/eval_baselines/v2-routing-cases-haiku-5-5
+python scripts/run_v2_eval.py summary examples/eval_baselines/v2-2026-12-haiku-5-5 \
+  examples/eval_baselines/v2-2026-12-routing-cases-haiku-5-5 \
+  --routing-results examples/eval_baselines/v2-2026-12-routing-cases-haiku-5-5/routing_results.json
+python scripts/run_v2_eval.py budget --a examples/eval_baselines/v2-2026-12-haiku-5-5
 ```
 
-`budget` reports the words each memo and deck prints, the fields over their word budget, and how many deck pages are visual. `compare` rebuilds the Results table from the committed baselines. Always pass `--out`: the default overwrites `docs/evaluation-results.md`.
+`summary` rebuilds the Results tables from the committed runs: cost and time by request type, every run, the judge's saved scores and routing accuracy. `budget` reports the words each memo and deck prints, the fields over their word budget, and how many deck pages are visual.
 
 PDF render tests run only when a child process can render a PDF, so the suite passes without Pango.
 
 These spend money:
 
 ```bash
-python scripts/run_v2_eval.py routing                                         # one router call per case, 24 cases
-python scripts/run_v2_eval.py run --set samples --out eval_outputs/v2-samples # six engagements, about $0.40 on Haiku 5.5
+python scripts/run_v2_eval.py routing --out eval_outputs/routing_results.json  # one router call per case, 25 cases, about $0.02
+python scripts/run_v2_eval.py run --set samples --out eval_outputs/v2-samples   # six engagements, about $0.25 on Haiku 5.5
 ```
 
-`run_v2_eval.py pairwise` asks a judge model which of two versions of a memo or deck is better, in both orders. Add `--estimate` to price it without calling the API. Baselines live in `examples/eval_baselines/<name>/`, each with a snapshot of the prompts it was recorded with.
+`run_v2_eval.py pairwise` asks a judge model which of two versions of a memo or deck is better, in both orders. Add `--estimate` to price it without calling the API. `summary --judge MODEL` scores every report with a memo and saves the verdicts beside the runs. `run` copies the prompts it ran with into its output folder, so two recordings can be compared knowing what changed.
 
 ## Design decisions
 
 - The router proposes and code decides. An open agent loop would leave cost and path unbounded, with no gain, because the agents and their dependencies are fixed. A fixed chain made every request pay for 12 agents. Every planner rule has an offline test in `tests/test_orchestrator.py`.
-- Haiku 5.5 is the default model. A v1 run cost about $0.085 on it, against about $2.40 estimated on Sonnet 5. The harness supplies what a small model lacks: code computes figures, each agent reads only the context it declares, `knowledge/` supplies the method, and a critic reviews the memo. Sonnet 5.5 and Opus 5.5 can be picked per run, and a finished run can be rerun on another model.
+- Haiku 5.5 is the default model. A complex decision costs about $0.05 on it; the same tokens at Sonnet 5.5's prices would cost 20 times as much. The harness supplies what a small model lacks: code computes figures, each agent reads only the context it declares, `knowledge/` supplies the method, and a critic reviews the memo. Sonnet 5.5 and Opus 5.5 can be picked per run, and a finished run can be rerun on another model.
 - Python computes every number. Financial, capacity, pilot-design and option-scoring engines work from drivers the model proposes, and no draft schema has a field for a computed figure. Each figure carries a provenance label: management-provided, uploaded data, computed or assumption. The UI and the PDFs mark assumption-based figures as illustrative.
 - `utils/llm_client.py::call_agent` is the only place the model is called. It uses server-enforced structured output and checks `stop_reason`. Each failure becomes a named error: refusal, truncation, schema, schema too complex, context budget, run budget, or provider error with its kind and whether a retry can succeed. A truncated reply is retried once at double `max_tokens`, up to 64K. A stream that breaks after it started, which the SDK does not retry, is sent again up to twice.
 - Checkpoints are written atomically after every layer. A manifest hashes the input, model, prompts, schemas and knowledge base, so a resume from a checkpoint made with different inputs is refused.
@@ -211,13 +210,13 @@ docs/           deployment, evaluation results, v1 chain, images
 - The PowerPoint deck sizes each page from an estimate of how much text a line holds, not from a measured layout as the PDF deck does, so its pages can leave more space at the bottom.
 - Runs belong to a browser cookie, not an account. Clearing cookies or switching browsers starts a new history. One API process with one worker serves all runs.
 - Uploaded datasets are held in memory: a visitor keeps their newest three, each for a day. After that, or after a restart, a run that used one cannot resume until the file is uploaded again.
-- The 1-5 judge in the v1-vs-v2 comparison is Haiku 5.5, the model that wrote the reports. Its scores are useful for comparing runs, not as absolute grades.
+- The 1-5 judge is Haiku 5.5, the model that wrote the reports. Its scores are useful for comparing runs, not as absolute grades.
 
 ## Documentation
 
 | Document | What it covers |
 |---|---|
-| [docs/evaluation-results.md](docs/evaluation-results.md) | Measured v1 vs v2 results |
+| [docs/evaluation-results.md](docs/evaluation-results.md) | Cost, time, routing accuracy and judged quality of the current version |
 | [docs/deployment.md](docs/deployment.md) | Docker, hosting, Pango, spending caps, reverse proxy, retention |
 | [SECURITY.md](SECURITY.md) | How to report a vulnerability privately |
 | [docs/v1-fixed-chain.md](docs/v1-fixed-chain.md) | The 12-step v1 chain kept as the A/B reference, and how to record a run |

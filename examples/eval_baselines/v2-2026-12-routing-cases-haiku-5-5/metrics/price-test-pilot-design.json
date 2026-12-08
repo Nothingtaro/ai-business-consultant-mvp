@@ -1,0 +1,17 @@
+{
+  "name": "Price test pilot design",
+  "status": "done",
+  "wall_seconds": 121.69210109999403,
+  "mode": "selective",
+  "steps": [
+    "problem_framing",
+    "issue_tree",
+    "hypotheses",
+    "capacity_model",
+    "experiment_design",
+    "insight_synthesis",
+    "options_evaluation",
+    "executive_memo"
+  ],
+  "intent": "problem_solving"
+}

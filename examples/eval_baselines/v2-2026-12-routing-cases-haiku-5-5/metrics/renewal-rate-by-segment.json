@@ -1,0 +1,10 @@
+{
+  "name": "Renewal rate by segment",
+  "status": "done",
+  "wall_seconds": 79.08780179999303,
+  "mode": "single",
+  "steps": [
+    "data_analyst"
+  ],
+  "intent": "data_analysis"
+}

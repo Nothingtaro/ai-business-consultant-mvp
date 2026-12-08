@@ -1,0 +1,10 @@
+{
+  "name": "SaaS churn benchmark",
+  "status": "done",
+  "wall_seconds": 13.74850859993603,
+  "mode": "single",
+  "steps": [
+    "advisor"
+  ],
+  "intent": "general_question"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "Issue tree vs hypothesis tree",
+  "status": "done",
+  "wall_seconds": 8.90518170001451,
+  "mode": "single",
+  "steps": [
+    "advisor"
+  ],
+  "intent": "general_question"
+}

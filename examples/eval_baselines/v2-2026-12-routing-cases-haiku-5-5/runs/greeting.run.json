@@ -1,0 +1,166 @@
+{
+  "name": "Greeting",
+  "report": {
+    "action_plan": {
+      "next_30_days": [],
+      "next_60_days": [],
+      "next_90_days": [],
+      "priority_actions": []
+    },
+    "advisor_answer": null,
+    "analysis_plan": null,
+    "analytics_plan": null,
+    "assumption_register": [],
+    "business_input": {
+      "budget": "Not specified",
+      "constraints": "Not specified",
+      "economics": null,
+      "expected_output": "Not specified",
+      "geography": "Not specified",
+      "problem": "Hi! What can you help me with?",
+      "target_customers": "Not specified"
+    },
+    "capacity_model": null,
+    "consulting_work_automated": [
+      "Problem framing and decision-question sharpening",
+      "Issue tree and hypothesis tree generation",
+      "Analytics plan and data request drafting",
+      "Assumption-led KPI, driver, scenario, and sensitivity structure",
+      "Strategic option comparison and recommendation drafting",
+      "Executive memo, slide storyline, and partner-style critique"
+    ],
+    "conversation_reply": {
+      "reply": "Hi! I can help you think through business decisions and questions. Here's what I can do:\n\n- **Quick answers:** Fast responses to business questions, definitions, or first-pass checks.\n- **Structured analysis:** For a real decision, I work through the problem framing, root causes, the numbers, options with tradeoffs, and a recommendation. The output can be exported as a report and a slide deck.\n- **Data support:** You can attach a CSV or Excel file so the analysis uses your own figures. I'll flag assumptions wherever data is missing.\n- **Web research:** You can turn on web research to bring in public sources, which I'll weigh and question rather than take at face value.\n- **Follow-ups:** You can keep asking questions and refine the analysis as your context evolves.\n\nTo get started, tell me the business problem you're facing. Useful details include your target customers, geography, budget, constraints, and what output you need, though you don't need all of these upfront. Human judgment remains essential for final decisions, and I'm here to speed up the first-pass work so your team can decide faster."
+    },
+    "critic": null,
+    "data_analysis_results": [],
+    "data_gaps": [],
+    "data_insight": null,
+    "data_profile": null,
+    "data_request_list": [],
+    "decision_roadmap": [
+      "Align on the decision question, success criteria, and non-negotiable constraints.",
+      "Validate the highest-risk assumptions with the requested data and targeted analysis.",
+      "Compare strategic options using expected impact, investment, risk, and confidence.",
+      "Make a stage-gate decision: proceed, pilot, defer, or stop."
+    ],
+    "deck_outline": null,
+    "evidence_register": [],
+    "execution_plan": {
+      "decision": {
+        "archetype": "other",
+        "capabilities": [
+          "conversation"
+        ],
+        "clarification": {
+          "questions": []
+        },
+        "complexity": "low",
+        "confidence": "high",
+        "expected_output": "direct_answer",
+        "intent": "conversation",
+        "is_diagnostic": false,
+        "needs_economics": false,
+        "rationale": "The request is a greeting asking what the assistant can do, not a business decision, so it gets a normal chat reply describing the available help.",
+        "wants_slides": false
+      },
+      "layers": [
+        [
+          "conversation"
+        ]
+      ],
+      "mode": "single",
+      "notes": [],
+      "source": "router",
+      "steps": [
+        "conversation"
+      ]
+    },
+    "executive_memo": null,
+    "expected_impact": [
+      "Expected impact is assumption-led until operating, customer, and financial data are uploaded."
+    ],
+    "experiment_design": null,
+    "financial_assumptions": null,
+    "financial_model": null,
+    "human_judgment_needed": [
+      "Validate market, customer, operational, and financial facts with real data.",
+      "Challenge assumptions, confidence levels, and risks before committing resources.",
+      "Apply executive judgment on timing, organizational appetite, politics, and tradeoffs.",
+      "Approve the final recommendation and accountability for execution."
+    ],
+    "hypotheses": null,
+    "insight_synthesis": null,
+    "intermediate_results": [
+      {
+        "content": "Hi! I can help you think through business decisions and questions. Here's what I can do:\n\n- **Quick answers:** Fast responses to business questions, definitions, or first-pass checks.\n- **Structured analysis:** For a real decision, I work through the problem framing, root causes, the numbers, options with tradeoffs, and a recommendation. The output can be exported as a report and a slide deck.\n- **Data support:** You can attach a CSV or Excel file so the analysis uses your own figures. I'll flag assumptions wherever data is missing.\n- **Web research:** You can turn on web research to bring in public sources, which I'll weigh and question rather than take at face value.\n- **Follow-ups:** You can keep asking questions and refine the analysis as your context evolves.\n\nTo get started, tell me the business problem you're facing. Useful details include your target customers, geography, budget, constraints, and what output you need, though you don't need all of these upfront. Human judgment remains essential for final decisions, and I'm here to speed up the first-pass work so your team can decide faster.",
+        "data": {
+          "reply": "Hi! I can help you think through business decisions and questions. Here's what I can do:\n\n- **Quick answers:** Fast responses to business questions, definitions, or first-pass checks.\n- **Structured analysis:** For a real decision, I work through the problem framing, root causes, the numbers, options with tradeoffs, and a recommendation. The output can be exported as a report and a slide deck.\n- **Data support:** You can attach a CSV or Excel file so the analysis uses your own figures. I'll flag assumptions wherever data is missing.\n- **Web research:** You can turn on web research to bring in public sources, which I'll weigh and question rather than take at face value.\n- **Follow-ups:** You can keep asking questions and refine the analysis as your context evolves.\n\nTo get started, tell me the business problem you're facing. Useful details include your target customers, geography, budget, constraints, and what output you need, though you don't need all of these upfront. Human judgment remains essential for final decisions, and I'm here to speed up the first-pass work so your team can decide faster."
+        },
+        "key": "conversation",
+        "title": "Reply"
+      }
+    ],
+    "issue_tree": null,
+    "key_business_objective": "Clarify the decision and identify the highest-value path forward.",
+    "kpi_driver_tree": [],
+    "market_customer_competitor_considerations": [
+      "Market / geography: Not specified",
+      "Customer segment: Not specified"
+    ],
+    "memo_before_revision": null,
+    "options_evaluation": null,
+    "problem_framing": null,
+    "root_cause": null,
+    "situation_context": [
+      "Business problem: Hi! What can you help me with?",
+      "Geography: Not specified",
+      "Target customers: Not specified",
+      "Budget: Not specified",
+      "Constraints: Not specified"
+    ],
+    "stakeholder_lens": {
+      "CEO": [
+        "Strategic fit, growth upside, competitive timing, and decision clarity."
+      ],
+      "CFO": [
+        "Investment required, downside exposure, payback logic, and assumption sensitivity."
+      ],
+      "COO": [
+        "Operational feasibility, execution capacity, process change, and near-term risks."
+      ],
+      "Data Team": [
+        "Data availability, metric definitions, instrumentation gaps, and validation plan."
+      ]
+    },
+    "strategic_options": [],
+    "unsupported_figures": {},
+    "usage": {
+      "steps": [
+        {
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cost_usd": 0.000444,
+          "input_tokens": 3778,
+          "latency_seconds": 2.002,
+          "model": "claude-haiku-5-5",
+          "output_tokens": 132,
+          "step_key": "router",
+          "step_title": "Request Routing"
+        },
+        {
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cost_usd": 0.000326,
+          "input_tokens": 1453,
+          "latency_seconds": 3.361,
+          "model": "claude-haiku-5-5",
+          "output_tokens": 362,
+          "step_key": "conversation",
+          "step_title": "Reply"
+        }
+      ]
+    },
+    "web_research": null
+  }
+}

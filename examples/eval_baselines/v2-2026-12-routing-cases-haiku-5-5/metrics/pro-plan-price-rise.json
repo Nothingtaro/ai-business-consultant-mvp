@@ -1,0 +1,16 @@
+{
+  "name": "Pro plan price rise",
+  "status": "done",
+  "wall_seconds": 115.98625770001672,
+  "mode": "selective",
+  "steps": [
+    "problem_framing",
+    "issue_tree",
+    "hypotheses",
+    "financial_assumptions",
+    "insight_synthesis",
+    "options_evaluation",
+    "executive_memo"
+  ],
+  "intent": "problem_solving"
+}

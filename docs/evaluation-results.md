@@ -1,59 +1,70 @@
-# v1 fixed chain vs v2 dynamic orchestration
+# Evaluation results
 
-Model: both on the same model. v1 = `examples\eval_baselines\v1-fixed-chain-haiku-5-5`, v2 = `examples\eval_baselines\v2-routed-haiku-5-5`.
+Measured in December 2026 on Claude Haiku 5.5, with the prompts in the repository today. The workspace ran 22 requests end to end, routed as a visitor's request would be: the six sample engagements, and 16 routing cases that cover chat replies, general questions, questions about an uploaded table, a deck request, diagnostic problems and a company in distress. All 22 completed.
 
-## Complex cases (the six sample cases)
+The runs, the prompts they were made with, the judge's verdicts and the routing results are committed in `examples/eval_baselines/v2-2026-12-haiku-5-5/` and `examples/eval_baselines/v2-2026-12-routing-cases-haiku-5-5/`. The tables below are rebuilt from them without an API key:
 
-| Case | v1 status | v2 status | v2 mode | Calls v1 / v2 | Cost v1 / v2 | Wall time v1 / v2 | Regression violations v1 / v2 | Judge v1 / v2 |
-|---|---|---|---|---|---|---|---|---|
-| Delivery-Only Matcha Shop in Bangkok | done | done | full | 14 / 16 | $0.088 / $0.075 | 438s / 253s | 0 / 0 | 2 / 2 |
-| Increase Insurance Revenue from Mobile App Funnel | done | done | full | 14 / 16 | $0.083 / $0.083 | 338s / 278s | 0 / 0 | 2 / 2 |
-| AI Quality Control for Telesales Calls | done | done | full | 14 / 16 | $0.085 / $0.089 | 348s / 313s | 0 / 0 | 3 / 2 |
-| Customer Segmentation for Car Insurance Renewal | done | done | full | 14 / 16 | $0.085 / $0.080 | 363s / 256s | 0 / 0 | 2 / 2 |
-| Data Analytics Service for SMEs | failed | done | full | — / 16 | — / $0.080 | — / 277s | — / 0 | — / 2 |
-| SaaS Pro-to-Premium Upsell (Reviewed Case) | done | done | full | 14 / 16 | $0.102 / $0.089 | 445s / 338s | 0 / 0 | 2 / 2 |
+```bash
+python scripts/run_v2_eval.py summary examples/eval_baselines/v2-2026-12-haiku-5-5 \
+  examples/eval_baselines/v2-2026-12-routing-cases-haiku-5-5 \
+  --routing-results examples/eval_baselines/v2-2026-12-routing-cases-haiku-5-5/routing_results.json
+```
 
-| Average over completed runs | v1 | v2 | Change |
-|---|---:|---:|---:|
-| Model calls | 14.0 | 16.0 | +14% |
-| Cost (USD) | 0.0883 | 0.0827 | -6% |
-| Wall time (s) | 386 | 286 | -26% |
-| Input tokens | 392,816 | 354,974 | -10% |
-| Regression violations | 0.00 | 0.00 | — |
-| Success rate | 5/6 | 6/6 | |
-| Judge score (1-5, `claude-haiku-5-5`) | 2.20 | 2.00 | |
+Recording them cost about $0.48: $0.25 for the six engagements, $0.21 for the routing cases and $0.02 for the routing check. The judge's calls are not included.
 
-## Requests that do not need a full engagement
+## By request type
 
-v1 has no router: every request runs the same chain. v1 figures below are the measured v1 average from the complex cases ($0.088, 386s), an estimate for these requests.
+| Intent | Plan | Runs | Agents | Cost per run | Time per run |
+|---|---|---:|---:|---:|---:|
+| conversation | single | 2 | 1 | $0.0007 ($0.0007–$0.0008) | 5 s (4 s–5 s) |
+| general_question | single | 3 | 1 | $0.0015 ($0.0012–$0.0016) | 11 s (9 s–14 s) |
+| data_analysis | single | 3 | 1 | $0.0032 ($0.0031–$0.0033) | 78 s (77 s–79 s) |
+| report_design | selective | 1 | 3 | $0.0157 | 112 s |
+| problem_solving | selective | 8 | 8 (7–9) | $0.0237 ($0.0198–$0.0266) | 129 s (116 s–143 s) |
+| complex_problem | full | 5 | 11 (9–12) | $0.0479 ($0.0402–$0.0550) | 222 s (186 s–269 s) |
 
-| Request | Intent | Mode | Agents | Cost v2 | Wall v2 | Cost vs v1 | Time vs v1 |
-|---|---|---|---|---:|---:|---:|---:|
-| SaaS churn benchmark | general_question | single | 1 | $0.0013 | 11s | 2% | 3% |
-| Issue tree vs hypothesis tree | general_question | single | 1 | $0.0011 | 9s | 1% | 2% |
-| QSR weekly KPIs | general_question | single | 1 | $0.0013 | 11s | 1% | 3% |
-| Renewal rate by segment | data_analysis | single | 1 | $0.0030 | 20s | 3% | 5% |
-| Data readiness check | data_analysis | single | 1 | $0.0029 | 19s | 3% | 5% |
-| Premium by region | data_analysis | single | 1 | $0.0034 | 22s | 4% | 6% |
-| Board deck from findings | report_design | selective | 3 | $0.0120 | 85s | 14% | 22% |
-| Memo for loyalty pilot | complex_problem | full | 13 | $0.0781 | 260s | 88% | 67% |
-| Checkout conversion drop | problem_solving | selective | 7 | $0.0217 | 118s | 25% | 31% |
-| Gym morning utilisation | problem_solving | selective | 8 | $0.0279 | 130s | 32% | 34% |
-| Pro plan price rise | problem_solving | selective | 7 | $0.0236 | 118s | 27% | 31% |
-| Next clinic city | complex_problem | full | 13 | $0.0762 | 257s | 86% | 67% |
-| Premium tier launch | complex_problem | full | 13 | $0.0743 | 240s | 84% | 62% |
-| Regional expansion | complex_problem | full | 13 | $0.0801 | 267s | 91% | 69% |
-| AI call-centre rollout | complex_problem | full | 13 | $0.0733 | 233s | 83% | 60% |
+22 of 22 runs completed.
+
+## Runs
+
+| Case | Intent | Plan | Agents | Calls | Cost | Time | Judge |
+|---|---|---|---:|---:|---:|---:|---:|
+| Greeting | conversation | single | 1 | 2 | $0.0008 | 5 s | — |
+| Off-topic coding request | conversation | single | 1 | 2 | $0.0007 | 4 s | — |
+| Issue tree vs hypothesis tree | general_question | single | 1 | 2 | $0.0012 | 9 s | — |
+| QSR weekly KPIs | general_question | single | 1 | 2 | $0.0016 | 11 s | — |
+| SaaS churn benchmark | general_question | single | 1 | 2 | $0.0016 | 14 s | — |
+| Data readiness check | data_analysis | single | 1 | 2 | $0.0032 | 79 s | — |
+| Premium by region | data_analysis | single | 1 | 2 | $0.0033 | 77 s | — |
+| Renewal rate by segment | data_analysis | single | 1 | 2 | $0.0031 | 79 s | — |
+| Board deck from findings | report_design | selective | 3 | 4 | $0.0157 | 112 s | — |
+| Checkout conversion drop | problem_solving | selective | 7 | 8 | $0.0198 | 122 s | — |
+| Customer Segmentation for Car Insurance Renewal | problem_solving | selective | 9 | 10 | $0.0255 | 127 s | 3 |
+| Delivery-Only Matcha Shop in Bangkok | problem_solving | selective | 9 | 10 | $0.0266 | 134 s | 2 |
+| Gym morning utilisation | problem_solving | selective | 8 | 9 | $0.0246 | 138 s | — |
+| Memo for loyalty pilot | problem_solving | selective | 9 | 10 | $0.0262 | 130 s | — |
+| Next clinic city | problem_solving | selective | 7 | 8 | $0.0242 | 143 s | — |
+| Price test pilot design | problem_solving | selective | 8 | 9 | $0.0220 | 122 s | — |
+| Pro plan price rise | problem_solving | selective | 7 | 8 | $0.0210 | 116 s | — |
+| AI Quality Control for Telesales Calls | complex_problem | full | 12 | 14 | $0.0441 | 186 s | 2 |
+| Data Analytics Service for SMEs | complex_problem | full | 12 | 14 | $0.0508 | 228 s | 2 |
+| Increase Insurance Revenue from Mobile App Funnel | complex_problem | full | 12 | 14 | $0.0497 | 216 s | 2 |
+| Retail chain in distress | complex_problem | full | 9 | 11 | $0.0402 | 210 s | — |
+| SaaS Pro-to-Premium Upsell (Reviewed Case) | complex_problem | full | 12 | 14 | $0.0550 | 269 s | 2 |
+
+Judge: mean 2.17 over 6 reports, on a 1-5 scale where 5 means executive-ready without further work.
 
 ## Routing accuracy
 
-- Exact intent: 18/21
-- Acceptable intent: 20/21
+- Exact intent: 23 of 25
+- Acceptable intent: 25 of 25
 - Under-triggered (a required agent missing): 0
-- Over-triggered (an excluded agent ran): 1
+- Over-triggered (an excluded agent ran): 2
 
-| Case | Expected | Got | Mode | Missing | Extra |
+| Case | Expected | Got | Plan | Missing | Extra |
 |---|---|---|---|---|---|
+| Greeting | conversation | conversation | single | — | — |
+| Off-topic coding request | conversation | conversation | single | — | — |
 | SaaS churn benchmark | general_question | general_question | single | — | — |
 | Issue tree vs hypothesis tree | general_question | general_question | single | — | — |
 | QSR weekly KPIs | general_question | general_question | single | — | — |
@@ -61,58 +72,46 @@ v1 has no router: every request runs the same chain. v1 figures below are the me
 | Data readiness check | data_analysis | data_analysis | single | — | — |
 | Premium by region | data_analysis | data_analysis | single | — | — |
 | Board deck from findings | report_design | report_design | selective | — | — |
-| Memo for loyalty pilot | report_design | complex_problem | full | — | capacity_model |
+| Memo for loyalty pilot | report_design | problem_solving | selective | — | capacity_model |
 | Checkout conversion drop | problem_solving | problem_solving | selective | — | — |
 | Gym morning utilisation | problem_solving | problem_solving | selective | — | — |
-| Pro plan price rise | problem_solving | complex_problem | full | — | — |
-| Next clinic city | problem_solving | complex_problem | full | — | — |
+| Pro plan price rise | problem_solving | problem_solving | selective | — | — |
+| Price test pilot design | problem_solving | problem_solving | selective | — | capacity_model |
+| Next clinic city | problem_solving | problem_solving | selective | — | — |
 | Premium tier launch | complex_problem | complex_problem | full | — | — |
 | Regional expansion | complex_problem | complex_problem | full | — | — |
 | AI call-centre rollout | complex_problem | complex_problem | full | — | — |
+| Retail chain in distress | complex_problem | complex_problem | full | — | — |
 | Delivery-Only Matcha Shop in Bangkok | complex_problem | complex_problem | full | — | — |
 | Increase Insurance Revenue from Mobile App Funnel | complex_problem | complex_problem | full | — | — |
 | AI Quality Control for Telesales Calls | complex_problem | complex_problem | full | — | — |
-| Customer Segmentation for Car Insurance Renewal | complex_problem | complex_problem | full | — | — |
+| Customer Segmentation for Car Insurance Renewal | complex_problem | problem_solving | selective | — | — |
 | Data Analytics Service for SMEs | complex_problem | complex_problem | full | — | — |
 | SaaS Pro-to-Premium Upsell (Reviewed Case) | complex_problem | complex_problem | full | — | — |
 
-## Interpretation (added by hand)
+## Reading the results (added by hand)
 
-**Reliability.** v2 completed 6/6 sample cases and 15/15 routing cases; v1 completed 5/6. The v1 failure ("Data Analytics Service for SMEs") was a memo truncated at 16K tokens. v2 has the truncation retry, and the same case finished.
+**What routing buys.** A chat reply or a general question runs one agent and costs under $0.002, in 4 to 14 seconds. A diagnostic problem runs 7 to 9 agents for about $0.024 in about 2 minutes. A complex decision runs 9 to 12 agents for about $0.05 in 3 to 4.5 minutes. No complex run here wrote a deck: the deck is written when the request asks for slides or the user picks Full mode. The one deck request ran 3 agents in 112 seconds for $0.016.
 
-**Time and cost on complex cases.** In full mode v2 runs 13 agents plus routing and revisions (16 calls against v1's 14), yet it finishes 26% faster (286 s vs 386 s), because independent agents run in parallel layers. It costs 6% less, because each agent reads only the context it declares (10% fewer input tokens).
+**Data questions are slower than they should be.** A question about an uploaded table costs $0.003 but takes about 78 seconds. The analysis itself runs in Python in milliseconds. The time is in the model call that picks the analysis: 66 seconds for about 270 output tokens, against 12 seconds for the call that writes the 2,100-token interpretation. The picking call's output schema holds a list of query objects with ten optional fields each, which is the likely cause. Making that call faster is the next fix.
 
-**Time and cost on everything else.** This is where routing pays:
+**Routing.** The router chose an acceptable intent for all 25 cases and the expected one for 23, and it never left out a required agent. Twice it added the capacity model where it was not needed, which costs money, not answer quality. It is not deterministic. The car-insurance engagement was routed as a problem-solving request both in the routing check and in its run. The matcha-shop engagement was routed as complex in the routing check and as problem solving in its run. Their problem-solving plans had no critic, so these two memos were neither reviewed nor revised. The regression check reports each as a missing critic review; that is the plan working as designed, not a failed step.
 
-| Request type | v2 cost vs v1 | v2 time vs v1 |
-|---|---|---|
-| General questions | 1–2% | 2–3% (about 10 s) |
-| Data analysis | 3–4% | 5–6% (about 20 s) |
-| Report design | 14% | 22% |
-| Problem solving | 25–32% | 31–34% (about 2 min) |
+**Quality is the weak point.** The judge, Haiku 5.5 with a skeptical-reviewer rubric where 5 means executive-ready without further work, scored five of the six reports 2 and one 3, a mean of 2.17. It is the same model that wrote the reports, so its scores are useful for comparing runs, not as absolute grades. Its reasons agree across all six reports:
 
-v1 charged every request the full chain.
+1. **Figures that disagree between sections.** A break-even stated one way in the summary and another in the model, or a pilot cap that differs from the pilot's cost. The engines compute each figure once. The disagreement comes from prose that restates or re-derives them, and this is the next quality fix.
+2. **An unsettled cost basis.** Whether a fixed cost covers the pilot or the whole horizon is left open, and the recommendation depends on it.
+3. **Inputs the brief does not contain.** No validated price, baseline or cost ledger. A person has to supply these; the memo marks them as assumptions.
 
-**Routing accuracy.** Exact intent 18/21, acceptable 20/21, no under-triggering. The misses all route *up*, toward more analysis, which costs money but not answer quality:
+Not measured in this round: Full mode with a deck, and a judge other than Haiku 5.5.
 
-- "Memo for loyalty pilot" went to full mode and ran the capacity model.
-- "Pro plan price rise" and "Next clinic city" went to complex_problem instead of problem_solving.
+## Before routing
 
-The router is not deterministic. "Pro plan price rise" was routed problem_solving in the end-to-end run but complex_problem in the separate routing eval. Treat single-run routing accuracy as ±1 case.
-
-**Judged quality: low and level.** The independent judge (Haiku 5.5, a skeptical-outside-reviewer rubric where 5 means "executive-ready without further work") scored v1 2.20 and v2 2.00 on the complex cases. The difference is one case scoring 3 vs 2, which is noise at n = 5. v2 kept quality level while cutting time and cost. It did not raise judged quality.
-
-**Why the scores are low.** We read the judge's reasons for the v2 matcha case. They are specific, and most are correct:
-
-1. **A real engine bug, now fixed.** Every Haiku full run, in v1 and v2, had a broken pilot design: 3,996 buyers from 4,000 offers, at 99.9% conversion. The model gave conversion as a percentage (3) where the engine expects a fraction (0.03), and the engine silently clamped it to 0.999. `agents/experiment_designer.py::as_fraction` now reads values of 1 or more as percentages and records a note, and the prompt states the unit. Tested in `tests/test_web_research.py`. The recorded runs predate the fix.
-2. **Inconsistent units and price basis across sections**, e.g. per-customer monthly price vs per-order AOV, and undefined volume units in the scenario table. This is the next fix: one canonical driver set that every section reads.
-3. **Assumption-led figures without sources.** The new opt-in web research step addresses part of this.
-
-**Next measurement.** Re-record the six sample cases after the pilot fix and the units fix, and judge them with a stronger model (Sonnet 5.5) as well as Haiku. A small model judging small-model output understates or overstates in ways we cannot yet separate. Cost: about $0.50 for the Haiku reruns plus about $0.30 for the Sonnet judge, which needs the owner's approval.
+The first version ran a fixed chain of 12 agents on every request. On the same six sample engagements, recorded earlier on Haiku 5.5, it averaged $0.088 and 386 seconds a run, and a one-line question cost as much as an engagement. It is kept as an A/B reference ([v1-fixed-chain.md](v1-fixed-chain.md)), with its runs in `examples/eval_baselines/v1-fixed-chain-haiku-5-5/`.
 
 ## Word budgets (added by hand)
 
-Each field the memo and deck print has a word budget, stated in its prompt. The six sample cases were rerun in full mode on Haiku 5.5 with the budgets and compared with the v2 baseline above. A Sonnet 5.5 judge compared each pair of memos in both orders, told that longer is not better; a case counts as won only when both orders agree.
+Each field the memo and deck print has a word budget, stated in its prompt. The six sample cases were rerun in full mode on Haiku 5.5 with the budgets and compared with an earlier recording made without them (`examples/eval_baselines/v2-routed-haiku-5-5/`). A Sonnet 5.5 judge compared each pair of memos in both orders, told that longer is not better; a case counts as won only when both orders agree.
 
 | | v2 baseline | First budgets | Revised budgets | Staging rules |
 |---|---:|---:|---:|---:|
@@ -124,4 +123,3 @@ Each field the memo and deck print has a word budget, stated in its prompt. The 
 The judge's reasons were about substance, not length. The longer memos stated which computed figures disagreed and which to trust, sized the pilot, and gave each gate a stop threshold. The revised budgets gave more room to exactly these, and the memo prompt now lists them as never to be cut. The result moved little: one loss fewer, and no win. In the remaining losses, two budgeted memos released most of the budget in the pilot and one made a sample-size error. Those are the model's choices in that run rather than cut text, but six cases give a direction, not a measurement.
 
 The memo prompt then gained two rules, kept within the same budgets. A pilot's first tranche releases only what the first gate tests, well below the ceiling, and the rest is released at later gates. Where two figures disagree, the memo names the one to trust and withdraws the other. Against the same baseline and judge, the budgeted memos now win as often as they lose: 2 wins, 2 losses and 2 ties. The telesales memo won on its staged release (16% of the ceiling first). In the two remaining losses, one memo states figures the brief does not support, such as a restructured cost split. The other puts the whole customer base into its pilot and sets a threshold without showing where it comes from.
-

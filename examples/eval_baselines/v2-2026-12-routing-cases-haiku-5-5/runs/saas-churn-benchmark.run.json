@@ -1,0 +1,210 @@
+{
+  "name": "SaaS churn benchmark",
+  "report": {
+    "action_plan": {
+      "next_30_days": [],
+      "next_60_days": [],
+      "next_90_days": [],
+      "priority_actions": []
+    },
+    "advisor_answer": {
+      "answer": "There is no universal healthy number, but for a B2B SaaS company selling to SMBs, monthly logo churn of roughly 2-5% is a common working range, and above about 5% usually signals a fit or onboarding problem. The right target depends on your ACV, CAC payback period, and whether churn is concentrated in early-tenure customers. For a first pass, treat under 3% monthly gross revenue churn as healthy and over 5% as a reason to fix retention before scaling acquisition.",
+      "assumptions": [
+        "The company sells subscriptions to small and medium businesses and has recurring monthly or annual billing. No internal data was supplied, so all ranges are general industry rules of thumb and must be checked against current published benchmarks and your own cohort data.",
+        "Churn is measured monthly on a customer base that is not dominated by a few very large accounts.",
+        "The 2-5% range and the 3% and 5% reference points are working assumptions for SMB SaaS, not sourced statistics."
+      ],
+      "caveats": [
+        "Benchmarks vary widely by vertical, price point, contract length, and go-to-market motion; a 3% rate can be poor for a $5,000 ACV product and acceptable for a $50 per month self-serve tool.",
+        "A low churn rate can mask a sales problem if the company only targets customers who are easy to retain, or a high rate can hide a healthy business if expansion is strong.",
+        "Averages can mislead when the customer base is young: a fast-growing company has many customers still in the high-churn early months, which inflates churn even if mature cohorts are stable.",
+        "Do not use a single benchmark to set targets or valuations without checking the definition of churn used in the source."
+      ],
+      "deeper_analysis_reason": "The question hides a capital allocation decision: whether to spend on acquisition or on retention. That requires cohort-level churn data, CAC and payback figures, and expansion metrics, which were not provided, so a structured analysis with explicit assumptions and sensitivity tests is needed before setting a target.",
+      "deeper_analysis_recommended": true,
+      "key_points": [
+        "Translate churn into customer lifetime: average lifetime is roughly 1 divided by monthly churn, so 3% implies about 33 months, 5% about 20 months, and 2% about 50 months. Compare that lifetime against your CAC payback period. If payback is longer than the expected lifetime, acquisition spend destroys value at that churn level.",
+        "Separate logo churn from revenue churn. Logo churn counts customers lost, while gross revenue churn counts dollars lost. SMB churn is often concentrated in the smallest accounts, so logo churn can look high while revenue churn is acceptable, or the reverse if larger accounts leave.",
+        "Look at the churn curve by tenure, not a single average. SMB products often lose a large share of customers in the first 3-6 months (onboarding, fit, or price issues) and then stabilize. A flat average hides whether the problem is early activation or steady-state value.",
+        "Check whether expansion offsets churn. Net revenue retention above 100% means surviving customers grow enough to cover lost revenue, which makes a moderate logo churn rate tolerable. Without expansion, churn drives growth directly.",
+        "Benchmark by segment and price point. Very low-ACV self-serve products often run higher monthly churn than annual-contract products sold to the same SMB base, so compare within the same pricing model and contract structure."
+      ],
+      "recommended_next_step": "Pull monthly logo and gross revenue churn for the last 12-18 months, split by acquisition cohort, tenure band, plan type, and ACV band, and compare each segment's implied lifetime against its CAC payback period."
+    },
+    "analysis_plan": null,
+    "analytics_plan": null,
+    "assumption_register": [],
+    "business_input": {
+      "budget": "Not specified",
+      "constraints": "Not specified",
+      "economics": null,
+      "expected_output": "Not specified",
+      "geography": "Not specified",
+      "problem": "What is a healthy monthly churn rate for a B2B SaaS company selling to SMBs, and how should we think about it?",
+      "target_customers": "Not specified"
+    },
+    "capacity_model": null,
+    "consulting_work_automated": [
+      "Problem framing and decision-question sharpening",
+      "Issue tree and hypothesis tree generation",
+      "Analytics plan and data request drafting",
+      "Assumption-led KPI, driver, scenario, and sensitivity structure",
+      "Strategic option comparison and recommendation drafting",
+      "Executive memo, slide storyline, and partner-style critique"
+    ],
+    "conversation_reply": null,
+    "critic": null,
+    "data_analysis_results": [],
+    "data_gaps": [],
+    "data_insight": null,
+    "data_profile": null,
+    "data_request_list": [],
+    "decision_roadmap": [
+      "Align on the decision question, success criteria, and non-negotiable constraints.",
+      "Validate the highest-risk assumptions with the requested data and targeted analysis.",
+      "Compare strategic options using expected impact, investment, risk, and confidence.",
+      "Make a stage-gate decision: proceed, pilot, defer, or stop."
+    ],
+    "deck_outline": null,
+    "evidence_register": [],
+    "execution_plan": {
+      "decision": {
+        "archetype": "other",
+        "capabilities": [
+          "conversation"
+        ],
+        "clarification": {
+          "questions": []
+        },
+        "complexity": "low",
+        "confidence": "high",
+        "expected_output": "direct_answer",
+        "intent": "general_question",
+        "is_diagnostic": false,
+        "needs_economics": false,
+        "rationale": "This asks for a benchmark range and how to interpret churn for B2B SaaS selling to SMBs, which business knowledge can answer directly without company-specific analysis or uploaded data.",
+        "wants_slides": false
+      },
+      "layers": [
+        [
+          "advisor"
+        ]
+      ],
+      "mode": "single",
+      "notes": [
+        "Dropped 'conversation': not available for a general question request."
+      ],
+      "source": "router",
+      "steps": [
+        "advisor"
+      ]
+    },
+    "executive_memo": null,
+    "expected_impact": [
+      "Expected impact is assumption-led until operating, customer, and financial data are uploaded."
+    ],
+    "experiment_design": null,
+    "financial_assumptions": null,
+    "financial_model": null,
+    "human_judgment_needed": [
+      "Validate market, customer, operational, and financial facts with real data.",
+      "Challenge assumptions, confidence levels, and risks before committing resources.",
+      "Apply executive judgment on timing, organizational appetite, politics, and tradeoffs.",
+      "Approve the final recommendation and accountability for execution."
+    ],
+    "hypotheses": null,
+    "insight_synthesis": null,
+    "intermediate_results": [
+      {
+        "content": "```json\n{\"answer\":\"There is no universal healthy number, but for a B2B SaaS company selling to SMBs, monthly logo churn of roughly 2-5% is a common working range, and above about 5% usually signals a fit or onboarding problem. The right target depends on your ACV, CAC payback period, and whether churn is concentrated in early-tenure customers. For a first pass, treat under 3% monthly gross revenue churn as healthy and over 5% as a reason to fix retention before scaling acquisition.\",\"key_points\":[\"Translate churn into customer lifetime: average lifetime is roughly 1 divided by monthly churn, so 3% implies about 33 months, 5% about 20 months, and 2% about 50 months. Compare that lifetime against your CAC payback period. If payback is longer than the expected lifetime, acquisition spend destroys value at that churn level.\",\"Separate logo churn from revenue churn. Logo churn counts customers lost, while gross revenue churn counts dollars lost. SMB churn is often concentrated in the smallest accounts, so logo churn can look high while revenue churn is acceptable, or the reverse if larger accounts leave.\",\"Look at the churn curve by tenure, not a single average. SMB products often lose a large share of customers in the first 3-6 months (onboarding, fit, or price issues) and then stabilize. A flat average hides whether the problem is early activation or steady-state value.\",\"Check whether expansion offsets churn. Net revenue retention above 100% means surviving customers grow enough to cover lost revenue, which makes a moderate logo churn rate tolerable. Without expansion, churn drives growth directly.\",\"Benchmark by segment and price point. Very low-ACV self-serve products often run higher monthly churn than annual-contract products sold to the same SMB base, so compare within the same pricing model and contract structure.\"],\"assumptions\":[\"The company sells subscriptions to small and medium businesses and has recurring monthly or annual billing. No internal data was supplied, so all ranges are general industry rules of thumb and must be checked against current published benchmarks and your own cohort data.\",\"Churn is measured monthly on a customer base that is not dominated by a few very large accounts.\",\"The 2-5% range and the 3% and 5% reference points are working assumptions for SMB SaaS, not sourced statistics.\"],\"caveats\":[\"Benchmarks vary widely by vertical, price point, contract length, and go-to-market motion; a 3% rate can be poor for a $5,000 ACV product and acceptable for a $50 per month self-serve tool.\",\"A low churn rate can mask a sales problem if the company only targets customers who are easy to retain, or a high rate can hide a healthy business if expansion is strong.\",\"Averages can mislead when the customer base is young: a fast-growing company has many customers still in the high-churn early months, which inflates churn even if mature cohorts are stable.\",\"Do not use a single benchmark to set targets or valuations without checking the definition of churn used in the source.\"],\"recommended_next_step\":\"Pull monthly logo and gross revenue churn for the last 12-18 months, split by acquisition cohort, tenure band, plan type, and ACV band, and compare each segment's implied lifetime against its CAC payback period.\",\"deeper_analysis_recommended\":true,\"deeper_analysis_reason\":\"The question hides a capital allocation decision: whether to spend on acquisition or on retention. That requires cohort-level churn data, CAC and payback figures, and expansion metrics, which were not provided, so a structured analysis with explicit assumptions and sensitivity tests is needed before setting a target.\"}\n```",
+        "data": {
+          "answer": "There is no universal healthy number, but for a B2B SaaS company selling to SMBs, monthly logo churn of roughly 2-5% is a common working range, and above about 5% usually signals a fit or onboarding problem. The right target depends on your ACV, CAC payback period, and whether churn is concentrated in early-tenure customers. For a first pass, treat under 3% monthly gross revenue churn as healthy and over 5% as a reason to fix retention before scaling acquisition.",
+          "assumptions": [
+            "The company sells subscriptions to small and medium businesses and has recurring monthly or annual billing. No internal data was supplied, so all ranges are general industry rules of thumb and must be checked against current published benchmarks and your own cohort data.",
+            "Churn is measured monthly on a customer base that is not dominated by a few very large accounts.",
+            "The 2-5% range and the 3% and 5% reference points are working assumptions for SMB SaaS, not sourced statistics."
+          ],
+          "caveats": [
+            "Benchmarks vary widely by vertical, price point, contract length, and go-to-market motion; a 3% rate can be poor for a $5,000 ACV product and acceptable for a $50 per month self-serve tool.",
+            "A low churn rate can mask a sales problem if the company only targets customers who are easy to retain, or a high rate can hide a healthy business if expansion is strong.",
+            "Averages can mislead when the customer base is young: a fast-growing company has many customers still in the high-churn early months, which inflates churn even if mature cohorts are stable.",
+            "Do not use a single benchmark to set targets or valuations without checking the definition of churn used in the source."
+          ],
+          "deeper_analysis_reason": "The question hides a capital allocation decision: whether to spend on acquisition or on retention. That requires cohort-level churn data, CAC and payback figures, and expansion metrics, which were not provided, so a structured analysis with explicit assumptions and sensitivity tests is needed before setting a target.",
+          "deeper_analysis_recommended": true,
+          "key_points": [
+            "Translate churn into customer lifetime: average lifetime is roughly 1 divided by monthly churn, so 3% implies about 33 months, 5% about 20 months, and 2% about 50 months. Compare that lifetime against your CAC payback period. If payback is longer than the expected lifetime, acquisition spend destroys value at that churn level.",
+            "Separate logo churn from revenue churn. Logo churn counts customers lost, while gross revenue churn counts dollars lost. SMB churn is often concentrated in the smallest accounts, so logo churn can look high while revenue churn is acceptable, or the reverse if larger accounts leave.",
+            "Look at the churn curve by tenure, not a single average. SMB products often lose a large share of customers in the first 3-6 months (onboarding, fit, or price issues) and then stabilize. A flat average hides whether the problem is early activation or steady-state value.",
+            "Check whether expansion offsets churn. Net revenue retention above 100% means surviving customers grow enough to cover lost revenue, which makes a moderate logo churn rate tolerable. Without expansion, churn drives growth directly.",
+            "Benchmark by segment and price point. Very low-ACV self-serve products often run higher monthly churn than annual-contract products sold to the same SMB base, so compare within the same pricing model and contract structure."
+          ],
+          "recommended_next_step": "Pull monthly logo and gross revenue churn for the last 12-18 months, split by acquisition cohort, tenure band, plan type, and ACV band, and compare each segment's implied lifetime against its CAC payback period."
+        },
+        "key": "advisor",
+        "title": "Direct Answer"
+      }
+    ],
+    "issue_tree": null,
+    "key_business_objective": "Clarify the decision and identify the highest-value path forward.",
+    "kpi_driver_tree": [],
+    "market_customer_competitor_considerations": [
+      "Market / geography: Not specified",
+      "Customer segment: Not specified"
+    ],
+    "memo_before_revision": null,
+    "options_evaluation": null,
+    "problem_framing": null,
+    "root_cause": null,
+    "situation_context": [
+      "Business problem: What is a healthy monthly churn rate for a B2B SaaS company selling to SMBs, and how should we think about it?",
+      "Geography: Not specified",
+      "Target customers: Not specified",
+      "Budget: Not specified",
+      "Constraints: Not specified"
+    ],
+    "stakeholder_lens": {
+      "CEO": [
+        "Strategic fit, growth upside, competitive timing, and decision clarity."
+      ],
+      "CFO": [
+        "Investment required, downside exposure, payback logic, and assumption sensitivity."
+      ],
+      "COO": [
+        "Operational feasibility, execution capacity, process change, and near-term risks."
+      ],
+      "Data Team": [
+        "Data availability, metric definitions, instrumentation gaps, and validation plan."
+      ]
+    },
+    "strategic_options": [],
+    "unsupported_figures": {},
+    "usage": {
+      "steps": [
+        {
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cost_usd": 0.000457,
+          "input_tokens": 3806,
+          "latency_seconds": 2.034,
+          "model": "claude-haiku-5-5",
+          "output_tokens": 152,
+          "step_key": "router",
+          "step_title": "Request Routing"
+        },
+        {
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cost_usd": 0.001162,
+          "input_tokens": 3325,
+          "latency_seconds": 11.587,
+          "model": "claude-haiku-5-5",
+          "output_tokens": 1659,
+          "step_key": "advisor",
+          "step_title": "Direct Answer"
+        }
+      ]
+    },
+    "web_research": null
+  }
+}

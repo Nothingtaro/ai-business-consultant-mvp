@@ -1,0 +1,288 @@
+{
+  "model": "claude-haiku-5-5",
+  "verdicts": {
+    "AI Quality Control for Telesales Calls": {
+      "overall_score": 2,
+      "strengths": [
+        "Clear decision question and explicit stop conditions tied to WER 15% and break-even price, giving executives a defined go/no-go structure",
+        "Staged tranche design (Gate 1 at 350k THB, with 2.15M THB uncommitted) caps cash at risk and is a sensible response to unvalidated economics",
+        "Candidly flags that the 3.44M THB full plan breaches the 2.5M THB ceiling and that all outputs are assumption-led rather than data-backed",
+        "Hypothesis and analytics plan tables are specific about data fields, methods and decision thresholds, which makes the evidence phase executable"
+      ],
+      "weaknesses": [
+        "Break-even figures are internally inconsistent: the executive summary and Rationale cite about 2.7 and 3.5 customers, the Scenario table and Break-even logic cite 2.25 and about 2.20, and the Limitations section calls the 2.20 figure unreconciled, yet the recommendation still uses 3.5 as its gate threshold",
+        "The Scenario table reports break-even units of 2.25 across low, base and high cases while revenue and cumulative cash vary widely, which signals the model is not tied to the stated drivers; the memo nonetheless presents base-case payback in month 7 and 5.7M THB cumulative cash in the Observations and Supporting evidence sections, which the Rationale then withdraws as 'do not tie to the cost base'",
+        "Sensitivity outputs show zero impact for one-off investment, fixed cost, variable cost and marketing spend, which the Limitations section itself calls an engine artefact; the memo still builds the break-even logic on these drivers",
+        "The Expected impact section says 'at least 3 of the first 15 prospects' while the Success criteria and Risk register reference 20% conversion of 40 accounts and an earlier 10%/15% sensitivity; the gate thresholds drift across sections",
+        "Evidence register labels a planned analysis as 'Analysis planned' with Data-Backed 'No', and the Hypothesis support table marks price as 'Partially Supported' despite no price data existing, overstating what the model shows",
+        "Options scoring is labelled as 'computed from criterion scores, not estimated' but the criterion scores are simply asserted integers with no stated computation, and the 3.75 vs 2.05 gap is presented as a quantitative result",
+        "Support capacity model reports 23.1 and 46.2 tickets per customer with no safe capacity computed, yet the Risk register treats it as a live onboarding constraint; these figures are unsourced"
+      ],
+      "critical_gaps": [
+        "No validated price per customer; the entire break-even and gate logic depends on a 100k THB/month placeholder",
+        "Unresolved whether the 2.5M THB ceiling includes the 1.44M fixed cost, which alone determines whether the pilot scope is feasible under budget",
+        "No Thai WER, QA baseline, platform inventory, or legal opinion exists, so all four go/no-go gates rest on untested assumptions",
+        "Smoke test is underpowered at 0.05 and beta infeasible, so the 20% conversion assumption and the 3-of-15 gate have no statistical basis",
+        "Break-even customer count is stated four different ways (2.2, 2.25, 2.7, 3.5) with no single reconciled model, and the memo itself says this must be reconciled before the executive memo"
+      ],
+      "recommended_improvements": [
+        "Rebuild the financial model with one documented formula and reconcile break-even to a single number, showing whether variable cost sits inside or outside gross margin, and remove the withdrawn 5.7M THB and month-7 figures from the Observations section",
+        "Confirm the budget ceiling treatment with Finance before any executive circulation, and restate the Gate 1 release and the Gate 2 and Gate 3 tranches against the 2.5M ceiling in one table",
+        "Fix the sensitivity engine so that one-off, fixed, variable and marketing costs produce non-zero impact, or drop the sensitivity section entirely",
+        "Harmonise the conversion and engagement thresholds (3 of 15, 10%, 20%, 8 of 40) into one gate definition used across Success criteria, Gates, and Risk register",
+        "Re-label the evidence register and hypothesis status so that no claim reads as partially supported when no input data exists",
+        "Replace the asserted options scores with stated scoring rubrics or remove the 'computed' language"
+      ],
+      "red_team_challenges": [
+        "CFO: The memo says the full plan is 3.44M against a 2.5M ceiling, yet the staged plan releases 350k, 900k, and 1.0M THB tranches totaling 2.25M plus a reserve; how is this consistent with a ceiling that may already include fixed cost, and where is the 3.44M reconciled?",
+        "CFO: If break-even is 2.2 in one table and 3.5 in the gate, which number gates the 350k release, and what happens if the true figure is 2.7 or higher?",
+        "COO: The support model shows 46 tickets per customer during onboarding with no safe capacity computed; how can the memo recommend onboarding any pilot accounts without this?",
+        "Data lead: The smoke test has 0.05 power and beta is infeasible; what statistical basis supports a 3-of-15 gate, and why would a 15-prospect sample detect a 20% conversion at all?",
+        "CEO: The memo says the case is 'Low' confidence yet recommends a 'Medium' confidence proceed path; why should the board fund a pilot whose own author rates the evidence as low confidence?",
+        "Legal: The memo treats 'no regulator approval required' as a hypothesis to test, but PDPA and sector rules for AI processing of call recordings may require consent or notification; why is the pilot start date planned before the legal opinion is in hand?"
+      ],
+      "final_verdict": "Not ready for executive review: the break-even figures contradict each other across sections, the budget ceiling treatment is unresolved, and the recommended gates rest on placeholder price, untested accuracy, and an underpowered conversion test, so this needs a reconciled model and validated inputs before it reaches an executive.",
+      "most_important_fix": ""
+    },
+    "Customer Segmentation for Car Insurance Renewal": {
+      "overall_score": 3,
+      "strengths": [
+        "Correctly identifies that the full program's stated cost (about 2,100,000 THB, one-off 600,000 + fixed 1,200,000 + marketing 300,000) exceeds the 1,500,000 THB ceiling by 600,000 THB and makes that a decision item rather than hiding it.",
+        "Transparently labels assumptions as unvalidated (60% gross margin, 1,250 THB baseline premium, 30% leakage share, 5-10% discount tier) and states the overall confidence as Low, which is appropriate given no uploaded data.",
+        "Flags a real definitional conflict: revenue basis labelled new_customer while the objective is renewal retention, and requires finance to resolve it before funding.",
+        "Power analysis is concrete and traceable: smoke test needs 746 per arm at 80% power, beta test is underpowered at about 12.6% power against 3,551 required per arm, and the report correctly says the beta cannot gate scale-up.",
+        "Hypothesis tree is well structured with explicit evidence needs and decision links, and the hypothesis support table honestly marks most items Inconclusive rather than overstating."
+      ],
+      "weaknesses": [
+        "The executive summary states the pilot is a 'capped, randomised' test with 746 per arm, but the Options table scores the staged pilot 4.30 with evidence quality 5 and cash at risk 5, despite the report elsewhere calling evidence Inconclusive and power unknown. The scores are presented as 'computed from criterion scores' yet the criterion inputs are not shown, so the 4.30 vs 2.05 gap reads as more precise than it is.",
+        "Financial logic is internally inconsistent: the recommendation section says break-even is 'about 230 policies held for 12 months' using 1,250 THB and 60% margin, yet the Break-even logic section says break-even is 'an unresolved number' and payback is 'not computed'. Both cannot be presented to executives as the same analysis; the 230 figure is not traceable to any displayed table.",
+        "The recommendation claims the 2.1M cost total 'is consistent across tables and can be trusted', while the same report says price is unset and the scenario summary has no numbers (Low/Base/High all say 'Price is not yet set'). A cost total without any revenue side cannot support a trust statement.",
+        "Recommends a 400,000 THB tranche (27% of ceiling) but no build-up is given for how that 400,000 THB is split across data preparation, the holdout test, and any operational cost; the tranche amount appears arbitrary.",
+        "Expected impact line ('discount spend on low-propensity segments falls at least 20%, with renewal loss held under 1 percentage point') is stated as an outcome in the executive summary but is only a hypothesis to be tested; the 20% and 1-point thresholds are not derived from data.",
+        "The 60,000 base is described as renewing within 90 days, while offers are planned at 5,000 per month over 12 months; the report flags this conflict but still sizes the 746-per-arm test as if the full cohort is available inside one renewal window, which is internally inconsistent.",
+        "Phrase 'Interventions must remain fair and compliant under Thai regulation' appears without citing any specific regulation, rule, or compliance standard; compliance is treated as a generic gate with zero-exception thresholds that have no basis in the report."
+      ],
+      "critical_gaps": [
+        "No price per customer is set, so revenue, payback, cumulative cash and break-even cannot be computed; the core economic case is therefore not established, yet a funding recommendation is made.",
+        "No renewal baseline, lapse history, discount spend by propensity band, claim history or loss ratio by segment has been provided, so every segmentation and leakage hypothesis is untested.",
+        "The 746-per-arm sample size assumes a specific baseline renewal rate and effect size that are not stated in the report; without the baseline the sample size cannot be verified.",
+        "Segment counts within the 90-day window are unknown, so the claim that the pilot can run one renewal cycle with enough priority-segment customers is unverified.",
+        "Agent capacity, ticket load and playbook adherence (80% target) are not computed, and the support capacity model has no safe capacity figure."
+      ],
+      "recommended_improvements": [
+        "Set a price per customer per month from policy admin data and recompute break-even customers, payback and cumulative cash in a three-scenario table with real numbers rather than 'not yet set'.",
+        "Show the criterion-level inputs behind the weighted option scores, or remove the decimal precision (4.30, 2.05) and present the ranking qualitatively.",
+        "Show the arithmetic for the 230-policy break-even and the 1,800 incremental renewal figure in a traceable table, and reconcile them with the 'not computed' statement in the break-even section.",
+        "Build the 400,000 THB tranche from line items (data preparation, holdout operations, agent time, compliance review) and state what it buys in terms of decision evidence.",
+        "Remove 'can be trusted' language on the 2.1M total and instead state it as management-provided cost not reconciled to revenue.",
+        "Replace the 20% and 1-point guardrail thresholds with thresholds derived from baseline discount spend and margin once data are available, or label them explicitly as placeholders.",
+        "Cite the specific Thai regulatory rules and internal fairness policy that govern discount tiers, or state that compliance review is pending and identify the owner."
+      ],
+      "red_team_challenges": [
+        "CFO: You recommend funding a 400,000 THB tranche for a program whose break-even you cannot compute because price is unset. What is the expected payback on that tranche, and what happens if the true premium is half of 1,250 THB?",
+        "COO: The 4.30 vs 2.05 option scores are presented as computed, but the inputs are judgement scores. Which criterion moves the ranking if cash-at-risk weight changes by 5 points?",
+        "Data lead: You say 746 per arm detects a 3-point uplift. What baseline renewal rate did you assume, and does the 90-day window actually contain 1,492 customers in the priority segment you plan to test?",
+        "CFO: The executive summary says the program is 600,000 THB over ceiling. Your recommended pilot still needs the 1,200,000 fixed cost to be cut. Who approves the cut and what is the revised fixed cost?",
+        "Head of Motor: 60,000 policies renewing in 90 days versus 5,000 offers per month over 12 months: which is it? If it is the latter, the 746-per-arm test runs across the year and your gate timing is wrong.",
+        "Compliance lead: You say zero compliance exceptions is a gate. What rule set defines an exception, and who has reviewed the discount tiers you propose under Thai regulation?"
+      ],
+      "final_verdict": "Conditionally ready: the staging logic and the decision to test before scaling are sound, but the report lacks a price, a baseline and a reconciled cost-to-revenue case, so it is not yet ready for executive approval of any funding amount.",
+      "most_important_fix": ""
+    },
+    "Data Analytics Service for SMEs": {
+      "overall_score": 2,
+      "strengths": [
+        "Identifies the central financial conflict clearly: modelled 18-month spend of about 6.5M THB against a 4.0M THB ceiling, with the 2.5M overrun stated explicitly rather than buried.",
+        "Honestly labels nearly all inputs as assumption-led with no uploaded data, and withdraws earlier figures (month-3 payback, 13M cumulative cash) as unreconciled rather than defending them.",
+        "Hypotheses are specific and testable, with explicit stop thresholds (conversion below 4% on 100 qualified leads, 10 paying customers by month 6) and gate structure tied to spend release.",
+        "Issue tree is reasonably MECE, separating market, offer and price, economics, delivery, and competition/compliance, with pricing and cost kept in distinct branches."
+      ],
+      "weaknesses": [
+        "Internal financial contradictions undermine the recommendation: break-even is cited as about 23 customers in the brief and about 32 in the model, and the 'Financial implications' section says fitting 4.0M needs fixed cost near 111,000 THB/month, contradicting the earlier 150,000-160,000 THB estimate that remains in the hypothesis and insight sections.",
+        "Tranche sizing is inconsistent across the report: the executive summary recommends Tranche 1 at 1.0M THB, the insight and hypothesis sections say about 2.0M THB, and the decision roadmap releases 250,000 THB at Gate 0, 750,000 at Gate 1, and 1.0M at Gate 2 while the 2.0M tranche is described as withdrawn.",
+        "Gate 1 requires 'five signed pilots at 15,000 THB' and conversion at 8% on 100 qualified leads, yet the report elsewhere says 100 leads are not enough for a reliable estimate and the pilot is underpowered at 0.54 power; the gates are therefore set on evidence the report itself says cannot be read.",
+        "The base-case steady-state support capacity (107 customers) is cited as a constraint, but the scenario table shows month-18 base volume of 76 and high case of 124, so the high case already exceeds safe capacity and no reconciliation is offered.",
+        "Scenario table shows operating profit of 13.2M THB in the base case over 18 months, which conflicts with a 6.5M total cost and a 1.1M month-18 revenue run rate; the report withdraws the cumulative cash figure but still displays these numbers.",
+        "Hallucination risk is high: figures such as 0.54 and 0.06 power, 107.3 capacity, 152% utilisation, and 1,496 offers per arm are presented as computed results from a 'deterministic financial engine' that is not shown, with no inputs to trace them.",
+        "Price assumptions are inconsistent: the 12,000 THB Lite tier conflicts with the 6,000-9,000 THB placeholder, and the 25% delivery allowance is set at 3,750 THB without onboarding labour costed in the break-even formula.",
+        "The recommendation to fund a 1.0M THB Tranche 1 is not costed: the report says its allocation is 'open pending the cost plan', so the executive would be approving an unspecified amount."
+      ],
+      "critical_gaps": [
+        "No bottom-up cost plan exists, and it is unclear whether the 250,000 THB monthly fixed cost includes the core team; the entire recommendation depends on this.",
+        "No firm list or reachable-count evidence; the 2,000-customer pool and 150-firm threshold are both unverified and break-even depends on them.",
+        "Break-even and payback are not reconciled (23 vs 32 customers, month-3 payback versus a six-month ramp), so the economics cannot be used for a decision.",
+        "No validated willingness to pay, churn, delivery hours, or CAC; the 75% gross margin excludes onboarding labour and the report acknowledges this.",
+        "No competitor or PDPA evidence; both are listed as hypotheses with no completed audit or cost estimate, yet they could reverse the case.",
+        "The report has no do-nothing financial comparison beyond a weighted score, and the option scores (for example, cash at risk scored 5 for the gated pilot) are asserted rather than derived from stated criteria."
+      ],
+      "recommended_improvements": [
+        "Reconcile every financial figure to one cost model and one break-even definition, and show the calculation inline so each number traces to a stated input.",
+        "State a single Tranche 1 amount with a line-item budget (research, compliance, MVP build, team months) that sums to the amount requested.",
+        "Fix the gate sequence so that tranche amounts, cumulative caps, and pass criteria are identical across the executive summary, insight section, and decision roadmap.",
+        "Remove or clearly label as illustrative any power, capacity, and utilisation figures until the engine inputs and formulas are shown.",
+        "Replace the 100-lead conversion gate with a decision rule that accounts for statistical uncertainty, or accept that Gate 1 is directional and say so.",
+        "Add a single sensitivity table on the realistic cost base including onboarding labour, and show the break-even customer count under that base.",
+        "Cut restated boilerplate (the repeated Financial implications paragraph appears three times) and lead with the decision and its conditions."
+      ],
+      "red_team_challenges": [
+        "CFO: The report says the 18-month plan cannot fit 4.0M THB, yet recommends a 1.0M tranche for an unspecified allocation. What exactly are we buying for 1.0M, and what is the total commitment if Gate 1 passes?",
+        "CFO: Break-even is 23 customers in one place and 32 in another, and month-3 payback is shown and then withdrawn. Which number goes to the board?",
+        "COO: Support capacity is capped at 107 customers, but the high case reaches 124 and the base case is near 76 by month 18. Who is hired, when, and at what cost, and does the 250,000 THB fixed cost already cover that?",
+        "Data lead: Power is 0.54 against 0.80 required, and the beta test is at 0.06. How can a gate that requires 100 qualified leads and five signed pilots produce a reliable go or no-go?",
+        "CFO: The gross margin of 75% excludes onboarding labour, yet the 3,750 THB delivery threshold is treated as a hard gate. Where is the onboarding cost in the break-even formula?",
+        "CEO: The partner-led option scores 3.40 but is 'not yet costed', and the weighted score for the gated pilot rests on a cash-at-risk score of 5 that is not derived from any cost line. Why should we trust the ranking?",
+        "Strategy lead: The 150-firm threshold is asserted as the go or no-go line, but there is no firm count and no basis for the 150 figure. What happens if the niche has 120 firms but a partner channel could reach more?"
+      ],
+      "final_verdict": "Not ready for executive review: the financial figures are internally inconsistent, the tranche size and gate criteria differ across sections, and the core cost plan and demand evidence that the recommendation depends on do not yet exist.",
+      "most_important_fix": ""
+    },
+    "Delivery-Only Matcha Shop in Bangkok": {
+      "overall_score": 2,
+      "strengths": [
+        "Clear decision question and explicit recommendation (capped 90-day pilot, no full 18-month launch) tied to the 500,000 THB ceiling",
+        "Honest flagging of unvalidated inputs: 3% conversion, 8,000 pool, 150 THB variable cost and 20% churn are labelled as unsourced assumptions",
+        "Identifies the fixed-cost scope ambiguity (60,000 THB/month pilot-only vs full horizon) as the decisive unresolved question",
+        "Hypothesis tree and kill/go thresholds (240 paid reservations by day 90, stop below 160) are concrete and testable",
+        "Option scoring includes a cash-at-risk and reversibility lens rather than only value"
+      ],
+      "weaknesses": [
+        "Internal numeric inconsistency on the core cost figure: the 18-month plan is stated as about 1,080,000 THB fixed cost in one place, about 1,300,000 THB in another, and about 1,330,000 THB in the recommendation",
+        "Pilot cost is stated as about 430,000 THB but the recommendation then sets a 480,000 THB cap and a 50,000 THB reserve, so 430k plus 50k is 480k, while the executive summary says the cap is 'near 430,000'; the cap and reserve logic is muddled",
+        "Break-even reported as about 70 customers from the engine but the report itself says the formula gives about 95 on listed inputs, yet the report still uses 70 in the scenario table and sensitivities",
+        "Month-3 payback claimed alongside -99,000 THB cumulative cash at month 18 is contradictory; the report acknowledges this but still cites payback-related framing",
+        "Scenario table shows price of 1,200 THB per month per customer while hypotheses refer to drink prices around 150 THB; the unit of price is never reconciled, undermining the unit economics",
+        "The 65% gross margin with 35%+ platform/delivery/packaging erosion is asserted as a hypothesis yet the recommendation says contribution must be at least 25%, with no computed contribution figure",
+        "Smoke test power claim (746 per arm, achieved power ~1.0) is presented as adequate but the sample size and effect size inputs are not shown, so the power claim is not auditable",
+        "Weighted option scores are described as 'computed, not estimated' but the criterion scores themselves are judgement inputs and the 3.80 vs 3.05 gap is not sensitive-tested",
+        "Minimum detectable effect listed as 0.03 percentage points is flagged as likely a units error yet not corrected",
+        "Support capacity hypothesis cites a 240-customer kitchen cap that was never computed"
+      ],
+      "critical_gaps": [
+        "No reconciled unit economics: no per-order waterfall exists, so whether contribution is positive at the planned price is unknown, yet it is a stated change-course trigger",
+        "Pilot-only versus full-horizon fixed cost is unconfirmed, and the recommendation depends on it entirely",
+        "Price unit and value (1,200 THB per month vs ~150 THB per drink) are not reconciled",
+        "Source of 8,000 addressable pool and 3% conversion is unknown; the entire demand case rests on them",
+        "Churn and LTV-to-CAC comparison is not computed; CAC claim of 417 THB per paying customer is derived from a 240 target, not measured channel cost",
+        "Kitchen and support capacity are not computed, so the operational feasibility of the 240-customer pilot is unverified",
+        "No competitor, willingness-to-pay or segment data; the single-segment hypothesis cannot be assessed"
+      ],
+      "recommended_improvements": [
+        "Produce one reconciled model: a single fixed-cost schedule, a single 18-month total, and one break-even formula that reproduces its stated output",
+        "Build a per-order waterfall at three price points using actual Grab, LINE MAN and Foodpanda commission schedules and packaging quotes, and report contribution margin as a number",
+        "State the price unit explicitly and align the scenario table, break-even and drink-price hypotheses",
+        "Show the power calculation inputs (baseline rate, effect size, alpha, power) for the 746-per-arm figure",
+        "Obtain written pilot-only fixed-cost confirmation and remove the 480k versus 430k inconsistency with one stated cap",
+        "Run a sensitivity on the option scoring to show whether the pilot still ranks first under alternative weights",
+        "Correct the 0.03 percentage point MDE and the payback claim before any executive circulation"
+      ],
+      "red_team_challenges": [
+        "CFO: Your own report says the 18-month plan is 1.3M THB and the cumulative cash at month 18 is -99k, so why is a pilot with 430k committed and unproven unit economics a better use of cash than doing nothing?",
+        "CFO: You cite 3.05 for doing nothing but give it a cash score of 5; where is the cost of the forgone opportunity captured, and how sensitive is the 3.80 ranking to that single weight?",
+        "COO: Without a computed kitchen or support capacity, how do you know the 240-customer pilot is operable, and what happens on platform ranking drop?",
+        "Data lead: Your smoke test power claim (746 per arm, power ~1.0) depends on inputs you never show; what baseline rate and effect size were used?",
+        "Skeptic: Break-even is 70 in one place and 95 in another; which number would you put in front of the board, and what does that do to the go decision?",
+        "CFO: If pilot fixed cost is not pilot-only, your own rule says change course, but you have no computed contribution per order, so how would you know whether to stop?"
+      ],
+      "final_verdict": "Not ready for executive review: the recommendation may be directionally sensible, but its cost totals, break-even, payback, price unit and contribution margin are internally inconsistent or uncomputed, so it needs a reconciled model before any approval.",
+      "most_important_fix": ""
+    },
+    "Increase Insurance Revenue from Mobile App Funnel": {
+      "overall_score": 2,
+      "strengths": [
+        "Correctly identifies that committed costs (0.8M one-off + 1.8M fixed + 1.2M marketing = 3.8M THB) exceed the 3.0M THB ceiling by 0.8M, and makes that reconciliation a P1 gate.",
+        "Honestly labels the 1.5% conversion, 500,000 base, 1,000 THB price and 55% margin as unmeasured/illustrative rather than presenting them as facts, and marks the Confidence level as Low.",
+        "Gated decision roadmap with explicit release amounts and pass/stop criteria at each gate gives a reversible structure for the spend.",
+        "Analytics plan is thorough: each hypothesis has a named analytical question, data fields, method, expected output and limitations, and the data request list is specific about owners and assumptions if data is missing.",
+        "Flags real methodological defects in the pilot design (price arms assume identical conversion; beta test at 0.73 power) rather than hiding them."
+      ],
+      "weaknesses": [
+        "Executive summary claims a 900,000 THB pilot and a Gate 1 threshold of 1.5% conversion, but the Decision roadmap says Gate 1 stop occurs at conversion below 1.0% while the recommendation reverses to a larger launch only at 1.5% — the thresholds are inconsistent and the 1.0%-1.5% band is undefined.",
+        "Break-even is stated as about 580 customers in one place, 576 in the scenario table, and 580 policy-years computed as 3.8M / 6,600 THB in the recommendation; 6,600 THB is not derived anywhere and the break-even formula uses 1,000 THB x 55% x 12 = 6,600 which ignores churn yet is labelled a floor, which is not logically a floor when churn is ignored.",
+        "Scenario table reports month-12 operating profit of 24M to 51M THB and payback in month 1 on a 3.0M programme; the report then says these outputs are 'withdrawn' but they remain in the scenario section and the observations, which is an executive-readiness and credibility failure.",
+        "Options evaluation scores (4.10, 3.65, 3.00, 1.70) are described as 'computed from the criterion scores, not estimated' but the criterion scores are hand-assigned integers with no stated weighting logic shown; the 'margin 0.45' figure is unexplained.",
+        "The hypothesis status table marks the 2x payback-multiple hypothesis as 'Not Supported' based on break-even of 580 customers far below modelled volume, yet the same report says the model's outputs are implausible; this contradicts itself.",
+        "Recommendation's first tranche is 900,000 THB but the decision roadmap releases 300,000 + 600,000 = 900,000 and Gate 3 releases up to 2.1M, which together sum to 3.0M only if costs reconcile — yet the 3.8M cost base also contains 1.8M of fixed cost over 12 months that would be spent before a 1-quarter pilot ends, a timing mismatch never reconciled.",
+        "Stated monthly churn of 2% and month-based cohort model are described as the lapse driver but break-even 'ignores churn and ramp', so the economics are internally inconsistent with the cohort model that produced the scenarios.",
+        "Repeated text blocks (Financial implication appears in both Financial implications and Expected impact nearly verbatim; Decision question and Recommendation restate across sections) add boilerplate and bloat that undermines executive readiness.",
+        "Quote-flow lift threshold is inconsistent: 15% relative lift at 1,772 offers per arm in the roadmap, but the beta test is described as 1,500 offers with a 3 percentage point effect, and the 'stop below 5 percent' threshold conflicts with the 'Stop: lift below 5 percent' language in the 'disconfirmed' evidence row."
+      ],
+      "critical_gaps": [
+        "No stage-level funnel data, eligibility waterfall, or product-level premium/commission/claims data has been provided, so the recommended pilot size, gate thresholds and 1.5% conversion test rest entirely on unvalidated inputs.",
+        "Monthly fixed cost of 150,000 THB runs for 12 months in the cost base but the programme horizon is one quarter; the report never reconciles whether fixed cost is incurred over the full 12-month horizon or the 3-month tranche, which determines whether 3.0M is even the correct ceiling to test against.",
+        "Engineering person-day capacity and feature-flag availability are assumed (30 to 40 person-days) with no source; the two feature-flagged experiments are asserted to fit within it.",
+        "Insurer partner commission terms, product approval lead times and Thai sales-regulation constraints on disclosure changes are all unknown, yet the roadmap schedules quote-flow changes in weeks 5-8.",
+        "Support capacity is uncomputed, yet the Gate 3 release of up to 2.1M THB is conditioned on 'payback within horizon' without any support-capacity check tied to onboarding volume.",
+        "No validation of the 55% gross margin against insurer terms or claims ratio; the recommendation treats 55% as a fixed input in break-even while the report itself says margin must be rebuilt."
+      ],
+      "recommended_improvements": [
+        "Reconcile one set of gate thresholds: define Gate 1 pass/stop bands explicitly (e.g. pass at >=1.5%, reverse-or-hold between 1.0% and 1.5%, stop below 1.0%) and use the same number everywhere in the summary, roadmap and recommendation.",
+        "Replace the illustrative 1,000 THB price and 55% margin break-even with a cohort model that includes churn, ramp and the one-quarter tranche timing, and show break-even policies for the 900,000 THB pilot specifically, not the full 3.8M programme.",
+        "Remove or quarantine the 24M to 51M THB month-12 operating profit scenarios and the month-1 payback result entirely from the scenario table rather than only labelling them withdrawn.",
+        "Show the options scoring weights and criterion-level rationale so the 4.10 / 3.65 / 3.00 / 1.70 scores are traceable, or drop the precision and present a qualitative ranking.",
+        "Consolidate duplicated sections (Financial implications vs Expected impact financial implication; repeated Decision question and Recommendation text) into one financial section to shorten the memo to executive length.",
+        "Fix the beta test sample: state the required offers per arm once (1,772) and make the quote-flow test, beta test and Gate 2 definition use the same sample size and effect size.",
+        "Add an explicit fixed-cost timing schedule showing which 150,000 THB/month costs fall inside the one-quarter tranche versus later tranches, and reconcile it to the 300k/600k/2.1M release schedule."
+      ],
+      "red_team_challenges": [
+        "CFO: You say break-even is about 580 customers and call it a floor, but the 6,600 THB denominator ignores churn and ramp, so how can it be a floor and why does the scenario table still show payback in month 1?",
+        "CFO: Your recommended 900,000 THB tranche is 30% of the ceiling but 1.8M of fixed cost runs over 12 months; how much of that fixed cost lands in the first quarter and does the 900k actually fund a pilot or just overhead?",
+        "COO: You have not computed support capacity, yet you schedule Gate 3 release of up to 2.1M THB and a 2x onboarding spike; what is the safe monthly ticket capacity at the stated 0.25 tickets per customer and 9-minute handle time?",
+        "Data lead: Your pilot price arms assume identical conversion at 1,000 and 1,200 THB, so what decision will you make from the price test, and why is it still in the smoke-test design?",
+        "CEO: You recommend a pilot because the 1.5% conversion is unverified, yet your Gate 1 stop is below 1.0% and your reverse-to-scale threshold is 1.5%; what happens if the measured rate lands at 1.2%?",
+        "Compliance: The report proposes simplifying quote-page disclosure to lift completion 15% relative, but also says all current disclosure content must be assumed required; which steps are actually removable and who signs off?",
+        "Data lead: The options scores 4.10 and 1.70 are described as computed from criterion scores, but no weights or rationale are shown; how were the integer criterion scores derived?"
+      ],
+      "final_verdict": "Not ready for executive review: the memo contains internally inconsistent gate thresholds, break-even logic and scenario outputs, and rests entirely on unvalidated funnel, eligibility and margin inputs, so it needs a reconciled financial model and measured baseline before it reaches an executive.",
+      "most_important_fix": ""
+    },
+    "SaaS Pro-to-Premium Upsell (Reviewed Case)": {
+      "overall_score": 2,
+      "strengths": [
+        "Clear decision framing: launch, pilot, or reject is stated explicitly with a named 25M THB budget ceiling and an 18-month horizon.",
+        "Explicitly flags that break-even figures conflict (52%, 68%, 508, 1,830, 1,070, 2,394) and calls for reconciliation before gates are set, which is an honest acknowledgement of internal inconsistency.",
+        "Stage gates (Gate 0 to Gate 2) with pass and stop criteria tie scale-up to conversion, churn, tickets and avoidable cost, rather than leaving the decision open-ended.",
+        "Correctly identifies that conversion alone cannot close the gap and that fixed cost attribution is the dominant driver of break-even.",
+        "Assumptions are labelled as unvalidated in the evidence register and limitations, and the confidence level is stated as Low."
+      ],
+      "weaknesses": [
+        "Core financial logic is internally inconsistent: the executive summary says break-even is 2,394 upgraders over 18 months, while the hypothesis and analytics sections use 1,830 (monthly run-rate) and 52%, and the 68% figure is described as 'roughly ten times the 245 planning upgraders' yet the 2,394 figure is 68% of 3,500 — the reader cannot tell which break-even governs the decision.",
+        "The 'Break-even' formula divides total cost over horizon by price x margin x horizon months, but the 2,394 result is inconsistent with the stated 1,830 (1.8M/984) monthly math and with the 500k case yielding both 508 and 1,070 upgraders; these are not reconciled in the body.",
+        "Budget test is contradictory: the Complication says 18-month spend of 42.4M exceeds the 25M ceiling, but the recommendation then says the 42.4M figure 'is not the budget test' and uses Year 1 spend of 31.6M, which itself exceeds 25M; the 25M compliance is never shown to be met for the recommended pilot.",
+        "Pilot sizing is internally incoherent: hypothesis tree says 700-900 total is adequate, the Not Supported row says 1,353 per arm is required, the evidence register cites 1,200 total (600 per arm), and the recommendation says 1,353 per arm. Support cap is 96 buyers per wave in one place and 104 in another, with 2.5 vs 1.0 vs 1.5 tickets per customer used interchangeably.",
+        "The 'Options evaluation' weighted score (3.80 vs 3.65) is presented as 'computed from the criterion scores, not estimated' but the criterion scores are asserted without derivation, and a 0.15 margin is acknowledged as weight-sensitive; the recommendation rests on this near-tie.",
+        "Recommended 2.0M THB tranche is labelled 'placeholder' with no derivation, and the 500k THB per month avoidable-cost threshold is described as a planning hypothesis yet is used as the hard Gate 0 pass condition.",
+        "Pilot 'randomized two-arm' conversion claim of about 95 buyers at 7% from 1,353 offers is arithmetically correct but the stated power for the 3-point difference is inconsistent with the earlier 0.0786 beta power result and the 68% beta assumption, which is flagged but not resolved.",
+        "Several sections are duplicative and boilerplate (the Year 1 financial implication paragraph appears three times; the hypothesis and analytics tables repeat the same statements verbatim; the evidence register repeats the same claims under 'Assumption' and 'Planned analysis'), which hurts executive readiness.",
+        "Gate 1 pass criterion (treatment conversion at or above 7%) conflicts with the earlier statement that break-even requires far higher conversion; passing Gate 1 would still not reach break-even, so the gate does not enforce the economics it claims to protect."
+      ],
+      "critical_gaps": [
+        "No line-item fixed cost ledger exists; the entire 'avoidable cost' recommendation depends on a 1.8M THB base whose composition is unknown, yet the 500k gate is set anyway.",
+        "No validated incremental price, margin, churn, conversion or ticket rate; every economic input is a management planning assumption, and the recommendation nonetheless assigns a 2.0M tranche and gate thresholds to them.",
+        "Cannibalization and downgrade effects on the existing Pro base are unmeasured, yet the pass/fail gate relies on net ARPU versus control without a quantified expected effect.",
+        "No engineering estimate or DPO written view exists, which the report itself calls hard blockers, but the 30-day timeline assumes both can be delivered.",
+        "No reconciled break-even figure; gate thresholds cannot be set until the 52%, 68%, 1,830, 2,394 and 508/1,070 discrepancy is resolved.",
+        "No sensitivity showing how the pilot-or-reject decision flips under plausible ranges of conversion, avoidable cost share and ticket rate."
+      ],
+      "recommended_improvements": [
+        "Collapse all break-even figures into one table with explicit formula, cost base, horizon and resulting upgrader count, and remove the others from the body.",
+        "Resolve the budget test: show a single Year 1 spend table for the recommended pilot (not the full launch) against 25M THB, with each line item sourced.",
+        "Fix pilot sample size to one number with the power calculation shown, and use it consistently across hypotheses, evidence register, recommendation and risk register.",
+        "Replace the 2.0M tranche placeholder with a costed pilot preparation budget derived from engineering and legal estimates.",
+        "Restate Gate 1 so conversion pass threshold is the break-even conversion for the agreed pilot cost base, not 7%.",
+        "Show the options scoring criteria and weight derivation, and run a sensitivity showing the ranking under alternative weights, since the 0.15 margin is within noise.",
+        "Remove duplicated sections (repeated financial implication paragraph, repeated hypothesis and evidence tables) and cut to a single page of decision content."
+      ],
+      "red_team_challenges": [
+        "CFO: If break-even needs 2,394 upgraders against a 3,500 base and the planning case is 245, why is a pilot spending 2.0M THB worth doing rather than an outright reject with a no-cost survey?",
+        "CFO: The report says the 25M Year 1 ceiling is met only after cutting fixed cost to 500k per month, but no ledger supports that cut; what is the cash exposure if the cut is only 30%?",
+        "COO: Your own capacity model says 96 to 104 buyers per wave and 240 tickets, yet you also say 1,353 per arm; how do you run a pilot that requires roughly 2,700 offers with a 96-buyer cap without multiple waves that break the 'single cycle' readout?",
+        "Data lead: The pilot is designed to measure paid reservation at 14 days, but gates reference billing cycles and churn over three cycles; how is the primary metric linked to the 18-month economics?",
+        "CFO: Gate 1 passes at 7% conversion, which the report itself says is far below break-even; you would release pilot tranche 2 on a result that still fails the economics. Why is that a gate rather than a sunk-cost trap?",
+        "Data lead: The 3% Pro churn baseline and 7% conversion are both management assumptions; with no Premium cohort, how can any churn gate be enforced at Gate 2?",
+        "CEO: The options score puts pilot at 3.80 and reject at 3.65, a 0.15 gap the report admits is weight-sensitive; why should we spend engineering and legal time on a near-tie?"
+      ],
+      "final_verdict": "Not ready for executive review: the report's break-even, budget and pilot-sizing figures contradict each other across sections, the recommended gates rest on unvalidated inputs, and the pilot-versus-reject call is a near-tie presented with false precision.",
+      "most_important_fix": ""
+    }
+  }
+}

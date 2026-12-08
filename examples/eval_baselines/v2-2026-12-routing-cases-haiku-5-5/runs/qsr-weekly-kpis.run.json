@@ -1,0 +1,208 @@
+{
+  "name": "QSR weekly KPIs",
+  "report": {
+    "action_plan": {
+      "next_30_days": [],
+      "next_60_days": [],
+      "next_90_days": [],
+      "priority_actions": []
+    },
+    "advisor_answer": {
+      "answer": "A quick-service restaurant chain should review a small set of weekly KPIs that cover the four drivers of store profit: sales volume (transactions and average ticket), speed and accuracy of service (drive-thru or order time and order accuracy), labour and food cost control (labour % of sales and food/waste %), and customer return (repeat rate or guest satisfaction). These matter because they move quickly, a store manager can act on them within the week, and together they explain most of the change in four-wall profit. Without specific data on the chain's format, markets, or margin structure, this is the most likely fit for a typical QSR operator, not a verified answer.",
+      "assumptions": [
+        "The chain is a company-operated or franchised QSR network with multiple stores, each with a store manager who can act on weekly results.",
+        "No internal data, targets, store count, geography, or margin structure was supplied, so the KPI list is generic and must be tailored.",
+        "Typical QSR cost ranges (for example labour often in the order of a quarter to a third of sales, and food/paper costs often in the order of a quarter to a third of sales) are general industry patterns from public sources and must be checked against the chain's own financials and current benchmarks.",
+        "The most relevant review cadence is weekly at store and regional level, with a monthly view for trend and investment decisions."
+      ],
+      "caveats": [
+        "If the chain is heavily delivery- or aggregator-led, channel mix, commission costs and delivery-app ratings matter more and should be added to the core set.",
+        "If the chain is in an early growth or new-market phase, new-store ramp metrics (sales versus opening curve, payback tracking) may outweigh margin KPIs in the weekly review.",
+        "A KPI list does not fix a problem by itself. Without clear ownership, thresholds and a response playbook, weekly reviews become reporting rather than management.",
+        "Weekly KPIs are noisy for small stores and holidays. Use rolling four-week averages or same-week-last-year comparisons to avoid overreacting to one-off events."
+      ],
+      "deeper_analysis_reason": "The right KPI set depends on the chain's format (dine-in, drive-thru, delivery mix), margin structure, store count and what data systems exist. A structured analysis would map the store P&L to drivers, test which KPIs actually predict profit variance using the chain's own historical store data, and define thresholds and owners.",
+      "deeper_analysis_recommended": true,
+      "key_points": [
+        "Decompose store profit arithmetically: sales (transactions x average ticket) minus food cost, labour cost and occupancy/other costs. Each weekly KPI should map to one of these levers so a miss points to a specific action, not just a bad number.",
+        "Track sales as transactions and average ticket separately, because a rise in ticket driven by price can hide a fall in traffic, which usually signals future decline.",
+        "Track service speed and order accuracy (for example drive-thru time and order error rate) because they are leading indicators of guest satisfaction and repeat visits, and they can be fixed at store level within days.",
+        "Track labour % of sales and food/waste % weekly, adjusted for sales volume, so that cost pressure is visible before it shows up in monthly P&L. Compare against the store's own targets and last-year same week, not only against the chain average.",
+        "Limit the core review to roughly 8 to 12 KPIs, each with a target, a threshold that triggers action, and a named owner. Add deeper diagnostics (menu mix, daypart, channel split, delivery share) only when a core KPI breaches."
+      ],
+      "recommended_next_step": "List the chain's current P&L line items and the KPIs already reported, then select 8 to 12 weekly KPIs that each map to a profit driver, with a target, an action threshold and a named owner, and test the set with two or three store managers before rolling it out."
+    },
+    "analysis_plan": null,
+    "analytics_plan": null,
+    "assumption_register": [],
+    "business_input": {
+      "budget": "Not specified",
+      "constraints": "Not specified",
+      "economics": null,
+      "expected_output": "Not specified",
+      "geography": "Not specified",
+      "problem": "Which KPIs should a quick-service restaurant chain review every week, and why those?",
+      "target_customers": "Not specified"
+    },
+    "capacity_model": null,
+    "consulting_work_automated": [
+      "Problem framing and decision-question sharpening",
+      "Issue tree and hypothesis tree generation",
+      "Analytics plan and data request drafting",
+      "Assumption-led KPI, driver, scenario, and sensitivity structure",
+      "Strategic option comparison and recommendation drafting",
+      "Executive memo, slide storyline, and partner-style critique"
+    ],
+    "conversation_reply": null,
+    "critic": null,
+    "data_analysis_results": [],
+    "data_gaps": [],
+    "data_insight": null,
+    "data_profile": null,
+    "data_request_list": [],
+    "decision_roadmap": [
+      "Align on the decision question, success criteria, and non-negotiable constraints.",
+      "Validate the highest-risk assumptions with the requested data and targeted analysis.",
+      "Compare strategic options using expected impact, investment, risk, and confidence.",
+      "Make a stage-gate decision: proceed, pilot, defer, or stop."
+    ],
+    "deck_outline": null,
+    "evidence_register": [],
+    "execution_plan": {
+      "decision": {
+        "archetype": "other",
+        "capabilities": [],
+        "clarification": {
+          "questions": []
+        },
+        "complexity": "low",
+        "confidence": "medium",
+        "expected_output": "direct_answer",
+        "intent": "general_question",
+        "is_diagnostic": false,
+        "needs_economics": false,
+        "rationale": "This asks for business knowledge about which weekly KPIs suit a quick-service restaurant chain and why, with no company-specific data or decision to analyze, so a direct answer from existing business knowledge fits.",
+        "wants_slides": false
+      },
+      "layers": [
+        [
+          "advisor"
+        ]
+      ],
+      "mode": "single",
+      "notes": [],
+      "source": "router",
+      "steps": [
+        "advisor"
+      ]
+    },
+    "executive_memo": null,
+    "expected_impact": [
+      "Expected impact is assumption-led until operating, customer, and financial data are uploaded."
+    ],
+    "experiment_design": null,
+    "financial_assumptions": null,
+    "financial_model": null,
+    "human_judgment_needed": [
+      "Validate market, customer, operational, and financial facts with real data.",
+      "Challenge assumptions, confidence levels, and risks before committing resources.",
+      "Apply executive judgment on timing, organizational appetite, politics, and tradeoffs.",
+      "Approve the final recommendation and accountability for execution."
+    ],
+    "hypotheses": null,
+    "insight_synthesis": null,
+    "intermediate_results": [
+      {
+        "content": "```json\n{\"answer\":\"A quick-service restaurant chain should review a small set of weekly KPIs that cover the four drivers of store profit: sales volume (transactions and average ticket), speed and accuracy of service (drive-thru or order time and order accuracy), labour and food cost control (labour % of sales and food/waste %), and customer return (repeat rate or guest satisfaction). These matter because they move quickly, a store manager can act on them within the week, and together they explain most of the change in four-wall profit. Without specific data on the chain's format, markets, or margin structure, this is the most likely fit for a typical QSR operator, not a verified answer.\",\"key_points\":[\"Decompose store profit arithmetically: sales (transactions x average ticket) minus food cost, labour cost and occupancy/other costs. Each weekly KPI should map to one of these levers so a miss points to a specific action, not just a bad number.\",\"Track sales as transactions and average ticket separately, because a rise in ticket driven by price can hide a fall in traffic, which usually signals future decline.\",\"Track service speed and order accuracy (for example drive-thru time and order error rate) because they are leading indicators of guest satisfaction and repeat visits, and they can be fixed at store level within days.\",\"Track labour % of sales and food/waste % weekly, adjusted for sales volume, so that cost pressure is visible before it shows up in monthly P&L. Compare against the store's own targets and last-year same week, not only against the chain average.\",\"Limit the core review to roughly 8 to 12 KPIs, each with a target, a threshold that triggers action, and a named owner. Add deeper diagnostics (menu mix, daypart, channel split, delivery share) only when a core KPI breaches.\"],\"assumptions\":[\"The chain is a company-operated or franchised QSR network with multiple stores, each with a store manager who can act on weekly results.\",\"No internal data, targets, store count, geography, or margin structure was supplied, so the KPI list is generic and must be tailored.\",\"Typical QSR cost ranges (for example labour often in the order of a quarter to a third of sales, and food/paper costs often in the order of a quarter to a third of sales) are general industry patterns from public sources and must be checked against the chain's own financials and current benchmarks.\",\"The most relevant review cadence is weekly at store and regional level, with a monthly view for trend and investment decisions.\"],\"caveats\":[\"If the chain is heavily delivery- or aggregator-led, channel mix, commission costs and delivery-app ratings matter more and should be added to the core set.\",\"If the chain is in an early growth or new-market phase, new-store ramp metrics (sales versus opening curve, payback tracking) may outweigh margin KPIs in the weekly review.\",\"A KPI list does not fix a problem by itself. Without clear ownership, thresholds and a response playbook, weekly reviews become reporting rather than management.\",\"Weekly KPIs are noisy for small stores and holidays. Use rolling four-week averages or same-week-last-year comparisons to avoid overreacting to one-off events.\"],\"recommended_next_step\":\"List the chain's current P&L line items and the KPIs already reported, then select 8 to 12 weekly KPIs that each map to a profit driver, with a target, an action threshold and a named owner, and test the set with two or three store managers before rolling it out.\",\"deeper_analysis_recommended\":true,\"deeper_analysis_reason\":\"The right KPI set depends on the chain's format (dine-in, drive-thru, delivery mix), margin structure, store count and what data systems exist. A structured analysis would map the store P&L to drivers, test which KPIs actually predict profit variance using the chain's own historical store data, and define thresholds and owners.\"}\n```",
+        "data": {
+          "answer": "A quick-service restaurant chain should review a small set of weekly KPIs that cover the four drivers of store profit: sales volume (transactions and average ticket), speed and accuracy of service (drive-thru or order time and order accuracy), labour and food cost control (labour % of sales and food/waste %), and customer return (repeat rate or guest satisfaction). These matter because they move quickly, a store manager can act on them within the week, and together they explain most of the change in four-wall profit. Without specific data on the chain's format, markets, or margin structure, this is the most likely fit for a typical QSR operator, not a verified answer.",
+          "assumptions": [
+            "The chain is a company-operated or franchised QSR network with multiple stores, each with a store manager who can act on weekly results.",
+            "No internal data, targets, store count, geography, or margin structure was supplied, so the KPI list is generic and must be tailored.",
+            "Typical QSR cost ranges (for example labour often in the order of a quarter to a third of sales, and food/paper costs often in the order of a quarter to a third of sales) are general industry patterns from public sources and must be checked against the chain's own financials and current benchmarks.",
+            "The most relevant review cadence is weekly at store and regional level, with a monthly view for trend and investment decisions."
+          ],
+          "caveats": [
+            "If the chain is heavily delivery- or aggregator-led, channel mix, commission costs and delivery-app ratings matter more and should be added to the core set.",
+            "If the chain is in an early growth or new-market phase, new-store ramp metrics (sales versus opening curve, payback tracking) may outweigh margin KPIs in the weekly review.",
+            "A KPI list does not fix a problem by itself. Without clear ownership, thresholds and a response playbook, weekly reviews become reporting rather than management.",
+            "Weekly KPIs are noisy for small stores and holidays. Use rolling four-week averages or same-week-last-year comparisons to avoid overreacting to one-off events."
+          ],
+          "deeper_analysis_reason": "The right KPI set depends on the chain's format (dine-in, drive-thru, delivery mix), margin structure, store count and what data systems exist. A structured analysis would map the store P&L to drivers, test which KPIs actually predict profit variance using the chain's own historical store data, and define thresholds and owners.",
+          "deeper_analysis_recommended": true,
+          "key_points": [
+            "Decompose store profit arithmetically: sales (transactions x average ticket) minus food cost, labour cost and occupancy/other costs. Each weekly KPI should map to one of these levers so a miss points to a specific action, not just a bad number.",
+            "Track sales as transactions and average ticket separately, because a rise in ticket driven by price can hide a fall in traffic, which usually signals future decline.",
+            "Track service speed and order accuracy (for example drive-thru time and order error rate) because they are leading indicators of guest satisfaction and repeat visits, and they can be fixed at store level within days.",
+            "Track labour % of sales and food/waste % weekly, adjusted for sales volume, so that cost pressure is visible before it shows up in monthly P&L. Compare against the store's own targets and last-year same week, not only against the chain average.",
+            "Limit the core review to roughly 8 to 12 KPIs, each with a target, a threshold that triggers action, and a named owner. Add deeper diagnostics (menu mix, daypart, channel split, delivery share) only when a core KPI breaches."
+          ],
+          "recommended_next_step": "List the chain's current P&L line items and the KPIs already reported, then select 8 to 12 weekly KPIs that each map to a profit driver, with a target, an action threshold and a named owner, and test the set with two or three store managers before rolling it out."
+        },
+        "key": "advisor",
+        "title": "Direct Answer"
+      }
+    ],
+    "issue_tree": null,
+    "key_business_objective": "Clarify the decision and identify the highest-value path forward.",
+    "kpi_driver_tree": [],
+    "market_customer_competitor_considerations": [
+      "Market / geography: Not specified",
+      "Customer segment: Not specified"
+    ],
+    "memo_before_revision": null,
+    "options_evaluation": null,
+    "problem_framing": null,
+    "root_cause": null,
+    "situation_context": [
+      "Business problem: Which KPIs should a quick-service restaurant chain review every week, and why those?",
+      "Geography: Not specified",
+      "Target customers: Not specified",
+      "Budget: Not specified",
+      "Constraints: Not specified"
+    ],
+    "stakeholder_lens": {
+      "CEO": [
+        "Strategic fit, growth upside, competitive timing, and decision clarity."
+      ],
+      "CFO": [
+        "Investment required, downside exposure, payback logic, and assumption sensitivity."
+      ],
+      "COO": [
+        "Operational feasibility, execution capacity, process change, and near-term risks."
+      ],
+      "Data Team": [
+        "Data availability, metric definitions, instrumentation gaps, and validation plan."
+      ]
+    },
+    "strategic_options": [],
+    "unsupported_figures": {},
+    "usage": {
+      "steps": [
+        {
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cost_usd": 0.000619,
+          "input_tokens": 3793,
+          "latency_seconds": 3.538,
+          "model": "claude-haiku-5-5",
+          "output_tokens": 480,
+          "step_key": "router",
+          "step_title": "Request Routing"
+        },
+        {
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cost_usd": 0.000945,
+          "input_tokens": 3312,
+          "latency_seconds": 7.854,
+          "model": "claude-haiku-5-5",
+          "output_tokens": 1227,
+          "step_key": "advisor",
+          "step_title": "Direct Answer"
+        }
+      ]
+    },
+    "web_research": null
+  }
+}

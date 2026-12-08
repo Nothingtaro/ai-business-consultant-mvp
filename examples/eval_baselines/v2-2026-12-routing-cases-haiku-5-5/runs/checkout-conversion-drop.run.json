@@ -1,0 +1,2077 @@
+{
+  "name": "Checkout conversion drop",
+  "report": {
+    "action_plan": {
+      "next_30_days": [
+        "Reconcile analytics checkout-complete counts with backend and finance order counts for both quarters.",
+        "Overlay the release, fee, minimum-order, promo and payment change log on daily checkout conversion.",
+        "Run shift-share decomposition of conversion by channel and campaign for both quarters.",
+        "Agree payback threshold, budget ceiling and stage gate with the decision owner."
+      ],
+      "next_60_days": [
+        "Complete stage-by-stage funnel and platform, app version and new-versus-returning decomposition.",
+        "Launch a weekly dashboard for payment, promo, address error and latency rates against pre-drop baseline.",
+        "Test one fix on a holdout segment, scoped to the driver the diagnostic locates.",
+        "Compare against prior-year same-quarter conversion to test seasonality."
+      ],
+      "next_90_days": [
+        "Scale the validated fix to all traffic if checkout conversion reaches at least 3.9%.",
+        "Decide whether to resume or reallocate acquisition spend against conversion-quality thresholds.",
+        "Add checkout conversion and order reconciliation to the growth review KPIs.",
+        "Decide whether a broader checkout redesign is needed; default is no unless the data supports it."
+      ],
+      "priority_actions": [
+        {
+          "action": "Reconcile analytics checkout-complete counts with backend and finance order counts for both quarters.",
+          "addresses": "Measurement artifact: the 4.1% and 3.2% figures may not be like-for-like.",
+          "effort": "low",
+          "impact": "high",
+          "owner": "Data Team lead",
+          "priority": "P1",
+          "success_metric": "If the analytics-to-finance gap explains under 0.5 points of the 0.9-point drop, proceed; otherwise reset the baseline first.",
+          "timing": "Days 1-3"
+        },
+        {
+          "action": "Overlay the release, fee, minimum-order, promo and payment change log on daily checkout conversion to find a break date.",
+          "addresses": "Dated checkout change hypothesis, the fastest fix if confirmed.",
+          "effort": "low",
+          "impact": "high",
+          "owner": "Product lead with Engineering",
+          "priority": "P1",
+          "success_metric": "A conversion break of more than 0.5 points within 3 days of a logged change confirms the dated-change driver.",
+          "timing": "Days 1-5"
+        },
+        {
+          "action": "Run shift-share decomposition of conversion by channel and campaign for both quarters.",
+          "addresses": "Acquisition mix shift toward lower-intent traffic, the leading root cause.",
+          "effort": "medium",
+          "impact": "high",
+          "owner": "Head of Growth",
+          "priority": "P1",
+          "success_metric": "If mix explains at least 60% of the 0.9-point drop, keep the low-intent hold; below 40% releases it.",
+          "timing": "Week 1"
+        },
+        {
+          "action": "Locate the checkout step and segment with the largest drop across cart, address, payment, place-order, platform and app version.",
+          "addresses": "Checkout location and segment concentration, which determine where engineering effort goes.",
+          "effort": "medium",
+          "impact": "high",
+          "owner": "Growth analytics",
+          "priority": "P2",
+          "success_metric": "One stage or segment explains at least 70% of the decline; this is the gate for choosing the first fix.",
+          "timing": "Weeks 1-2"
+        },
+        {
+          "action": "Set a weekly error-rate dashboard for payment declines, promo and address errors, and latency against pre-drop baseline.",
+          "addresses": "Technical failure driver, which can look like customer abandonment.",
+          "effort": "low",
+          "impact": "medium",
+          "owner": "Engineering lead",
+          "priority": "P2",
+          "success_metric": "Error and failure rates within 10 percent of pre-drop baseline; a breach triggers same-day review.",
+          "timing": "Week 2 onward"
+        },
+        {
+          "action": "Agree payback threshold, budget ceiling and stage gate before any spend release.",
+          "addresses": "Missing economics, which block any pause, hold or continue decision.",
+          "effort": "low",
+          "impact": "medium",
+          "owner": "CFO with Head of Growth",
+          "priority": "P2",
+          "success_metric": "Signed payback threshold and budget ceiling; no spend released without both.",
+          "timing": "Day 5"
+        }
+      ]
+    },
+    "advisor_answer": null,
+    "analysis_plan": null,
+    "analytics_plan": null,
+    "assumption_register": [
+      {
+        "assumption": "Checkout conversion fell mainly because acquisition shifted toward lower-intent traffic, so the within-channel checkout rate is roughly flat and mix explains at least 60% of the 0.9-point drop.",
+        "importance": "If true, the problem is acquisition quality and the right first move is to hold or re-target spend, not to rebuild checkout.",
+        "source": "Key hypotheses",
+        "status": "Assumption - no uploaded data provided.",
+        "validation_needed": "Shift-share decomposition of conversion by channel and campaign for both quarters, with session share and within-channel conversion for each."
+      },
+      {
+        "assumption": "A discrete checkout change (delivery, service or small-order fee, minimum order, promo rule, or release) went live in the quarter and produced a visible step drop in daily conversion on a specific date.",
+        "importance": "A dated step change is the most actionable and fastest-to-fix cause, and it can be rolled back quickly.",
+        "source": "Key hypotheses",
+        "status": "Assumption - no uploaded data provided.",
+        "validation_needed": "Release, pricing and promo change log for the quarter, overlaid on a daily checkout conversion series with the break date identified."
+      },
+      {
+        "assumption": "The largest stage-to-stage drop sits at the payment or place-order step rather than at cart review or address entry.",
+        "importance": "Locating the step narrows engineering and product effort to one area and separates friction from intent problems.",
+        "source": "Key hypotheses",
+        "status": "Assumption - no uploaded data provided.",
+        "validation_needed": "Stage-by-stage funnel (cart, address, payment, review, place order) for both quarters with step-level conversion."
+      },
+      {
+        "assumption": "Part of the reported drop is a measurement or definition artifact, so true conversion has fallen by less than 0.9 points (under 0.5 points).",
+        "importance": "If the baseline is not comparable, every spend and product decision built on it is misdirected.",
+        "source": "Key hypotheses",
+        "status": "Assumption - no uploaded data provided.",
+        "validation_needed": "Reconciliation of analytics checkout-complete counts with backend or finance order counts for both quarters, plus a log of SDK, event schema and dashboard definition changes."
+      },
+      {
+        "assumption": "Payment failure, promo or address validation errors, or checkout latency rose versus the pre-drop baseline, and that rise accounts for at least half of the lost completions.",
+        "importance": "Technical failures look like customer abandonment and are often fixable within days, with a clear error-rate target.",
+        "source": "Key hypotheses",
+        "status": "Assumption - no uploaded data provided.",
+        "validation_needed": "Weekly payment decline, 3DS and provider timeout rates; promo and address error rates; checkout latency by platform and provider, versus baseline."
+      },
+      {
+        "assumption": "The drop is concentrated in one platform, app version or device cohort (for example one Android release), and that segment explains at least 70% of the decline.",
+        "importance": "Blended averages can hide a single broken segment; fixing that segment would recover most of the loss at low cost.",
+        "source": "Key hypotheses",
+        "status": "Assumption - no uploaded data provided.",
+        "validation_needed": "Conversion by platform, app version, device, web vs app, and new vs returning users for both quarters."
+      },
+      {
+        "assumption": "New customers convert at checkout materially below returning customers, and the growth in new-customer share explains most of the blended decline.",
+        "importance": "It links the acquisition decision to a checkout outcome and tells the team whether to change acquisition or onboarding.",
+        "source": "Key hypotheses",
+        "status": "Assumption - no uploaded data provided.",
+        "validation_needed": "Checkout conversion by new vs returning user and their share of sessions for both quarters."
+      },
+      {
+        "assumption": "Seasonality or competitor promotions explain less than 20% of the decline, because the same quarter last year showed no comparable drop.",
+        "importance": "Without this test, the team may attribute an internal problem to external conditions and delay action.",
+        "source": "Key hypotheses",
+        "status": "Assumption - no uploaded data provided.",
+        "validation_needed": "Same-quarter prior-year conversion trend and a log of competitor pricing and promotion activity in the period."
+      }
+    ],
+    "business_input": {
+      "budget": "Not specified",
+      "constraints": "Not specified",
+      "economics": null,
+      "expected_output": "Not specified",
+      "geography": "Not specified",
+      "problem": "Our food delivery app's checkout conversion dropped from 4.1% to 3.2% over the last quarter while traffic grew 20%. Why might this be happening and what should we do first?",
+      "target_customers": "Not specified"
+    },
+    "capacity_model": null,
+    "consulting_work_automated": [
+      "Problem framing and decision-question sharpening",
+      "Issue tree and hypothesis tree generation",
+      "Analytics plan and data request drafting",
+      "Assumption-led KPI, driver, scenario, and sensitivity structure",
+      "Strategic option comparison and recommendation drafting",
+      "Executive memo, slide storyline, and partner-style critique"
+    ],
+    "conversation_reply": null,
+    "critic": null,
+    "data_analysis_results": [],
+    "data_gaps": [
+      "How conversion is defined (sessions to orders, cart to orders, or app opens to orders) and whether the definition or tracking changed last quarter.",
+      "Which checkout steps show the largest drop, and whether the drop is concentrated on a device, platform, or customer segment.",
+      "Whether channel or campaign mix shifted toward cheaper but lower-intent traffic, and the conversion rate by channel.",
+      "Whether any release, delivery fee, service fee, minimum order, promotion, or payment provider change occurred in the quarter.",
+      "Payment failure, address validation, and promo code error rates, and whether they moved in line with the conversion drop.",
+      "Customer cohort behavior: new versus returning users and their conversion trend.",
+      "Budget ceiling, acquisition payback threshold, engineering capacity, and any timing constraints, none of which were supplied.",
+      "Whether competitor promotions or seasonality explain part of the decline."
+    ],
+    "data_insight": null,
+    "data_profile": null,
+    "data_request_list": [],
+    "decision_roadmap": [
+      "Gate 1, day 3: Released: reconciliation work only. Pass: analytics-to-finance gap explains under 0.5 points of the decline. Stop: gap explains over half the drop; reset the baseline and repair tracking before any spend decision.",
+      "Gate 2, day 14: Released: targeted fix for the located driver, within the agreed tranche. Pass: one driver explains at least 70 percent of the decline. Stop: no driver reaches 70 percent; keep the spend hold and escalate to a broader funnel review.",
+      "Gate 3, week 8: Released: scale of the validated fix to all traffic. Pass: checkout conversion at least 3.9 percent and cost per completed order up no more than 10 percent. Stop: below 3.9 percent after 8 weeks; pause the fix and reassess options.",
+      "Gate 4, day 90: Released: resumed or reallocated acquisition spend. Pass: completed orders grow at least in line with sessions. Stop: orders lag sessions; keep spend held and rebuild the channel plan."
+    ],
+    "deck_outline": null,
+    "evidence_register": [
+      {
+        "claim": "Checkout conversion fell mainly because acquisition shifted toward lower-intent traffic, so the within-channel checkout rate is roughly flat and mix explains at least 60% of the 0.9-point drop.",
+        "data_backed": false,
+        "evidence": "Assumption - no uploaded data provided.",
+        "implication": "Pause or cut low-intent campaigns and shift budget to high-intent channels; defer checkout engineering work.",
+        "source": "Generated from business context and prior workflow outputs.",
+        "strength": "Assumption"
+      },
+      {
+        "claim": "A discrete checkout change (delivery, service or small-order fee, minimum order, promo rule, or release) went live in the quarter and produced a visible step drop in daily conversion on a specific date.",
+        "data_backed": false,
+        "evidence": "Assumption - no uploaded data provided.",
+        "implication": "Roll back or modify the specific change, with a stage gate on conversion recovery within 2 weeks.",
+        "source": "Generated from business context and prior workflow outputs.",
+        "strength": "Assumption"
+      },
+      {
+        "claim": "The largest stage-to-stage drop sits at the payment or place-order step rather than at cart review or address entry.",
+        "data_backed": false,
+        "evidence": "Assumption - no uploaded data provided.",
+        "implication": "Direct the first fix to the payment or confirmation step; deprioritize other steps until the funnel is re-measured.",
+        "source": "Generated from business context and prior workflow outputs.",
+        "strength": "Assumption"
+      },
+      {
+        "claim": "Part of the reported drop is a measurement or definition artifact, so true conversion has fallen by less than 0.9 points (under 0.5 points).",
+        "data_backed": false,
+        "evidence": "Assumption - no uploaded data provided.",
+        "implication": "Reset the baseline before any spend decision is locked; if the artifact is large, stop the checkout fix and repair tracking first.",
+        "source": "Generated from business context and prior workflow outputs.",
+        "strength": "Assumption"
+      },
+      {
+        "claim": "Payment failure, promo or address validation errors, or checkout latency rose versus the pre-drop baseline, and that rise accounts for at least half of the lost completions.",
+        "data_backed": false,
+        "evidence": "Assumption - no uploaded data provided.",
+        "implication": "Prioritize an error-handling or provider fix and set a weekly error-rate target as the stage gate.",
+        "source": "Generated from business context and prior workflow outputs.",
+        "strength": "Assumption"
+      },
+      {
+        "claim": "The drop is concentrated in one platform, app version or device cohort (for example one Android release), and that segment explains at least 70% of the decline.",
+        "data_backed": false,
+        "evidence": "Assumption - no uploaded data provided.",
+        "implication": "Target a hotfix or version rollback to the affected segment rather than a broad checkout redesign.",
+        "source": "Generated from business context and prior workflow outputs.",
+        "strength": "Assumption"
+      },
+      {
+        "claim": "New customers convert at checkout materially below returning customers, and the growth in new-customer share explains most of the blended decline.",
+        "data_backed": false,
+        "evidence": "Assumption - no uploaded data provided.",
+        "implication": "If confirmed, invest in first-order incentives or onboarding for new users; if not, keep acquisition spend and focus on checkout.",
+        "source": "Generated from business context and prior workflow outputs.",
+        "strength": "Assumption"
+      },
+      {
+        "claim": "Seasonality or competitor promotions explain less than 20% of the decline, because the same quarter last year showed no comparable drop.",
+        "data_backed": false,
+        "evidence": "Assumption - no uploaded data provided.",
+        "implication": "If external factors are large, lower the urgency of checkout fixes and focus on monitoring; if small, proceed with internal fixes.",
+        "source": "Generated from business context and prior workflow outputs.",
+        "strength": "Assumption"
+      }
+    ],
+    "execution_plan": {
+      "decision": {
+        "archetype": "growth_funnel",
+        "capabilities": [
+          "root_cause",
+          "issue_tree",
+          "hypotheses"
+        ],
+        "clarification": {
+          "questions": []
+        },
+        "complexity": "medium",
+        "confidence": "high",
+        "expected_output": "recommendation",
+        "intent": "problem_solving",
+        "is_diagnostic": true,
+        "needs_economics": false,
+        "rationale": "This is a single diagnostic question about why checkout conversion fell from 4.1% to 3.2% despite traffic growth, with a request for a first action. It needs structured root-cause analysis and a recommendation, not a full engagement.",
+        "wants_slides": false
+      },
+      "layers": [
+        [
+          "problem_framing"
+        ],
+        [
+          "root_cause"
+        ],
+        [
+          "issue_tree"
+        ],
+        [
+          "hypotheses"
+        ],
+        [
+          "insight_synthesis"
+        ],
+        [
+          "options_evaluation"
+        ],
+        [
+          "executive_memo"
+        ]
+      ],
+      "mode": "selective",
+      "notes": [],
+      "source": "router",
+      "steps": [
+        "problem_framing",
+        "root_cause",
+        "issue_tree",
+        "hypotheses",
+        "insight_synthesis",
+        "options_evaluation",
+        "executive_memo"
+      ]
+    },
+    "executive_memo": {
+      "decision_roadmap": [
+        "Gate 1, day 3: Released: reconciliation work only. Pass: analytics-to-finance gap explains under 0.5 points of the decline. Stop: gap explains over half the drop; reset the baseline and repair tracking before any spend decision.",
+        "Gate 2, day 14: Released: targeted fix for the located driver, within the agreed tranche. Pass: one driver explains at least 70 percent of the decline. Stop: no driver reaches 70 percent; keep the spend hold and escalate to a broader funnel review.",
+        "Gate 3, week 8: Released: scale of the validated fix to all traffic. Pass: checkout conversion at least 3.9 percent and cost per completed order up no more than 10 percent. Stop: below 3.9 percent after 8 weeks; pause the fix and reassess options.",
+        "Gate 4, day 90: Released: resumed or reallocated acquisition spend. Pass: completed orders grow at least in line with sessions. Stop: orders lag sessions; keep spend held and rebuild the channel plan."
+      ],
+      "expected_impact": [
+        "Financial: restoring conversion to 3.9% lifts completions about 22% on current traffic (computed from 3.9 divided by 3.2).",
+        "Customer: removing a located checkout defect reduces friction for users who already intend to order.",
+        "Operational: one reconciled order baseline replaces conflicting analytics and finance counts for future decisions."
+      ],
+      "financial_implications": "No budget ceiling, payback threshold or cost data was supplied, so cost cannot yet be compared with budget. The first tranche is analyst and data-team time only; no media or engineering spend is released. Holding low-intent spend reduces reach for two weeks; its size depends on the unreleased spend plan. Recovering conversion to 3.9% would lift completions about 22% on current traffic. The roughly 6% order decline is computed from management percentages, not verified against order data. The reconciliation is open; trust finance order counts over analytics counts if they differ.",
+      "market_customer_competitor_considerations": [],
+      "next_30_days": [
+        "Reconcile analytics checkout-complete counts with backend and finance order counts for both quarters.",
+        "Overlay the release, fee, minimum-order, promo and payment change log on daily checkout conversion.",
+        "Run shift-share decomposition of conversion by channel and campaign for both quarters.",
+        "Agree payback threshold, budget ceiling and stage gate with the decision owner."
+      ],
+      "next_60_days": [
+        "Complete stage-by-stage funnel and platform, app version and new-versus-returning decomposition.",
+        "Launch a weekly dashboard for payment, promo, address error and latency rates against pre-drop baseline.",
+        "Test one fix on a holdout segment, scoped to the driver the diagnostic locates.",
+        "Compare against prior-year same-quarter conversion to test seasonality."
+      ],
+      "next_90_days": [
+        "Scale the validated fix to all traffic if checkout conversion reaches at least 3.9%.",
+        "Decide whether to resume or reallocate acquisition spend against conversion-quality thresholds.",
+        "Add checkout conversion and order reconciliation to the growth review KPIs.",
+        "Decide whether a broader checkout redesign is needed; default is no unless the data supports it."
+      ],
+      "priority_actions": [
+        {
+          "action": "Reconcile analytics checkout-complete counts with backend and finance order counts for both quarters.",
+          "addresses": "Measurement artifact: the 4.1% and 3.2% figures may not be like-for-like.",
+          "effort": "low",
+          "impact": "high",
+          "owner": "Data Team lead",
+          "priority": "P1",
+          "success_metric": "If the analytics-to-finance gap explains under 0.5 points of the 0.9-point drop, proceed; otherwise reset the baseline first.",
+          "timing": "Days 1-3"
+        },
+        {
+          "action": "Overlay the release, fee, minimum-order, promo and payment change log on daily checkout conversion to find a break date.",
+          "addresses": "Dated checkout change hypothesis, the fastest fix if confirmed.",
+          "effort": "low",
+          "impact": "high",
+          "owner": "Product lead with Engineering",
+          "priority": "P1",
+          "success_metric": "A conversion break of more than 0.5 points within 3 days of a logged change confirms the dated-change driver.",
+          "timing": "Days 1-5"
+        },
+        {
+          "action": "Run shift-share decomposition of conversion by channel and campaign for both quarters.",
+          "addresses": "Acquisition mix shift toward lower-intent traffic, the leading root cause.",
+          "effort": "medium",
+          "impact": "high",
+          "owner": "Head of Growth",
+          "priority": "P1",
+          "success_metric": "If mix explains at least 60% of the 0.9-point drop, keep the low-intent hold; below 40% releases it.",
+          "timing": "Week 1"
+        },
+        {
+          "action": "Locate the checkout step and segment with the largest drop across cart, address, payment, place-order, platform and app version.",
+          "addresses": "Checkout location and segment concentration, which determine where engineering effort goes.",
+          "effort": "medium",
+          "impact": "high",
+          "owner": "Growth analytics",
+          "priority": "P2",
+          "success_metric": "One stage or segment explains at least 70% of the decline; this is the gate for choosing the first fix.",
+          "timing": "Weeks 1-2"
+        },
+        {
+          "action": "Set a weekly error-rate dashboard for payment declines, promo and address errors, and latency against pre-drop baseline.",
+          "addresses": "Technical failure driver, which can look like customer abandonment.",
+          "effort": "low",
+          "impact": "medium",
+          "owner": "Engineering lead",
+          "priority": "P2",
+          "success_metric": "Error and failure rates within 10 percent of pre-drop baseline; a breach triggers same-day review.",
+          "timing": "Week 2 onward"
+        },
+        {
+          "action": "Agree payback threshold, budget ceiling and stage gate before any spend release.",
+          "addresses": "Missing economics, which block any pause, hold or continue decision.",
+          "effort": "low",
+          "impact": "medium",
+          "owner": "CFO with Head of Growth",
+          "priority": "P2",
+          "success_metric": "Signed payback threshold and budget ceiling; no spend released without both.",
+          "timing": "Day 5"
+        }
+      ],
+      "rationale": [
+        "Extra traffic is not converting: 20% more sessions produced about 6% fewer completed orders, computed from management figures and assuming conversion equals orders divided by sessions.",
+        "Three causes fit the pattern: acquisition mix shift, a dated checkout change, or a tracking artifact. Each needs a different fix, and a two-week test separates them cheaply.",
+        "Rebuilding or rolling back checkout before locating the drop risks fixing the wrong stage, while the spend hold costs reach for only two weeks."
+      ],
+      "recommendation": "Run a two-week diagnostic and hold incremental low-intent acquisition spend until the checkout drop is located. Traffic grew 20% while completed orders fell about 6%, so added spend is buying less revenue, and the cause is still unconfirmed. Change course if reconciliation shows a dated checkout defect: roll that change back at once and skip the spend hold.",
+      "risks_and_mitigations": [
+        {
+          "mitigation": "Hold a day-14 decision gate and act on the best-supported hypothesis even if evidence is partial.",
+          "risk": "Diagnosis runs past two weeks or gives a mixed answer.",
+          "why_it_matters": "Delay keeps acquisition spend at risk while the cause stays open."
+        },
+        {
+          "mitigation": "Hold only low-intent campaigns; keep high-intent channels running.",
+          "risk": "Holding spend loses share in channels that drive traffic.",
+          "why_it_matters": "Competitors may capture demand during the hold."
+        },
+        {
+          "mitigation": "Confirm intent with finance and pricing owners before any rollback.",
+          "risk": "Rolling back a fee or policy change made for margin reasons.",
+          "why_it_matters": "Reversal may cost margin or break a planned commercial decision."
+        },
+        {
+          "mitigation": "Show restated history beside the old definition, with both sources labelled.",
+          "risk": "Tracking reset lowers the reported baseline.",
+          "why_it_matters": "Stakeholders may read a reset as a performance collapse."
+        },
+        {
+          "mitigation": "Run weekly error monitoring with same-day escalation when rates exceed pre-drop baseline.",
+          "risk": "Payment or checkout errors worsen during diagnosis.",
+          "why_it_matters": "Each day of failures loses completed orders."
+        }
+      ],
+      "stakeholder_lens": [
+        {
+          "considerations": [
+            "Needs to know whether growth spend is worth buying; the answer comes in two weeks, not after a rebuild.",
+            "Wants a clear rule for when acquisition scales again."
+          ],
+          "stakeholder": "CEO"
+        },
+        {
+          "considerations": [
+            "Needs a payback threshold and budget ceiling before any spend decision.",
+            "Will weigh the reach lost during the spend hold against wasted acquisition spend."
+          ],
+          "stakeholder": "CFO"
+        },
+        {
+          "considerations": [
+            "Owns checkout operations and error handling; needs the weekly error dashboard and rollback authority.",
+            "Will want any rollback of a fee or policy change cleared with pricing owners first."
+          ],
+          "stakeholder": "COO"
+        },
+        {
+          "considerations": [
+            "Owns the reconciliation; needs the event schema change log and finance order access within three days.",
+            "Must confirm whether the conversion definition or tracking changed last quarter."
+          ],
+          "stakeholder": "Data Team"
+        }
+      ],
+      "strategic_options": []
+    },
+    "expected_impact": [
+      "Financial: restoring conversion to 3.9% lifts completions about 22% on current traffic (computed from 3.9 divided by 3.2).",
+      "Customer: removing a located checkout defect reduces friction for users who already intend to order.",
+      "Operational: one reconciled order baseline replaces conflicting analytics and finance counts for future decisions.",
+      "Financial implication: No budget ceiling, payback threshold or cost data was supplied, so cost cannot yet be compared with budget. The first tranche is analyst and data-team time only; no media or engineering spend is released. Holding low-intent spend reduces reach for two weeks; its size depends on the unreleased spend plan. Recovering conversion to 3.9% would lift completions about 22% on current traffic. The roughly 6% order decline is computed from management percentages, not verified against order data. The reconciliation is open; trust finance order counts over analytics counts if they differ."
+    ],
+    "experiment_design": null,
+    "financial_assumptions": null,
+    "financial_model": null,
+    "human_judgment_needed": [
+      "Validate market, customer, operational, and financial facts with real data.",
+      "Challenge assumptions, confidence levels, and risks before committing resources.",
+      "Apply executive judgment on timing, organizational appetite, politics, and tradeoffs.",
+      "Approve the final recommendation and accountability for execution."
+    ],
+    "hypotheses": {
+      "hypotheses": [
+        {
+          "disconfirming_evidence": "Within-channel conversion falls by more than the blended drop in the high-intent channels, or mix explains less than 40% of the decline.",
+          "evidence_needed": "Shift-share decomposition of conversion by channel and campaign for both quarters, with session share and within-channel conversion for each.",
+          "hypothesis": "Checkout conversion fell mainly because acquisition shifted toward lower-intent traffic, so the within-channel checkout rate is roughly flat and mix explains at least 60% of the 0.9-point drop.",
+          "potential_decision_impact": "Pause or cut low-intent campaigns and shift budget to high-intent channels; defer checkout engineering work.",
+          "why_it_matters": "If true, the problem is acquisition quality and the right first move is to hold or re-target spend, not to rebuild checkout."
+        },
+        {
+          "disconfirming_evidence": "Daily conversion declines gradually with no break date, or no pricing or release change coincides with the decline.",
+          "evidence_needed": "Release, pricing and promo change log for the quarter, overlaid on a daily checkout conversion series with the break date identified.",
+          "hypothesis": "A discrete checkout change (delivery, service or small-order fee, minimum order, promo rule, or release) went live in the quarter and produced a visible step drop in daily conversion on a specific date.",
+          "potential_decision_impact": "Roll back or modify the specific change, with a stage gate on conversion recovery within 2 weeks.",
+          "why_it_matters": "A dated step change is the most actionable and fastest-to-fix cause, and it can be rolled back quickly."
+        },
+        {
+          "disconfirming_evidence": "The largest relative drop is at an early stage (cart or address), or step-level rates are flat and the loss appears only in the blended figure.",
+          "evidence_needed": "Stage-by-stage funnel (cart, address, payment, review, place order) for both quarters with step-level conversion.",
+          "hypothesis": "The largest stage-to-stage drop sits at the payment or place-order step rather than at cart review or address entry.",
+          "potential_decision_impact": "Direct the first fix to the payment or confirmation step; deprioritize other steps until the funnel is re-measured.",
+          "why_it_matters": "Locating the step narrows engineering and product effort to one area and separates friction from intent problems."
+        },
+        {
+          "disconfirming_evidence": "The analytics-to-finance order gap is stable across both quarters and no tracking or definition change was logged.",
+          "evidence_needed": "Reconciliation of analytics checkout-complete counts with backend or finance order counts for both quarters, plus a log of SDK, event schema and dashboard definition changes.",
+          "hypothesis": "Part of the reported drop is a measurement or definition artifact, so true conversion has fallen by less than 0.9 points (under 0.5 points).",
+          "potential_decision_impact": "Reset the baseline before any spend decision is locked; if the artifact is large, stop the checkout fix and repair tracking first.",
+          "why_it_matters": "If the baseline is not comparable, every spend and product decision built on it is misdirected."
+        },
+        {
+          "disconfirming_evidence": "Error and failure rates are flat within normal variance versus baseline across all platforms and providers.",
+          "evidence_needed": "Weekly payment decline, 3DS and provider timeout rates; promo and address error rates; checkout latency by platform and provider, versus baseline.",
+          "hypothesis": "Payment failure, promo or address validation errors, or checkout latency rose versus the pre-drop baseline, and that rise accounts for at least half of the lost completions.",
+          "potential_decision_impact": "Prioritize an error-handling or provider fix and set a weekly error-rate target as the stage gate.",
+          "why_it_matters": "Technical failures look like customer abandonment and are often fixable within days, with a clear error-rate target."
+        },
+        {
+          "disconfirming_evidence": "Conversion falls by a similar amount across all platforms, versions and user types.",
+          "evidence_needed": "Conversion by platform, app version, device, web vs app, and new vs returning users for both quarters.",
+          "hypothesis": "The drop is concentrated in one platform, app version or device cohort (for example one Android release), and that segment explains at least 70% of the decline.",
+          "potential_decision_impact": "Target a hotfix or version rollback to the affected segment rather than a broad checkout redesign.",
+          "why_it_matters": "Blended averages can hide a single broken segment; fixing that segment would recover most of the loss at low cost."
+        },
+        {
+          "disconfirming_evidence": "Returning-user conversion also falls by a similar amount, or new-user share of sessions did not rise materially.",
+          "evidence_needed": "Checkout conversion by new vs returning user and their share of sessions for both quarters.",
+          "hypothesis": "New customers convert at checkout materially below returning customers, and the growth in new-customer share explains most of the blended decline.",
+          "potential_decision_impact": "If confirmed, invest in first-order incentives or onboarding for new users; if not, keep acquisition spend and focus on checkout.",
+          "why_it_matters": "It links the acquisition decision to a checkout outcome and tells the team whether to change acquisition or onboarding."
+        },
+        {
+          "disconfirming_evidence": "Prior-year same quarter shows a comparable seasonal dip of similar size, or a competitor promotion launched at the same time as the drop.",
+          "evidence_needed": "Same-quarter prior-year conversion trend and a log of competitor pricing and promotion activity in the period.",
+          "hypothesis": "Seasonality or competitor promotions explain less than 20% of the decline, because the same quarter last year showed no comparable drop.",
+          "potential_decision_impact": "If external factors are large, lower the urgency of checkout fixes and focus on monitoring; if small, proceed with internal fixes.",
+          "why_it_matters": "Without this test, the team may attribute an internal problem to external conditions and delay action."
+        }
+      ],
+      "hypothesis_tree": [
+        {
+          "branch": "Measurement and definition validity",
+          "decision_link": "Gate: reset the baseline before locking any spend or product decision.",
+          "evidence_needed": [
+            "Analytics-to-finance order reconciliation for both quarters",
+            "Log of SDK, event schema and dashboard definition changes"
+          ],
+          "hypotheses": [
+            "Part of the reported drop is a measurement or definition artifact, so true conversion has fallen by less than 0.9 points (under 0.5 points)."
+          ]
+        },
+        {
+          "branch": "Traffic and channel mix quality",
+          "decision_link": "Hold, cut or re-target low-intent acquisition spend; if not confirmed, keep spend and focus on checkout.",
+          "evidence_needed": [
+            "Shift-share decomposition by channel and campaign",
+            "Conversion by new vs returning user and session share over time"
+          ],
+          "hypotheses": [
+            "Checkout conversion fell mainly because acquisition shifted toward lower-intent traffic, so the within-channel checkout rate is roughly flat and mix explains at least 60% of the 0.9-point drop.",
+            "New customers convert at checkout materially below returning customers, and the growth in new-customer share explains most of the blended decline."
+          ]
+        },
+        {
+          "branch": "Checkout friction and policy changes",
+          "decision_link": "Roll back or modify the dated change, or fix the step with the largest drop first.",
+          "evidence_needed": [
+            "Release, pricing and promo change log overlaid on daily conversion",
+            "Stage-by-stage funnel for both quarters"
+          ],
+          "hypotheses": [
+            "A discrete checkout change (delivery, service or small-order fee, minimum order, promo rule, or release) went live in the quarter and produced a visible step drop in daily conversion on a specific date.",
+            "The largest stage-to-stage drop sits at the payment or place-order step rather than at cart review or address entry."
+          ]
+        },
+        {
+          "branch": "Payment, error and technical reliability",
+          "decision_link": "Prioritize provider or error-handling fix with a weekly error-rate target.",
+          "evidence_needed": [
+            "Weekly payment, promo, address error and latency rates versus baseline, by provider and platform"
+          ],
+          "hypotheses": [
+            "Payment failure, promo or address validation errors, or checkout latency rose versus the pre-drop baseline, and that rise accounts for at least half of the lost completions."
+          ]
+        },
+        {
+          "branch": "Segment and platform differences",
+          "decision_link": "Targeted hotfix or version rollback for the affected segment instead of a broad checkout redesign.",
+          "evidence_needed": [
+            "Conversion by platform, app version, device and web vs app for both quarters"
+          ],
+          "hypotheses": [
+            "The drop is concentrated in one platform, app version or device cohort, and that segment explains at least 70% of the decline."
+          ]
+        },
+        {
+          "branch": "External context (tested within mix and segment branches)",
+          "decision_link": "Sets urgency: a large external effect lowers the urgency of internal fixes.",
+          "evidence_needed": [
+            "Prior-year same-quarter conversion trend",
+            "Competitor promotion log for the period"
+          ],
+          "hypotheses": [
+            "Seasonality or competitor promotions explain less than 20% of the decline, because the same quarter last year showed no comparable drop."
+          ]
+        }
+      ],
+      "initial_lean": "Assumption-led, no uploaded data reviewed: the most likely explanation is a combination of acquisition mix shift toward lower-intent traffic and a discrete checkout friction change, with a measurement artifact that must be ruled out first. The first move is a two-week diagnostic: reconcile order counts, then run the channel mix and dated change-log tests. Hold incremental low-intent acquisition spend until the mix test is complete, and do not commit to a checkout rebuild until the step and segment data locate the drop."
+    },
+    "insight_synthesis": {
+      "business_implications": [
+        "Acquisition spend should be treated as at risk until its conversion quality is measured, since each added session is currently converting at a lower rate.",
+        "The first two weeks should be a diagnostic, not a build, because the cheapest correct fix depends on which driver the data confirms.",
+        "If a tracking artifact is confirmed, part of the 0.9-point drop is not real and the spend and product decisions built on it must be reset.",
+        "If a single dated change is confirmed, rollback may recover conversion faster than any acquisition or redesign option.",
+        "Without a payback threshold and budget ceiling, no spend pause, hold, or continue decision can be tied to economics."
+      ],
+      "confidence_level": "low",
+      "hypothesis_support_status": [
+        {
+          "hypothesis": "Acquisition mix shift toward lower-intent traffic explains at least 60% of the decline.",
+          "rationale": "Traffic growing 20% while orders fell about 6% is directionally consistent with lower-intent acquisition, but no channel-level data was reviewed, so the share of the decline is unknown.",
+          "status": "partially_supported"
+        },
+        {
+          "hypothesis": "A discrete checkout change (fee, minimum order, promo rule or release) created a visible step drop on a specific date.",
+          "rationale": "Plausible given the sharp quarter-wide drop at checkout, but no change log or daily series was supplied to locate a break date.",
+          "status": "inconclusive"
+        },
+        {
+          "hypothesis": "The largest stage-to-stage drop sits at the payment or place-order step.",
+          "rationale": "No stage-level funnel data was supplied, so the location of the largest drop cannot be assessed.",
+          "status": "inconclusive"
+        },
+        {
+          "hypothesis": "Part of the reported drop is a measurement or definition artifact.",
+          "rationale": "The conversion definition and tracking stability are unknown and no analytics-to-finance reconciliation was provided, so the size of any artifact cannot be estimated.",
+          "status": "inconclusive"
+        },
+        {
+          "hypothesis": "Payment, promo, address validation errors or latency explain at least half of lost completions.",
+          "rationale": "No error or failure rate data was supplied to compare against a pre-drop baseline.",
+          "status": "inconclusive"
+        },
+        {
+          "hypothesis": "One platform, app version or device cohort explains at least 70% of the decline.",
+          "rationale": "No segment split was supplied, so concentration in one segment can neither be confirmed nor excluded.",
+          "status": "inconclusive"
+        },
+        {
+          "hypothesis": "New customers convert materially below returning customers, and rising new-customer share explains most of the decline.",
+          "rationale": "No new versus returning split or session share data was supplied.",
+          "status": "inconclusive"
+        },
+        {
+          "hypothesis": "Seasonality or competitor promotions explain less than 20% of the decline.",
+          "rationale": "No prior-year same-quarter data or competitor promotion log was supplied to test this.",
+          "status": "inconclusive"
+        }
+      ],
+      "key_insights": [
+        "Completed orders likely fell about 6% despite 20% more traffic, so extra acquisition spend is currently buying less revenue. Hold incremental low-intent spend until a channel mix test confirms or rules out acquisition quality as the cause.",
+        "Three explanations fit the pattern: acquisition mix shift, a dated checkout change, or a tracking artifact, and each needs a different fix. Reconcile analytics orders with finance data first, because a tracking error would reset the baseline.",
+        "The checkout stage and segment where the drop sits is unknown, so engineering effort is not yet justified. Run a stage and platform decomposition within two weeks before committing to a checkout rebuild.",
+        "A dated fee, minimum-order, promo or release change would show as a step in daily conversion, which makes it the fastest fix if found. Overlay the change log on daily conversion to test for a break date.",
+        "The business case cannot be sized yet because no financial assumption table, capacity model or pilot design was supplied. Set the payback threshold and budget ceiling before any spend decision is locked."
+      ],
+      "limitations": [
+        "No uploaded data was reviewed; all findings are assumption-led and derived only from the management-provided percentages.",
+        "Conversion is assumed to equal orders divided by sessions; the definition and whether tracking changed last quarter are unknown.",
+        "No segment, channel, platform, device, cohort, or stage-level data was supplied, so mix effects and concentrated drops cannot be separated from aggregate change.",
+        "Quarter-on-quarter comparison has no seasonality control; prior-year same-quarter data was not supplied.",
+        "Correlation with traffic growth does not establish causation; the mix, change, and measurement explanations are not mutually tested yet.",
+        "The deterministic financial assumption table, support capacity model, and pilot design sections referenced in the instructions were not present in the context, so no computed economics, capacity ceiling, or break-even penetration can be cited or reconciled."
+      ],
+      "observations": [
+        "Checkout conversion fell from 4.1% to 3.2%, a relative decline of about 22% or roughly 0.9 percentage points, over the last quarter (management-provided).",
+        "Traffic grew about 20% over the same period (management-provided).",
+        "Implied completed orders fell about 6%, computed as 1.20 x 3.2 / 4.1 minus 1, assuming conversion equals orders divided by sessions (computed, not verified against order data).",
+        "No geography, platform, device, channel, cohort, or checkout-stage split was supplied.",
+        "No release, pricing, fee, minimum-order, or promo change log was supplied for the quarter.",
+        "No uploaded data profile, saved data analysis result, financial assumption table, support capacity model, or pilot design was present in the context."
+      ],
+      "recommended_actions": [
+        "Within days 1 to 3, reconcile analytics checkout-complete counts with backend or finance order counts for both quarters to rule a measurement artifact in or out (ties to the tracking insight).",
+        "Within days 1 to 5, pull the release, fee, minimum-order, promo and payment change log and overlay it on daily checkout conversion to find any break date (ties to the dated-change insight).",
+        "Within week 1, run a stage-by-stage and platform or segment decomposition of conversion for both quarters to locate the drop (ties to the checkout location insight).",
+        "Within week 1, run a shift-share decomposition by channel and campaign; hold or re-target low-intent campaigns only if mix explains most of the drop (ties to the acquisition quality insight).",
+        "Before any spend decision, agree the payback threshold, budget ceiling and stage gate with the decision owner, and supply the missing economics inputs (ties to the business case insight)."
+      ],
+      "supporting_evidence": [
+        "The 22% relative drop and 20% traffic growth are management-provided figures; the approximately 6% order decline is a model computation from those figures (assumption-led on definition).",
+        "The mix-shift hypothesis is directionally consistent with traffic outpacing orders, but this is an inference from aggregates, not a measured channel result (assumption).",
+        "The dated-change hypothesis rests on the typical signature of a sharp step change in checkout conversion; no change log has been reviewed (assumption).",
+        "The tracking-artifact hypothesis is flagged because the brief gives no reconciliation of analytics orders with finance data (assumption).",
+        "No uploaded data profile or saved analysis result exists, so every insight is assumption-led and no finding is data-backed."
+      ]
+    },
+    "intermediate_results": [
+      {
+        "content": "```json\n{\"decision_question\":\"Which checkout friction should we fix first, and should we hold incremental traffic-acquisition spend until checkout conversion recovers to at least 3.9%?\",\"scq\":{\"situation\":\"Our food delivery app has grown traffic 20% over the last quarter while checkout conversion was historically around 4.1%. Growth has relied on acquisition that converts reliably at the checkout stage.\",\"complication\":\"Checkout conversion fell to 3.2%, a roughly 22% relative drop. Implied completed orders fell about 6% despite more traffic, which means added acquisition spend is buying less revenue. Delaying action risks wasted spend and weaker unit economics.\",\"question\":\"Where in the checkout funnel is the drop concentrated, and what should we fix first, with what spend decision in the meantime?\"},\"context_summary\":[\"Checkout conversion fell from 4.1% to 3.2% over the last quarter, a roughly 22% relative decline (provided by management).\",\"Traffic grew 20%. If conversion is orders divided by sessions, completed orders fell about 6% (computed from provided figures, not verified against order data).\",\"Likely causes to test: channel mix shift toward lower-intent traffic, a recent checkout, fee, minimum-order or payment change, a tracking or definition change, and device or segment differences. None is confirmed.\",\"This framing is based on the provided business context and assumptions only. No uploaded data has been reviewed, so the diagnosis remains assumption-led.\"],\"success_criteria\":[\"Checkout conversion returns to at least 3.9% within 8 weeks of the first fix, with a target set by the decision owner.\",\"Completed orders grow at least in line with sessions again, measured week over week.\",\"Within 2 weeks, a stage and segment decomposition attributes at least 70% of the conversion decline to one or two named drivers.\",\"Cost per completed order does not rise more than 10% while the fix is being tested.\",\"Checkout error rate and payment failure rate are reported weekly and do not worsen versus the pre-drop baseline.\",\"Tracking and conversion definitions are reconciled with finance-level order data before any spend decision is locked in.\",\"The first fix has a payback estimate agreed by the decision owner, with a stage gate to continue or stop.\"],\"key_unknowns\":[\"How conversion is defined (sessions to orders, cart to orders, or app opens to orders) and whether the definition or tracking changed last quarter.\",\"Which checkout steps show the largest drop, and whether the drop is concentrated on a device, platform, or customer segment.\",\"Whether channel or campaign mix shifted toward cheaper but lower-intent traffic, and the conversion rate by channel.\",\"Whether any release, delivery fee, service fee, minimum order, promotion, or payment provider change occurred in the quarter.\",\"Payment failure, address validation, and promo code error rates, and whether they moved in line with the conversion drop.\",\"Customer cohort behavior: new versus returning users and their conversion trend.\",\"Budget ceiling, acquisition payback threshold, engineering capacity, and any timing constraints, none of which were supplied.\",\"Whether competitor promotions or seasonality explain part of the decline.\"],\"scope\":{\"decision_owner\":\"Head of Growth or Product lead (assumed; to be confirmed)\",\"in_scope\":[\"Diagnosis of the checkout conversion decline by funnel stage, segment, channel, and period\",\"Prioritization of checkout fixes such as payment, fees, friction, and error handling\",\"Decision on whether to pause, hold, or continue incremental acquisition spend during the recovery\",\"Measurement and tracking reconciliation needed to trust conversion data\"],\"out_of_scope\":[\"Restaurant supply, partner commission, and menu pricing redesign\",\"Brand campaigns and long-term awareness spend\",\"New market or city expansion\",\"Full platform or checkout rebuild beyond a scoped first fix\",\"Final budget allocation decisions beyond the recovery period\"]}}\n```",
+        "data": {
+          "context_summary": [
+            "Checkout conversion fell from 4.1% to 3.2% over the last quarter, a roughly 22% relative decline (provided by management).",
+            "Traffic grew 20%. If conversion is orders divided by sessions, completed orders fell about 6% (computed from provided figures, not verified against order data).",
+            "Likely causes to test: channel mix shift toward lower-intent traffic, a recent checkout, fee, minimum-order or payment change, a tracking or definition change, and device or segment differences. None is confirmed.",
+            "This framing is based on the provided business context and assumptions only. No uploaded data has been reviewed, so the diagnosis remains assumption-led."
+          ],
+          "decision_question": "Which checkout friction should we fix first, and should we hold incremental traffic-acquisition spend until checkout conversion recovers to at least 3.9%?",
+          "key_unknowns": [
+            "How conversion is defined (sessions to orders, cart to orders, or app opens to orders) and whether the definition or tracking changed last quarter.",
+            "Which checkout steps show the largest drop, and whether the drop is concentrated on a device, platform, or customer segment.",
+            "Whether channel or campaign mix shifted toward cheaper but lower-intent traffic, and the conversion rate by channel.",
+            "Whether any release, delivery fee, service fee, minimum order, promotion, or payment provider change occurred in the quarter.",
+            "Payment failure, address validation, and promo code error rates, and whether they moved in line with the conversion drop.",
+            "Customer cohort behavior: new versus returning users and their conversion trend.",
+            "Budget ceiling, acquisition payback threshold, engineering capacity, and any timing constraints, none of which were supplied.",
+            "Whether competitor promotions or seasonality explain part of the decline."
+          ],
+          "scope": {
+            "decision_owner": "Head of Growth or Product lead (assumed; to be confirmed)",
+            "in_scope": [
+              "Diagnosis of the checkout conversion decline by funnel stage, segment, channel, and period",
+              "Prioritization of checkout fixes such as payment, fees, friction, and error handling",
+              "Decision on whether to pause, hold, or continue incremental acquisition spend during the recovery",
+              "Measurement and tracking reconciliation needed to trust conversion data"
+            ],
+            "out_of_scope": [
+              "Restaurant supply, partner commission, and menu pricing redesign",
+              "Brand campaigns and long-term awareness spend",
+              "New market or city expansion",
+              "Full platform or checkout rebuild beyond a scoped first fix",
+              "Final budget allocation decisions beyond the recovery period"
+            ]
+          },
+          "scq": {
+            "complication": "Checkout conversion fell to 3.2%, a roughly 22% relative drop. Implied completed orders fell about 6% despite more traffic, which means added acquisition spend is buying less revenue. Delaying action risks wasted spend and weaker unit economics.",
+            "question": "Where in the checkout funnel is the drop concentrated, and what should we fix first, with what spend decision in the meantime?",
+            "situation": "Our food delivery app has grown traffic 20% over the last quarter while checkout conversion was historically around 4.1%. Growth has relied on acquisition that converts reliably at the checkout stage."
+          },
+          "success_criteria": [
+            "Checkout conversion returns to at least 3.9% within 8 weeks of the first fix, with a target set by the decision owner.",
+            "Completed orders grow at least in line with sessions again, measured week over week.",
+            "Within 2 weeks, a stage and segment decomposition attributes at least 70% of the conversion decline to one or two named drivers.",
+            "Cost per completed order does not rise more than 10% while the fix is being tested.",
+            "Checkout error rate and payment failure rate are reported weekly and do not worsen versus the pre-drop baseline.",
+            "Tracking and conversion definitions are reconciled with finance-level order data before any spend decision is locked in.",
+            "The first fix has a payback estimate agreed by the decision owner, with a stage gate to continue or stop."
+          ]
+        },
+        "key": "problem_framing",
+        "title": "Decision Question"
+      },
+      {
+        "content": "```json\n{\"symptom\":\"Checkout conversion fell from 4.1% to 3.2% over the last quarter (about 22% relative decline, roughly 0.9 percentage points), while traffic grew 20%. Implied completed orders fell about 6% (computed from provided figures, assumes conversion = orders / sessions; not verified against order data). Measured quarter over quarter; geography, platform and segment split not supplied. Assumption-led: no uploaded data reviewed.\",\"driver_tree\":[{\"driver\":\"Measurement or definition change (tracking, attribution, or conversion definition)\",\"sub_drivers\":[\"Event tracking change at checkout steps (missing or duplicated events)\",\"Change in conversion denominator (sessions vs cart vs app opens)\",\"Attribution window or deduplication change\"],\"likelihood\":\"medium\",\"evidence_for\":\"A 22% drop with no stated cause and a simultaneous traffic jump is a common signature of a tracking or definition change; no evidence either way has been supplied.\",\"evidence_needed\":\"Confirmation of whether any analytics SDK, event schema, or dashboard definition changed in the quarter; reconciliation of checkout-complete events against finance-level order counts.\",\"test\":\"Reconcile analytics order counts with backend or finance order data for both quarters; if the gap moved, the drop is partly or wholly measurement.\"},{\"driver\":\"Channel and traffic mix shift toward lower-intent users\",\"sub_drivers\":[\"Paid acquisition scaled into cheaper, lower-intent campaigns or new audiences\",\"Referral, promo-seeker or price-comparison traffic rising\",\"Mix effect: each channel stable but its share of traffic changed\"],\"likelihood\":\"high\",\"evidence_for\":\"Traffic grew 20% while orders did not keep pace, which is consistent with acquisition buying lower-intent sessions; the brief notes growth came from acquisition.\",\"evidence_needed\":\"Conversion by channel and campaign for both quarters, and the share of sessions from each.\",\"test\":\"Shift-share decomposition of the conversion change into within-channel rate effect and channel-mix effect; if mix explains most of the drop, the problem is acquisition quality, not checkout.\"},{\"driver\":\"Checkout friction or policy change in the quarter (fees, minimum order, delivery pricing, promo rules, release)\",\"sub_drivers\":[\"Delivery, service or small-order fee increase revealed at checkout\",\"Minimum order or promo eligibility change\",\"Release introducing UI or address-validation regression\",\"Payment method or provider change\"],\"likelihood\":\"high\",\"evidence_for\":\"A sharp, quarter-wide step change in checkout conversion is typically caused by a discrete change at a specific step; checkout is the stage where price and friction become visible.\",\"evidence_needed\":\"Release log, pricing and fee change log, and dated conversion trend showing whether the drop coincides with a specific change date.\",\"test\":\"Plot daily checkout conversion against the release and pricing change calendar; a break at a specific date supports this driver, a gradual slide points elsewhere.\"},{\"driver\":\"Payment, error and technical failure at checkout\",\"sub_drivers\":[\"Payment failure rate rising (declines, 3DS, provider timeouts)\",\"Promo code or address validation errors\",\"Mobile app or web performance degradation at checkout\"],\"likelihood\":\"medium\",\"evidence_for\":\"Checkout is the most technically exposed step; payment and validation failures produce abandonment that looks like conversion loss.\",\"evidence_needed\":\"Weekly payment failure, error, and latency rates at checkout versus baseline.\",\"test\":\"Compare error and failure rates by step and platform for both quarters; check whether failures concentrate on one device, provider or region.\"},{\"driver\":\"Device, platform or segment-specific friction\",\"sub_drivers\":[\"iOS or Android app version issue\",\"Web vs app difference\",\"New vs returning users shifting in mix\",\"Specific geography or delivery-zone coverage gaps\"],\"likelihood\":\"medium\",\"evidence_for\":\"Aggregate drops often hide a single segment that broke; the brief gives no segment split, so this cannot be excluded.\",\"evidence_needed\":\"Conversion by platform, app version, device, and new vs returning user for both quarters.\",\"test\":\"Segment decomposition of the change; if one platform or version explains most of the drop, prioritize that segment.\"},{\"driver\":\"Seasonality or competitive pressure\",\"sub_drivers\":[\"Seasonal demand or weather effects on order intent\",\"Competitor promotions or free-delivery offers pulling intent away\",\"Macro or local demand shift\"],\"likelihood\":\"low\",\"evidence_for\":\"Quarter-on-quarter comparisons can reflect seasonality, and competitor promotions can depress intent; neither is evidenced in the brief.\",\"evidence_needed\":\"Prior-year same-quarter conversion pattern and competitor pricing or promotion tracking.\",\"test\":\"Compare with same-period prior year and with a control of stable-traffic channels; if seasonal pattern matches, reduce weight on this driver.\"}],\"most_likely_root_causes\":[\"Acquisition mix shift toward lower-intent traffic: traffic grew 20% while orders did not, which is what cheaper, lower-intent acquisition would produce even with a healthy checkout.\",\"A discrete checkout change (fee, minimum order, promo rule, or release) that raised friction at the payment or review step, which would show as a step change in the daily trend.\",\"A measurement or definition change that understates conversion; this must be ruled out before any spend or product decision is locked in.\"],\"ruled_out_or_unlikely\":[\"Pure seasonality: a 22% drop in a single quarter is larger than typical seasonal swings in most delivery markets, unless the prior-year pattern shows otherwise (to verify).\",\"Restaurant supply or menu issues as the primary cause: these affect inventory and selection but would not usually show as a checkout-stage drop; out of scope here.\",\"Brand or awareness decline: would reduce traffic, not conversion of traffic already at checkout, and traffic grew 20%.\"],\"validation_plan\":[\"Day 1-3: Reconcile analytics order counts with backend order data for both quarters to rule in or out a measurement change.\",\"Day 1-5: Pull the release, pricing, fee, minimum-order and promo change log for the quarter and overlay it on a daily checkout conversion trend to find any break date.\",\"Week 1: Shift-share decomposition of the conversion change by channel and campaign, separating within-channel rate change from mix change.\",\"Week 1: Segment cut by platform, app version, device, and new vs returning users to see whether one segment explains most of the drop.\",\"Week 1-2: Stage-by-stage funnel (cart to address, payment, review, place order) for both quarters to locate the step with the largest drop.\",\"Week 2: Weekly payment failure, promo error, address validation error, and checkout latency rates versus baseline.\",\"Week 2: Compare with same quarter prior year to test seasonality and competitor-pressure explanations.\",\"Decision gate after week 2: if mix explains most of the drop, hold or cut low-intent acquisition; if a checkout change explains it, roll back or fix that change first; if tracking explains it, reset the baseline before any spend decision.\"]}\n```",
+        "data": {
+          "driver_tree": [
+            {
+              "driver": "Measurement or definition change (tracking, attribution, or conversion definition)",
+              "evidence_for": "A 22% drop with no stated cause and a simultaneous traffic jump is a common signature of a tracking or definition change; no evidence either way has been supplied.",
+              "evidence_needed": "Confirmation of whether any analytics SDK, event schema, or dashboard definition changed in the quarter; reconciliation of checkout-complete events against finance-level order counts.",
+              "likelihood": "medium",
+              "sub_drivers": [
+                "Event tracking change at checkout steps (missing or duplicated events)",
+                "Change in conversion denominator (sessions vs cart vs app opens)",
+                "Attribution window or deduplication change"
+              ],
+              "test": "Reconcile analytics order counts with backend or finance order data for both quarters; if the gap moved, the drop is partly or wholly measurement."
+            },
+            {
+              "driver": "Channel and traffic mix shift toward lower-intent users",
+              "evidence_for": "Traffic grew 20% while orders did not keep pace, which is consistent with acquisition buying lower-intent sessions; the brief notes growth came from acquisition.",
+              "evidence_needed": "Conversion by channel and campaign for both quarters, and the share of sessions from each.",
+              "likelihood": "high",
+              "sub_drivers": [
+                "Paid acquisition scaled into cheaper, lower-intent campaigns or new audiences",
+                "Referral, promo-seeker or price-comparison traffic rising",
+                "Mix effect: each channel stable but its share of traffic changed"
+              ],
+              "test": "Shift-share decomposition of the conversion change into within-channel rate effect and channel-mix effect; if mix explains most of the drop, the problem is acquisition quality, not checkout."
+            },
+            {
+              "driver": "Checkout friction or policy change in the quarter (fees, minimum order, delivery pricing, promo rules, release)",
+              "evidence_for": "A sharp, quarter-wide step change in checkout conversion is typically caused by a discrete change at a specific step; checkout is the stage where price and friction become visible.",
+              "evidence_needed": "Release log, pricing and fee change log, and dated conversion trend showing whether the drop coincides with a specific change date.",
+              "likelihood": "high",
+              "sub_drivers": [
+                "Delivery, service or small-order fee increase revealed at checkout",
+                "Minimum order or promo eligibility change",
+                "Release introducing UI or address-validation regression",
+                "Payment method or provider change"
+              ],
+              "test": "Plot daily checkout conversion against the release and pricing change calendar; a break at a specific date supports this driver, a gradual slide points elsewhere."
+            },
+            {
+              "driver": "Payment, error and technical failure at checkout",
+              "evidence_for": "Checkout is the most technically exposed step; payment and validation failures produce abandonment that looks like conversion loss.",
+              "evidence_needed": "Weekly payment failure, error, and latency rates at checkout versus baseline.",
+              "likelihood": "medium",
+              "sub_drivers": [
+                "Payment failure rate rising (declines, 3DS, provider timeouts)",
+                "Promo code or address validation errors",
+                "Mobile app or web performance degradation at checkout"
+              ],
+              "test": "Compare error and failure rates by step and platform for both quarters; check whether failures concentrate on one device, provider or region."
+            },
+            {
+              "driver": "Device, platform or segment-specific friction",
+              "evidence_for": "Aggregate drops often hide a single segment that broke; the brief gives no segment split, so this cannot be excluded.",
+              "evidence_needed": "Conversion by platform, app version, device, and new vs returning user for both quarters.",
+              "likelihood": "medium",
+              "sub_drivers": [
+                "iOS or Android app version issue",
+                "Web vs app difference",
+                "New vs returning users shifting in mix",
+                "Specific geography or delivery-zone coverage gaps"
+              ],
+              "test": "Segment decomposition of the change; if one platform or version explains most of the drop, prioritize that segment."
+            },
+            {
+              "driver": "Seasonality or competitive pressure",
+              "evidence_for": "Quarter-on-quarter comparisons can reflect seasonality, and competitor promotions can depress intent; neither is evidenced in the brief.",
+              "evidence_needed": "Prior-year same-quarter conversion pattern and competitor pricing or promotion tracking.",
+              "likelihood": "low",
+              "sub_drivers": [
+                "Seasonal demand or weather effects on order intent",
+                "Competitor promotions or free-delivery offers pulling intent away",
+                "Macro or local demand shift"
+              ],
+              "test": "Compare with same-period prior year and with a control of stable-traffic channels; if seasonal pattern matches, reduce weight on this driver."
+            }
+          ],
+          "most_likely_root_causes": [
+            "Acquisition mix shift toward lower-intent traffic: traffic grew 20% while orders did not, which is what cheaper, lower-intent acquisition would produce even with a healthy checkout.",
+            "A discrete checkout change (fee, minimum order, promo rule, or release) that raised friction at the payment or review step, which would show as a step change in the daily trend.",
+            "A measurement or definition change that understates conversion; this must be ruled out before any spend or product decision is locked in."
+          ],
+          "ruled_out_or_unlikely": [
+            "Pure seasonality: a 22% drop in a single quarter is larger than typical seasonal swings in most delivery markets, unless the prior-year pattern shows otherwise (to verify).",
+            "Restaurant supply or menu issues as the primary cause: these affect inventory and selection but would not usually show as a checkout-stage drop; out of scope here.",
+            "Brand or awareness decline: would reduce traffic, not conversion of traffic already at checkout, and traffic grew 20%."
+          ],
+          "symptom": "Checkout conversion fell from 4.1% to 3.2% over the last quarter (about 22% relative decline, roughly 0.9 percentage points), while traffic grew 20%. Implied completed orders fell about 6% (computed from provided figures, assumes conversion = orders / sessions; not verified against order data). Measured quarter over quarter; geography, platform and segment split not supplied. Assumption-led: no uploaded data reviewed.",
+          "validation_plan": [
+            "Day 1-3: Reconcile analytics order counts with backend order data for both quarters to rule in or out a measurement change.",
+            "Day 1-5: Pull the release, pricing, fee, minimum-order and promo change log for the quarter and overlay it on a daily checkout conversion trend to find any break date.",
+            "Week 1: Shift-share decomposition of the conversion change by channel and campaign, separating within-channel rate change from mix change.",
+            "Week 1: Segment cut by platform, app version, device, and new vs returning users to see whether one segment explains most of the drop.",
+            "Week 1-2: Stage-by-stage funnel (cart to address, payment, review, place order) for both quarters to locate the step with the largest drop.",
+            "Week 2: Weekly payment failure, promo error, address validation error, and checkout latency rates versus baseline.",
+            "Week 2: Compare with same quarter prior year to test seasonality and competitor-pressure explanations.",
+            "Decision gate after week 2: if mix explains most of the drop, hold or cut low-intent acquisition; if a checkout change explains it, roll back or fix that change first; if tracking explains it, reset the baseline before any spend decision."
+          ]
+        },
+        "key": "root_cause",
+        "title": "Root Cause Analysis"
+      },
+      {
+        "content": "```json\n{\"branches\":[{\"name\":\"Measurement and definition validity\",\"questions\":[\"Did the conversion metric itself change (tracking, event schema, denominator, attribution window) so that the 4.1% and 3.2% are not comparable?\",\"Do analytics checkout-complete counts reconcile with backend or finance order counts in both quarters?\"],\"sub_branches\":[\"Analytics SDK or event schema change at checkout steps (missing or duplicated events)\",\"Denominator definition change (sessions vs cart vs app opens)\",\"Attribution window or deduplication change\",\"Gap between analytics and finance order counts moved between quarters\"]},{\"name\":\"Traffic and channel mix quality\",\"questions\":[\"Did the 20% traffic growth come from lower-intent channels or audiences, and what is conversion by channel and campaign?\",\"How much of the 0.9 point drop is a mix effect versus a within-channel rate change?\"],\"sub_branches\":[\"Paid acquisition scaled into cheaper or new audiences with lower checkout intent\",\"Promo-seeker, price-comparison or referral traffic rising as a share of sessions\",\"Within-channel conversion change (rate effect) vs channel share change (mix effect) via shift-share decomposition\",\"New vs returning user mix shift\"]},{\"name\":\"Checkout friction and policy changes\",\"questions\":[\"Did any fee, minimum order, promo rule, delivery pricing or checkout UI change go live in the quarter, and does the daily conversion trend break on that date?\",\"Which checkout step (cart review, address, payment, place order) shows the largest stage-to-stage drop?\"],\"sub_branches\":[\"Delivery, service or small-order fee increase surfaced at checkout\",\"Minimum order or promo eligibility change\",\"Release introducing UI, layout or address-validation regression\",\"Payment method or provider change\"]},{\"name\":\"Payment, error and technical reliability\",\"questions\":[\"Did payment failure, promo or address validation error, or checkout latency rise versus baseline?\",\"Are failures concentrated on one provider, device or region?\"],\"sub_branches\":[\"Payment decline, 3DS or provider timeout rate\",\"Promo code and address validation error rates\",\"Checkout page load or API latency\",\"Failure concentration by provider, device or delivery zone\"]},{\"name\":\"Segment and platform differences\",\"questions\":[\"Is the drop concentrated in one platform, app version, device or geography, or is it broad-based?\",\"Did one segment's behavior change enough to drive the blended rate?\"],\"sub_branches\":[\"iOS vs Android app version issues\",\"Web vs app conversion difference\",\"Delivery-zone coverage gaps or geography mix\",\"Customer cohort conversion trend for new vs returning users\"]}],\"branch_logic\":\"The five branches separate the decision question along its causal path: first whether the measured drop is real (measurement), then whether the traffic entering checkout changed (mix), then whether something changed in the checkout offer or flow (friction and policy), then whether checkout technically failed (reliability), and finally where in the user base the effect sits (segment). Every candidate driver in the root cause analysis, including seasonality and competitor pressure, sits inside one of these branches: seasonality and competitor effects appear as mix or segment shifts that are tested through the prior-year comparison and channel controls, so they are not a separate branch. Collectively exhaustive: any change in the conversion ratio must come from the numerator (orders), the denominator (sessions entering checkout), or how they are measured, and the branches cover those. Mutually exclusive as practical: mix versus within-channel rate, and checkout policy versus technical failure, can overlap in a single event (for example a fee release that also raises errors), so the tests use step-level and error-rate data to attribute the effect to one branch or to both explicitly.\",\"highest_leverage_branches\":[\"Traffic and channel mix quality: rated high likelihood in the root cause analysis, and the 20% traffic increase with flat-to-lower orders points here first; a mix effect would change the spend decision directly.\",\"Checkout friction and policy changes: rated high likelihood; a dated step change would be the most actionable fix and is testable within days using the change log.\",\"Measurement and definition validity: must be cleared first because it can invalidate the 4.1% to 3.2% comparison and therefore every other conclusion; it is a gate, not a driver, but it is fast to test.\"],\"mece_check\":\"Overlap found: 'Payment, error and technical reliability' and 'Checkout friction and policy changes' both cover checkout-step failures, for example a release that adds validation errors. Fix: friction and policy covers intentional changes to price, rules or UI; reliability covers unintended failure rates (declines, errors, latency). A change that causes both is tagged to both with the error-rate data deciding the weight. Overlap found: 'Traffic and channel mix' and 'Segment and platform differences' both include new vs returning users. Fix: the new vs returning split sits only in the mix branch, and the segment branch covers platform, device, version and geography. Gap found: the question asks what to do about spend in the meantime, which no branch covered. Fix: the spend decision is a downstream use of the traffic branch result and is recorded as the decision outcome, with the hold or cut options noted in branch_logic and the highest-leverage section rather than a separate branch. Mixed-level issue checked: the seasonality and competitor items were moved from a standalone cause into the mix and segment tests, because they are explanations to test rather than separate structural drivers. Limit: the tree is assumption-led since no uploaded data was reviewed, and the branch ranking should be revisited after the reconciliation and shift-share tests.\"}\n```",
+        "data": {
+          "branch_logic": "The five branches separate the decision question along its causal path: first whether the measured drop is real (measurement), then whether the traffic entering checkout changed (mix), then whether something changed in the checkout offer or flow (friction and policy), then whether checkout technically failed (reliability), and finally where in the user base the effect sits (segment). Every candidate driver in the root cause analysis, including seasonality and competitor pressure, sits inside one of these branches: seasonality and competitor effects appear as mix or segment shifts that are tested through the prior-year comparison and channel controls, so they are not a separate branch. Collectively exhaustive: any change in the conversion ratio must come from the numerator (orders), the denominator (sessions entering checkout), or how they are measured, and the branches cover those. Mutually exclusive as practical: mix versus within-channel rate, and checkout policy versus technical failure, can overlap in a single event (for example a fee release that also raises errors), so the tests use step-level and error-rate data to attribute the effect to one branch or to both explicitly.",
+          "branches": [
+            {
+              "name": "Measurement and definition validity",
+              "questions": [
+                "Did the conversion metric itself change (tracking, event schema, denominator, attribution window) so that the 4.1% and 3.2% are not comparable?",
+                "Do analytics checkout-complete counts reconcile with backend or finance order counts in both quarters?"
+              ],
+              "sub_branches": [
+                "Analytics SDK or event schema change at checkout steps (missing or duplicated events)",
+                "Denominator definition change (sessions vs cart vs app opens)",
+                "Attribution window or deduplication change",
+                "Gap between analytics and finance order counts moved between quarters"
+              ]
+            },
+            {
+              "name": "Traffic and channel mix quality",
+              "questions": [
+                "Did the 20% traffic growth come from lower-intent channels or audiences, and what is conversion by channel and campaign?",
+                "How much of the 0.9 point drop is a mix effect versus a within-channel rate change?"
+              ],
+              "sub_branches": [
+                "Paid acquisition scaled into cheaper or new audiences with lower checkout intent",
+                "Promo-seeker, price-comparison or referral traffic rising as a share of sessions",
+                "Within-channel conversion change (rate effect) vs channel share change (mix effect) via shift-share decomposition",
+                "New vs returning user mix shift"
+              ]
+            },
+            {
+              "name": "Checkout friction and policy changes",
+              "questions": [
+                "Did any fee, minimum order, promo rule, delivery pricing or checkout UI change go live in the quarter, and does the daily conversion trend break on that date?",
+                "Which checkout step (cart review, address, payment, place order) shows the largest stage-to-stage drop?"
+              ],
+              "sub_branches": [
+                "Delivery, service or small-order fee increase surfaced at checkout",
+                "Minimum order or promo eligibility change",
+                "Release introducing UI, layout or address-validation regression",
+                "Payment method or provider change"
+              ]
+            },
+            {
+              "name": "Payment, error and technical reliability",
+              "questions": [
+                "Did payment failure, promo or address validation error, or checkout latency rise versus baseline?",
+                "Are failures concentrated on one provider, device or region?"
+              ],
+              "sub_branches": [
+                "Payment decline, 3DS or provider timeout rate",
+                "Promo code and address validation error rates",
+                "Checkout page load or API latency",
+                "Failure concentration by provider, device or delivery zone"
+              ]
+            },
+            {
+              "name": "Segment and platform differences",
+              "questions": [
+                "Is the drop concentrated in one platform, app version, device or geography, or is it broad-based?",
+                "Did one segment's behavior change enough to drive the blended rate?"
+              ],
+              "sub_branches": [
+                "iOS vs Android app version issues",
+                "Web vs app conversion difference",
+                "Delivery-zone coverage gaps or geography mix",
+                "Customer cohort conversion trend for new vs returning users"
+              ]
+            }
+          ],
+          "highest_leverage_branches": [
+            "Traffic and channel mix quality: rated high likelihood in the root cause analysis, and the 20% traffic increase with flat-to-lower orders points here first; a mix effect would change the spend decision directly.",
+            "Checkout friction and policy changes: rated high likelihood; a dated step change would be the most actionable fix and is testable within days using the change log.",
+            "Measurement and definition validity: must be cleared first because it can invalidate the 4.1% to 3.2% comparison and therefore every other conclusion; it is a gate, not a driver, but it is fast to test."
+          ],
+          "mece_check": "Overlap found: 'Payment, error and technical reliability' and 'Checkout friction and policy changes' both cover checkout-step failures, for example a release that adds validation errors. Fix: friction and policy covers intentional changes to price, rules or UI; reliability covers unintended failure rates (declines, errors, latency). A change that causes both is tagged to both with the error-rate data deciding the weight. Overlap found: 'Traffic and channel mix' and 'Segment and platform differences' both include new vs returning users. Fix: the new vs returning split sits only in the mix branch, and the segment branch covers platform, device, version and geography. Gap found: the question asks what to do about spend in the meantime, which no branch covered. Fix: the spend decision is a downstream use of the traffic branch result and is recorded as the decision outcome, with the hold or cut options noted in branch_logic and the highest-leverage section rather than a separate branch. Mixed-level issue checked: the seasonality and competitor items were moved from a standalone cause into the mix and segment tests, because they are explanations to test rather than separate structural drivers. Limit: the tree is assumption-led since no uploaded data was reviewed, and the branch ranking should be revisited after the reconciliation and shift-share tests."
+        },
+        "key": "issue_tree",
+        "title": "MECE Issue Tree"
+      },
+      {
+        "content": "```json\n{\"hypotheses\":[{\"hypothesis\":\"Checkout conversion fell mainly because acquisition shifted toward lower-intent traffic, so the within-channel checkout rate is roughly flat and mix explains at least 60% of the 0.9-point drop.\",\"why_it_matters\":\"If true, the problem is acquisition quality and the right first move is to hold or re-target spend, not to rebuild checkout.\",\"evidence_needed\":\"Shift-share decomposition of conversion by channel and campaign for both quarters, with session share and within-channel conversion for each.\",\"potential_decision_impact\":\"Pause or cut low-intent campaigns and shift budget to high-intent channels; defer checkout engineering work.\",\"disconfirming_evidence\":\"Within-channel conversion falls by more than the blended drop in the high-intent channels, or mix explains less than 40% of the decline.\"},{\"hypothesis\":\"A discrete checkout change (delivery, service or small-order fee, minimum order, promo rule, or release) went live in the quarter and produced a visible step drop in daily conversion on a specific date.\",\"why_it_matters\":\"A dated step change is the most actionable and fastest-to-fix cause, and it can be rolled back quickly.\",\"evidence_needed\":\"Release, pricing and promo change log for the quarter, overlaid on a daily checkout conversion series with the break date identified.\",\"potential_decision_impact\":\"Roll back or modify the specific change, with a stage gate on conversion recovery within 2 weeks.\",\"disconfirming_evidence\":\"Daily conversion declines gradually with no break date, or no pricing or release change coincides with the decline.\"},{\"hypothesis\":\"The largest stage-to-stage drop sits at the payment or place-order step rather than at cart review or address entry.\",\"why_it_matters\":\"Locating the step narrows engineering and product effort to one area and separates friction from intent problems.\",\"evidence_needed\":\"Stage-by-stage funnel (cart, address, payment, review, place order) for both quarters with step-level conversion.\",\"potential_decision_impact\":\"Direct the first fix to the payment or confirmation step; deprioritize other steps until the funnel is re-measured.\",\"disconfirming_evidence\":\"The largest relative drop is at an early stage (cart or address), or step-level rates are flat and the loss appears only in the blended figure.\"},{\"hypothesis\":\"Part of the reported drop is a measurement or definition artifact, so true conversion has fallen by less than 0.9 points (under 0.5 points).\",\"why_it_matters\":\"If the baseline is not comparable, every spend and product decision built on it is misdirected.\",\"evidence_needed\":\"Reconciliation of analytics checkout-complete counts with backend or finance order counts for both quarters, plus a log of SDK, event schema and dashboard definition changes.\",\"potential_decision_impact\":\"Reset the baseline before any spend decision is locked; if the artifact is large, stop the checkout fix and repair tracking first.\",\"disconfirming_evidence\":\"The analytics-to-finance order gap is stable across both quarters and no tracking or definition change was logged.\"},{\"hypothesis\":\"Payment failure, promo or address validation errors, or checkout latency rose versus the pre-drop baseline, and that rise accounts for at least half of the lost completions.\",\"why_it_matters\":\"Technical failures look like customer abandonment and are often fixable within days, with a clear error-rate target.\",\"evidence_needed\":\"Weekly payment decline, 3DS and provider timeout rates; promo and address error rates; checkout latency by platform and provider, versus baseline.\",\"potential_decision_impact\":\"Prioritize an error-handling or provider fix and set a weekly error-rate target as the stage gate.\",\"disconfirming_evidence\":\"Error and failure rates are flat within normal variance versus baseline across all platforms and providers.\"},{\"hypothesis\":\"The drop is concentrated in one platform, app version or device cohort (for example one Android release), and that segment explains at least 70% of the decline.\",\"why_it_matters\":\"Blended averages can hide a single broken segment; fixing that segment would recover most of the loss at low cost.\",\"evidence_needed\":\"Conversion by platform, app version, device, web vs app, and new vs returning users for both quarters.\",\"potential_decision_impact\":\"Target a hotfix or version rollback to the affected segment rather than a broad checkout redesign.\",\"disconfirming_evidence\":\"Conversion falls by a similar amount across all platforms, versions and user types.\"},{\"hypothesis\":\"New customers convert at checkout materially below returning customers, and the growth in new-customer share explains most of the blended decline.\",\"why_it_matters\":\"It links the acquisition decision to a checkout outcome and tells the team whether to change acquisition or onboarding.\",\"evidence_needed\":\"Checkout conversion by new vs returning user and their share of sessions for both quarters.\",\"potential_decision_impact\":\"If confirmed, invest in first-order incentives or onboarding for new users; if not, keep acquisition spend and focus on checkout.\",\"disconfirming_evidence\":\"Returning-user conversion also falls by a similar amount, or new-user share of sessions did not rise materially.\"},{\"hypothesis\":\"Seasonality or competitor promotions explain less than 20% of the decline, because the same quarter last year showed no comparable drop.\",\"why_it_matters\":\"Without this test, the team may attribute an internal problem to external conditions and delay action.\",\"evidence_needed\":\"Same-quarter prior-year conversion trend and a log of competitor pricing and promotion activity in the period.\",\"potential_decision_impact\":\"If external factors are large, lower the urgency of checkout fixes and focus on monitoring; if small, proceed with internal fixes.\",\"disconfirming_evidence\":\"Prior-year same quarter shows a comparable seasonal dip of similar size, or a competitor promotion launched at the same time as the drop.\"}],\"hypothesis_tree\":[{\"branch\":\"Measurement and definition validity\",\"hypotheses\":[\"Part of the reported drop is a measurement or definition artifact, so true conversion has fallen by less than 0.9 points (under 0.5 points).\"],\"evidence_needed\":[\"Analytics-to-finance order reconciliation for both quarters\",\"Log of SDK, event schema and dashboard definition changes\"],\"decision_link\":\"Gate: reset the baseline before locking any spend or product decision.\"},{\"branch\":\"Traffic and channel mix quality\",\"hypotheses\":[\"Checkout conversion fell mainly because acquisition shifted toward lower-intent traffic, so the within-channel checkout rate is roughly flat and mix explains at least 60% of the 0.9-point drop.\",\"New customers convert at checkout materially below returning customers, and the growth in new-customer share explains most of the blended decline.\"],\"evidence_needed\":[\"Shift-share decomposition by channel and campaign\",\"Conversion by new vs returning user and session share over time\"],\"decision_link\":\"Hold, cut or re-target low-intent acquisition spend; if not confirmed, keep spend and focus on checkout.\"},{\"branch\":\"Checkout friction and policy changes\",\"hypotheses\":[\"A discrete checkout change (delivery, service or small-order fee, minimum order, promo rule, or release) went live in the quarter and produced a visible step drop in daily conversion on a specific date.\",\"The largest stage-to-stage drop sits at the payment or place-order step rather than at cart review or address entry.\"],\"evidence_needed\":[\"Release, pricing and promo change log overlaid on daily conversion\",\"Stage-by-stage funnel for both quarters\"],\"decision_link\":\"Roll back or modify the dated change, or fix the step with the largest drop first.\"},{\"branch\":\"Payment, error and technical reliability\",\"hypotheses\":[\"Payment failure, promo or address validation errors, or checkout latency rose versus the pre-drop baseline, and that rise accounts for at least half of the lost completions.\"],\"evidence_needed\":[\"Weekly payment, promo, address error and latency rates versus baseline, by provider and platform\"],\"decision_link\":\"Prioritize provider or error-handling fix with a weekly error-rate target.\"},{\"branch\":\"Segment and platform differences\",\"hypotheses\":[\"The drop is concentrated in one platform, app version or device cohort, and that segment explains at least 70% of the decline.\"],\"evidence_needed\":[\"Conversion by platform, app version, device and web vs app for both quarters\"],\"decision_link\":\"Targeted hotfix or version rollback for the affected segment instead of a broad checkout redesign.\"},{\"branch\":\"External context (tested within mix and segment branches)\",\"hypotheses\":[\"Seasonality or competitor promotions explain less than 20% of the decline, because the same quarter last year showed no comparable drop.\"],\"evidence_needed\":[\"Prior-year same-quarter conversion trend\",\"Competitor promotion log for the period\"],\"decision_link\":\"Sets urgency: a large external effect lowers the urgency of internal fixes.\"}],\"initial_lean\":\"Assumption-led, no uploaded data reviewed: the most likely explanation is a combination of acquisition mix shift toward lower-intent traffic and a discrete checkout friction change, with a measurement artifact that must be ruled out first. The first move is a two-week diagnostic: reconcile order counts, then run the channel mix and dated change-log tests. Hold incremental low-intent acquisition spend until the mix test is complete, and do not commit to a checkout rebuild until the step and segment data locate the drop.\"}\n```",
+        "data": {
+          "hypotheses": [
+            {
+              "disconfirming_evidence": "Within-channel conversion falls by more than the blended drop in the high-intent channels, or mix explains less than 40% of the decline.",
+              "evidence_needed": "Shift-share decomposition of conversion by channel and campaign for both quarters, with session share and within-channel conversion for each.",
+              "hypothesis": "Checkout conversion fell mainly because acquisition shifted toward lower-intent traffic, so the within-channel checkout rate is roughly flat and mix explains at least 60% of the 0.9-point drop.",
+              "potential_decision_impact": "Pause or cut low-intent campaigns and shift budget to high-intent channels; defer checkout engineering work.",
+              "why_it_matters": "If true, the problem is acquisition quality and the right first move is to hold or re-target spend, not to rebuild checkout."
+            },
+            {
+              "disconfirming_evidence": "Daily conversion declines gradually with no break date, or no pricing or release change coincides with the decline.",
+              "evidence_needed": "Release, pricing and promo change log for the quarter, overlaid on a daily checkout conversion series with the break date identified.",
+              "hypothesis": "A discrete checkout change (delivery, service or small-order fee, minimum order, promo rule, or release) went live in the quarter and produced a visible step drop in daily conversion on a specific date.",
+              "potential_decision_impact": "Roll back or modify the specific change, with a stage gate on conversion recovery within 2 weeks.",
+              "why_it_matters": "A dated step change is the most actionable and fastest-to-fix cause, and it can be rolled back quickly."
+            },
+            {
+              "disconfirming_evidence": "The largest relative drop is at an early stage (cart or address), or step-level rates are flat and the loss appears only in the blended figure.",
+              "evidence_needed": "Stage-by-stage funnel (cart, address, payment, review, place order) for both quarters with step-level conversion.",
+              "hypothesis": "The largest stage-to-stage drop sits at the payment or place-order step rather than at cart review or address entry.",
+              "potential_decision_impact": "Direct the first fix to the payment or confirmation step; deprioritize other steps until the funnel is re-measured.",
+              "why_it_matters": "Locating the step narrows engineering and product effort to one area and separates friction from intent problems."
+            },
+            {
+              "disconfirming_evidence": "The analytics-to-finance order gap is stable across both quarters and no tracking or definition change was logged.",
+              "evidence_needed": "Reconciliation of analytics checkout-complete counts with backend or finance order counts for both quarters, plus a log of SDK, event schema and dashboard definition changes.",
+              "hypothesis": "Part of the reported drop is a measurement or definition artifact, so true conversion has fallen by less than 0.9 points (under 0.5 points).",
+              "potential_decision_impact": "Reset the baseline before any spend decision is locked; if the artifact is large, stop the checkout fix and repair tracking first.",
+              "why_it_matters": "If the baseline is not comparable, every spend and product decision built on it is misdirected."
+            },
+            {
+              "disconfirming_evidence": "Error and failure rates are flat within normal variance versus baseline across all platforms and providers.",
+              "evidence_needed": "Weekly payment decline, 3DS and provider timeout rates; promo and address error rates; checkout latency by platform and provider, versus baseline.",
+              "hypothesis": "Payment failure, promo or address validation errors, or checkout latency rose versus the pre-drop baseline, and that rise accounts for at least half of the lost completions.",
+              "potential_decision_impact": "Prioritize an error-handling or provider fix and set a weekly error-rate target as the stage gate.",
+              "why_it_matters": "Technical failures look like customer abandonment and are often fixable within days, with a clear error-rate target."
+            },
+            {
+              "disconfirming_evidence": "Conversion falls by a similar amount across all platforms, versions and user types.",
+              "evidence_needed": "Conversion by platform, app version, device, web vs app, and new vs returning users for both quarters.",
+              "hypothesis": "The drop is concentrated in one platform, app version or device cohort (for example one Android release), and that segment explains at least 70% of the decline.",
+              "potential_decision_impact": "Target a hotfix or version rollback to the affected segment rather than a broad checkout redesign.",
+              "why_it_matters": "Blended averages can hide a single broken segment; fixing that segment would recover most of the loss at low cost."
+            },
+            {
+              "disconfirming_evidence": "Returning-user conversion also falls by a similar amount, or new-user share of sessions did not rise materially.",
+              "evidence_needed": "Checkout conversion by new vs returning user and their share of sessions for both quarters.",
+              "hypothesis": "New customers convert at checkout materially below returning customers, and the growth in new-customer share explains most of the blended decline.",
+              "potential_decision_impact": "If confirmed, invest in first-order incentives or onboarding for new users; if not, keep acquisition spend and focus on checkout.",
+              "why_it_matters": "It links the acquisition decision to a checkout outcome and tells the team whether to change acquisition or onboarding."
+            },
+            {
+              "disconfirming_evidence": "Prior-year same quarter shows a comparable seasonal dip of similar size, or a competitor promotion launched at the same time as the drop.",
+              "evidence_needed": "Same-quarter prior-year conversion trend and a log of competitor pricing and promotion activity in the period.",
+              "hypothesis": "Seasonality or competitor promotions explain less than 20% of the decline, because the same quarter last year showed no comparable drop.",
+              "potential_decision_impact": "If external factors are large, lower the urgency of checkout fixes and focus on monitoring; if small, proceed with internal fixes.",
+              "why_it_matters": "Without this test, the team may attribute an internal problem to external conditions and delay action."
+            }
+          ],
+          "hypothesis_tree": [
+            {
+              "branch": "Measurement and definition validity",
+              "decision_link": "Gate: reset the baseline before locking any spend or product decision.",
+              "evidence_needed": [
+                "Analytics-to-finance order reconciliation for both quarters",
+                "Log of SDK, event schema and dashboard definition changes"
+              ],
+              "hypotheses": [
+                "Part of the reported drop is a measurement or definition artifact, so true conversion has fallen by less than 0.9 points (under 0.5 points)."
+              ]
+            },
+            {
+              "branch": "Traffic and channel mix quality",
+              "decision_link": "Hold, cut or re-target low-intent acquisition spend; if not confirmed, keep spend and focus on checkout.",
+              "evidence_needed": [
+                "Shift-share decomposition by channel and campaign",
+                "Conversion by new vs returning user and session share over time"
+              ],
+              "hypotheses": [
+                "Checkout conversion fell mainly because acquisition shifted toward lower-intent traffic, so the within-channel checkout rate is roughly flat and mix explains at least 60% of the 0.9-point drop.",
+                "New customers convert at checkout materially below returning customers, and the growth in new-customer share explains most of the blended decline."
+              ]
+            },
+            {
+              "branch": "Checkout friction and policy changes",
+              "decision_link": "Roll back or modify the dated change, or fix the step with the largest drop first.",
+              "evidence_needed": [
+                "Release, pricing and promo change log overlaid on daily conversion",
+                "Stage-by-stage funnel for both quarters"
+              ],
+              "hypotheses": [
+                "A discrete checkout change (delivery, service or small-order fee, minimum order, promo rule, or release) went live in the quarter and produced a visible step drop in daily conversion on a specific date.",
+                "The largest stage-to-stage drop sits at the payment or place-order step rather than at cart review or address entry."
+              ]
+            },
+            {
+              "branch": "Payment, error and technical reliability",
+              "decision_link": "Prioritize provider or error-handling fix with a weekly error-rate target.",
+              "evidence_needed": [
+                "Weekly payment, promo, address error and latency rates versus baseline, by provider and platform"
+              ],
+              "hypotheses": [
+                "Payment failure, promo or address validation errors, or checkout latency rose versus the pre-drop baseline, and that rise accounts for at least half of the lost completions."
+              ]
+            },
+            {
+              "branch": "Segment and platform differences",
+              "decision_link": "Targeted hotfix or version rollback for the affected segment instead of a broad checkout redesign.",
+              "evidence_needed": [
+                "Conversion by platform, app version, device and web vs app for both quarters"
+              ],
+              "hypotheses": [
+                "The drop is concentrated in one platform, app version or device cohort, and that segment explains at least 70% of the decline."
+              ]
+            },
+            {
+              "branch": "External context (tested within mix and segment branches)",
+              "decision_link": "Sets urgency: a large external effect lowers the urgency of internal fixes.",
+              "evidence_needed": [
+                "Prior-year same-quarter conversion trend",
+                "Competitor promotion log for the period"
+              ],
+              "hypotheses": [
+                "Seasonality or competitor promotions explain less than 20% of the decline, because the same quarter last year showed no comparable drop."
+              ]
+            }
+          ],
+          "initial_lean": "Assumption-led, no uploaded data reviewed: the most likely explanation is a combination of acquisition mix shift toward lower-intent traffic and a discrete checkout friction change, with a measurement artifact that must be ruled out first. The first move is a two-week diagnostic: reconcile order counts, then run the channel mix and dated change-log tests. Hold incremental low-intent acquisition spend until the mix test is complete, and do not commit to a checkout rebuild until the step and segment data locate the drop."
+        },
+        "key": "hypotheses",
+        "title": "Key Hypotheses"
+      },
+      {
+        "content": "```json\n{\"key_insights\":[\"Completed orders likely fell about 6% despite 20% more traffic, so extra acquisition spend is currently buying less revenue. Hold incremental low-intent spend until a channel mix test confirms or rules out acquisition quality as the cause.\",\"Three explanations fit the pattern: acquisition mix shift, a dated checkout change, or a tracking artifact, and each needs a different fix. Reconcile analytics orders with finance data first, because a tracking error would reset the baseline.\",\"The checkout stage and segment where the drop sits is unknown, so engineering effort is not yet justified. Run a stage and platform decomposition within two weeks before committing to a checkout rebuild.\",\"A dated fee, minimum-order, promo or release change would show as a step in daily conversion, which makes it the fastest fix if found. Overlay the change log on daily conversion to test for a break date.\",\"The business case cannot be sized yet because no financial assumption table, capacity model or pilot design was supplied. Set the payback threshold and budget ceiling before any spend decision is locked.\"],\"observations\":[\"Checkout conversion fell from 4.1% to 3.2%, a relative decline of about 22% or roughly 0.9 percentage points, over the last quarter (management-provided).\",\"Traffic grew about 20% over the same period (management-provided).\",\"Implied completed orders fell about 6%, computed as 1.20 x 3.2 / 4.1 minus 1, assuming conversion equals orders divided by sessions (computed, not verified against order data).\",\"No geography, platform, device, channel, cohort, or checkout-stage split was supplied.\",\"No release, pricing, fee, minimum-order, or promo change log was supplied for the quarter.\",\"No uploaded data profile, saved data analysis result, financial assumption table, support capacity model, or pilot design was present in the context.\"],\"supporting_evidence\":[\"The 22% relative drop and 20% traffic growth are management-provided figures; the approximately 6% order decline is a model computation from those figures (assumption-led on definition).\",\"The mix-shift hypothesis is directionally consistent with traffic outpacing orders, but this is an inference from aggregates, not a measured channel result (assumption).\",\"The dated-change hypothesis rests on the typical signature of a sharp step change in checkout conversion; no change log has been reviewed (assumption).\",\"The tracking-artifact hypothesis is flagged because the brief gives no reconciliation of analytics orders with finance data (assumption).\",\"No uploaded data profile or saved analysis result exists, so every insight is assumption-led and no finding is data-backed.\"],\"business_implications\":[\"Acquisition spend should be treated as at risk until its conversion quality is measured, since each added session is currently converting at a lower rate.\",\"The first two weeks should be a diagnostic, not a build, because the cheapest correct fix depends on which driver the data confirms.\",\"If a tracking artifact is confirmed, part of the 0.9-point drop is not real and the spend and product decisions built on it must be reset.\",\"If a single dated change is confirmed, rollback may recover conversion faster than any acquisition or redesign option.\",\"Without a payback threshold and budget ceiling, no spend pause, hold, or continue decision can be tied to economics.\"],\"confidence_level\":\"low\",\"limitations\":[\"No uploaded data was reviewed; all findings are assumption-led and derived only from the management-provided percentages.\",\"Conversion is assumed to equal orders divided by sessions; the definition and whether tracking changed last quarter are unknown.\",\"No segment, channel, platform, device, cohort, or stage-level data was supplied, so mix effects and concentrated drops cannot be separated from aggregate change.\",\"Quarter-on-quarter comparison has no seasonality control; prior-year same-quarter data was not supplied.\",\"Correlation with traffic growth does not establish causation; the mix, change, and measurement explanations are not mutually tested yet.\",\"The deterministic financial assumption table, support capacity model, and pilot design sections referenced in the instructions were not present in the context, so no computed economics, capacity ceiling, or break-even penetration can be cited or reconciled.\"],\"recommended_actions\":[\"Within days 1 to 3, reconcile analytics checkout-complete counts with backend or finance order counts for both quarters to rule a measurement artifact in or out (ties to the tracking insight).\",\"Within days 1 to 5, pull the release, fee, minimum-order, promo and payment change log and overlay it on daily checkout conversion to find any break date (ties to the dated-change insight).\",\"Within week 1, run a stage-by-stage and platform or segment decomposition of conversion for both quarters to locate the drop (ties to the checkout location insight).\",\"Within week 1, run a shift-share decomposition by channel and campaign; hold or re-target low-intent campaigns only if mix explains most of the drop (ties to the acquisition quality insight).\",\"Before any spend decision, agree the payback threshold, budget ceiling and stage gate with the decision owner, and supply the missing economics inputs (ties to the business case insight).\"],\"hypothesis_support_status\":[{\"hypothesis\":\"Acquisition mix shift toward lower-intent traffic explains at least 60% of the decline.\",\"status\":\"partially_supported\",\"rationale\":\"Traffic growing 20% while orders fell about 6% is directionally consistent with lower-intent acquisition, but no channel-level data was reviewed, so the share of the decline is unknown.\"},{\"hypothesis\":\"A discrete checkout change (fee, minimum order, promo rule or release) created a visible step drop on a specific date.\",\"status\":\"inconclusive\",\"rationale\":\"Plausible given the sharp quarter-wide drop at checkout, but no change log or daily series was supplied to locate a break date.\"},{\"hypothesis\":\"The largest stage-to-stage drop sits at the payment or place-order step.\",\"status\":\"inconclusive\",\"rationale\":\"No stage-level funnel data was supplied, so the location of the largest drop cannot be assessed.\"},{\"hypothesis\":\"Part of the reported drop is a measurement or definition artifact.\",\"status\":\"inconclusive\",\"rationale\":\"The conversion definition and tracking stability are unknown and no analytics-to-finance reconciliation was provided, so the size of any artifact cannot be estimated.\"},{\"hypothesis\":\"Payment, promo, address validation errors or latency explain at least half of lost completions.\",\"status\":\"inconclusive\",\"rationale\":\"No error or failure rate data was supplied to compare against a pre-drop baseline.\"},{\"hypothesis\":\"One platform, app version or device cohort explains at least 70% of the decline.\",\"status\":\"inconclusive\",\"rationale\":\"No segment split was supplied, so concentration in one segment can neither be confirmed nor excluded.\"},{\"hypothesis\":\"New customers convert materially below returning customers, and rising new-customer share explains most of the decline.\",\"status\":\"inconclusive\",\"rationale\":\"No new versus returning split or session share data was supplied.\"},{\"hypothesis\":\"Seasonality or competitor promotions explain less than 20% of the decline.\",\"status\":\"inconclusive\",\"rationale\":\"No prior-year same-quarter data or competitor promotion log was supplied to test this.\"}]}\n```",
+        "data": {
+          "business_implications": [
+            "Acquisition spend should be treated as at risk until its conversion quality is measured, since each added session is currently converting at a lower rate.",
+            "The first two weeks should be a diagnostic, not a build, because the cheapest correct fix depends on which driver the data confirms.",
+            "If a tracking artifact is confirmed, part of the 0.9-point drop is not real and the spend and product decisions built on it must be reset.",
+            "If a single dated change is confirmed, rollback may recover conversion faster than any acquisition or redesign option.",
+            "Without a payback threshold and budget ceiling, no spend pause, hold, or continue decision can be tied to economics."
+          ],
+          "confidence_level": "low",
+          "hypothesis_support_status": [
+            {
+              "hypothesis": "Acquisition mix shift toward lower-intent traffic explains at least 60% of the decline.",
+              "rationale": "Traffic growing 20% while orders fell about 6% is directionally consistent with lower-intent acquisition, but no channel-level data was reviewed, so the share of the decline is unknown.",
+              "status": "partially_supported"
+            },
+            {
+              "hypothesis": "A discrete checkout change (fee, minimum order, promo rule or release) created a visible step drop on a specific date.",
+              "rationale": "Plausible given the sharp quarter-wide drop at checkout, but no change log or daily series was supplied to locate a break date.",
+              "status": "inconclusive"
+            },
+            {
+              "hypothesis": "The largest stage-to-stage drop sits at the payment or place-order step.",
+              "rationale": "No stage-level funnel data was supplied, so the location of the largest drop cannot be assessed.",
+              "status": "inconclusive"
+            },
+            {
+              "hypothesis": "Part of the reported drop is a measurement or definition artifact.",
+              "rationale": "The conversion definition and tracking stability are unknown and no analytics-to-finance reconciliation was provided, so the size of any artifact cannot be estimated.",
+              "status": "inconclusive"
+            },
+            {
+              "hypothesis": "Payment, promo, address validation errors or latency explain at least half of lost completions.",
+              "rationale": "No error or failure rate data was supplied to compare against a pre-drop baseline.",
+              "status": "inconclusive"
+            },
+            {
+              "hypothesis": "One platform, app version or device cohort explains at least 70% of the decline.",
+              "rationale": "No segment split was supplied, so concentration in one segment can neither be confirmed nor excluded.",
+              "status": "inconclusive"
+            },
+            {
+              "hypothesis": "New customers convert materially below returning customers, and rising new-customer share explains most of the decline.",
+              "rationale": "No new versus returning split or session share data was supplied.",
+              "status": "inconclusive"
+            },
+            {
+              "hypothesis": "Seasonality or competitor promotions explain less than 20% of the decline.",
+              "rationale": "No prior-year same-quarter data or competitor promotion log was supplied to test this.",
+              "status": "inconclusive"
+            }
+          ],
+          "key_insights": [
+            "Completed orders likely fell about 6% despite 20% more traffic, so extra acquisition spend is currently buying less revenue. Hold incremental low-intent spend until a channel mix test confirms or rules out acquisition quality as the cause.",
+            "Three explanations fit the pattern: acquisition mix shift, a dated checkout change, or a tracking artifact, and each needs a different fix. Reconcile analytics orders with finance data first, because a tracking error would reset the baseline.",
+            "The checkout stage and segment where the drop sits is unknown, so engineering effort is not yet justified. Run a stage and platform decomposition within two weeks before committing to a checkout rebuild.",
+            "A dated fee, minimum-order, promo or release change would show as a step in daily conversion, which makes it the fastest fix if found. Overlay the change log on daily conversion to test for a break date.",
+            "The business case cannot be sized yet because no financial assumption table, capacity model or pilot design was supplied. Set the payback threshold and budget ceiling before any spend decision is locked."
+          ],
+          "limitations": [
+            "No uploaded data was reviewed; all findings are assumption-led and derived only from the management-provided percentages.",
+            "Conversion is assumed to equal orders divided by sessions; the definition and whether tracking changed last quarter are unknown.",
+            "No segment, channel, platform, device, cohort, or stage-level data was supplied, so mix effects and concentrated drops cannot be separated from aggregate change.",
+            "Quarter-on-quarter comparison has no seasonality control; prior-year same-quarter data was not supplied.",
+            "Correlation with traffic growth does not establish causation; the mix, change, and measurement explanations are not mutually tested yet.",
+            "The deterministic financial assumption table, support capacity model, and pilot design sections referenced in the instructions were not present in the context, so no computed economics, capacity ceiling, or break-even penetration can be cited or reconciled."
+          ],
+          "observations": [
+            "Checkout conversion fell from 4.1% to 3.2%, a relative decline of about 22% or roughly 0.9 percentage points, over the last quarter (management-provided).",
+            "Traffic grew about 20% over the same period (management-provided).",
+            "Implied completed orders fell about 6%, computed as 1.20 x 3.2 / 4.1 minus 1, assuming conversion equals orders divided by sessions (computed, not verified against order data).",
+            "No geography, platform, device, channel, cohort, or checkout-stage split was supplied.",
+            "No release, pricing, fee, minimum-order, or promo change log was supplied for the quarter.",
+            "No uploaded data profile, saved data analysis result, financial assumption table, support capacity model, or pilot design was present in the context."
+          ],
+          "recommended_actions": [
+            "Within days 1 to 3, reconcile analytics checkout-complete counts with backend or finance order counts for both quarters to rule a measurement artifact in or out (ties to the tracking insight).",
+            "Within days 1 to 5, pull the release, fee, minimum-order, promo and payment change log and overlay it on daily checkout conversion to find any break date (ties to the dated-change insight).",
+            "Within week 1, run a stage-by-stage and platform or segment decomposition of conversion for both quarters to locate the drop (ties to the checkout location insight).",
+            "Within week 1, run a shift-share decomposition by channel and campaign; hold or re-target low-intent campaigns only if mix explains most of the drop (ties to the acquisition quality insight).",
+            "Before any spend decision, agree the payback threshold, budget ceiling and stage gate with the decision owner, and supply the missing economics inputs (ties to the business case insight)."
+          ],
+          "supporting_evidence": [
+            "The 22% relative drop and 20% traffic growth are management-provided figures; the approximately 6% order decline is a model computation from those figures (assumption-led on definition).",
+            "The mix-shift hypothesis is directionally consistent with traffic outpacing orders, but this is an inference from aggregates, not a measured channel result (assumption).",
+            "The dated-change hypothesis rests on the typical signature of a sharp step change in checkout conversion; no change log has been reviewed (assumption).",
+            "The tracking-artifact hypothesis is flagged because the brief gives no reconciliation of analytics orders with finance data (assumption).",
+            "No uploaded data profile or saved analysis result exists, so every insight is assumption-led and no finding is data-backed."
+          ]
+        },
+        "key": "insight_synthesis",
+        "title": "Insight Synthesis"
+      },
+      {
+        "content": "Weighted scores below are computed in code from the criterion scores; quote them, do not re-derive them.\n\nCriteria and weights: Speed to impact 25%, Diagnostic certainty 25%, Cash at risk 20%, Feasibility with current capacity 15%, Value if correct 15%\n\n| Rank | Option | Weighted score (1-5) | Key risk |\n|---:|---|---:|---|\n| 1 | Two-week diagnostic and hold on low-intent spend | 4.10 | Diagnosis slips past two weeks or yields a mixed picture, delaying the fix while holding spend reduces reach in a growth-dependent channel. |\n| 2 | Staged pilot: roll back or fix the most likely checkout change | 3.60 | No discrete change is confirmed, or the pilot rollback reverses a fee or policy change that was intended for margin reasons. |\n| 3 | Do nothing and keep current acquisition and checkout (do nothing) | 1.60 | Acquisition spend continues to buy lower-value sessions while a fixable checkout defect or tracking error goes unnoticed. |\n| 4 | Full checkout rebuild now | 1.15 | Large sunk cost for a fix aimed at the wrong stage, while the actual driver (mix shift or tracking) remains untouched. |\n\nLeading option: Two-week diagnostic and hold on low-intent spend (margin 0.50)\nDecisive trade-off: Spend two weeks confirming the cause and holding low-intent spend, or act now on the most likely checkout fix and risk misdirected effort if the drop is mix or measurement.",
+        "data": {
+          "criteria": [
+            {
+              "name": "Speed to impact",
+              "rationale": "Checkout conversion recovery is time-sensitive, and wasted acquisition spend accrues each week the drop persists.",
+              "weight_pct": 25.0
+            },
+            {
+              "name": "Diagnostic certainty",
+              "rationale": "Three explanations (mix shift, dated checkout change, tracking artifact) need different fixes, so acting before diagnosis risks misdirected effort.",
+              "weight_pct": 25.0
+            },
+            {
+              "name": "Cash at risk",
+              "rationale": "Incremental acquisition spend is currently buying less revenue, so limiting spend exposure protects unit economics.",
+              "weight_pct": 20.0
+            },
+            {
+              "name": "Feasibility with current capacity",
+              "rationale": "No engineering capacity or budget ceiling was supplied, so options must be scoped to a two-week diagnostic or a small fix.",
+              "weight_pct": 15.0
+            },
+            {
+              "name": "Value if correct",
+              "rationale": "Recovering checkout conversion to 3.9% or higher is the target outcome; value depends on which driver is confirmed.",
+              "weight_pct": 15.0
+            }
+          ],
+          "decisive_tradeoff": "Spend two weeks confirming the cause and holding low-intent spend, or act now on the most likely checkout fix and risk misdirected effort if the drop is mix or measurement.",
+          "leading_option": "Two-week diagnostic and hold on low-intent spend",
+          "margin_over_next": 0.5,
+          "options": [
+            {
+              "description": "Reconcile analytics with finance orders, overlay the change log on daily conversion, run channel-mix and stage/segment decompositions, and hold or cut campaigns with the lowest conversion while the diagnostic runs.",
+              "is_do_nothing": false,
+              "key_risk": "Diagnosis slips past two weeks or yields a mixed picture, delaying the fix while holding spend reduces reach in a growth-dependent channel.",
+              "option": "Two-week diagnostic and hold on low-intent spend",
+              "rank": 1,
+              "scores": [
+                {
+                  "criterion": "Speed to impact",
+                  "rationale": "Diagnostics complete within two weeks, and holding low-intent spend limits losses from the first week onward.",
+                  "score": 4
+                },
+                {
+                  "criterion": "Diagnostic certainty",
+                  "rationale": "Directly tests all three leading explanations and targets the success criterion of attributing at least 70% of the decline to one or two drivers.",
+                  "score": 5
+                },
+                {
+                  "criterion": "Cash at risk",
+                  "rationale": "Holding incremental low-intent spend caps exposure while the cause is found; no fixed build cost is committed.",
+                  "score": 4
+                },
+                {
+                  "criterion": "Feasibility with current capacity",
+                  "rationale": "Mostly analyst and data work with limited engineering support; budget ceiling and capacity were not supplied, so this is assumed feasible.",
+                  "score": 4
+                },
+                {
+                  "criterion": "Value if correct",
+                  "rationale": "Value is indirect: the diagnostic does not itself lift conversion, but it sets up the right fix and reset baseline.",
+                  "score": 3
+                }
+              ],
+              "weighted_score": 4.1
+            },
+            {
+              "description": "After the change-log overlay, roll back or patch a confirmed fee, minimum-order, promo or release change on a controlled share of traffic, with a stage gate on conversion and error rates.",
+              "is_do_nothing": false,
+              "key_risk": "No discrete change is confirmed, or the pilot rollback reverses a fee or policy change that was intended for margin reasons.",
+              "option": "Staged pilot: roll back or fix the most likely checkout change",
+              "rank": 2,
+              "scores": [
+                {
+                  "criterion": "Speed to impact",
+                  "rationale": "A rollback of a dated change can recover conversion quickly, provided the change is identified early.",
+                  "score": 4
+                },
+                {
+                  "criterion": "Diagnostic certainty",
+                  "rationale": "Depends on a change being found; if no dated change exists, the pilot has no clear target and certainty stays low.",
+                  "score": 3
+                },
+                {
+                  "criterion": "Cash at risk",
+                  "rationale": "Limited traffic share and reversible changes keep downside small; spend ceiling is not yet set.",
+                  "score": 4
+                },
+                {
+                  "criterion": "Feasibility with current capacity",
+                  "rationale": "Requires engineering or pricing-team time that has not been sized; feasibility depends on the change identified.",
+                  "score": 3
+                },
+                {
+                  "criterion": "Value if correct",
+                  "rationale": "A confirmed checkout regression is the highest-value outcome, since restoring conversion recovers orders without added traffic.",
+                  "score": 4
+                }
+              ],
+              "weighted_score": 3.6
+            },
+            {
+              "description": "Continue current acquisition spend and checkout operations without new diagnostics or changes until the next quarterly review.",
+              "is_do_nothing": true,
+              "key_risk": "Acquisition spend continues to buy lower-value sessions while a fixable checkout defect or tracking error goes unnoticed.",
+              "option": "Do nothing and keep current acquisition and checkout",
+              "rank": 3,
+              "scores": [
+                {
+                  "criterion": "Speed to impact",
+                  "rationale": "No action means no recovery; conversion stays near 3.2% and completed orders stay about 6% below the prior baseline.",
+                  "score": 1
+                },
+                {
+                  "criterion": "Diagnostic certainty",
+                  "rationale": "No reconciliation, decomposition or change-log review occurs, so the cause stays unknown.",
+                  "score": 1
+                },
+                {
+                  "criterion": "Cash at risk",
+                  "rationale": "Acquisition spend keeps scaling into lower conversion, so cash exposure grows with each week of traffic growth.",
+                  "score": 1
+                },
+                {
+                  "criterion": "Feasibility with current capacity",
+                  "rationale": "Requires no additional team time or engineering capacity.",
+                  "score": 5
+                },
+                {
+                  "criterion": "Value if correct",
+                  "rationale": "Preserves the status quo, which forgoes any recovery toward 3.9% or higher.",
+                  "score": 1
+                }
+              ],
+              "weighted_score": 1.6
+            },
+            {
+              "description": "Commission a broad redesign of checkout flow, payment and address handling before the cause is known.",
+              "is_do_nothing": false,
+              "key_risk": "Large sunk cost for a fix aimed at the wrong stage, while the actual driver (mix shift or tracking) remains untouched.",
+              "option": "Full checkout rebuild now",
+              "rank": 4,
+              "scores": [
+                {
+                  "criterion": "Speed to impact",
+                  "rationale": "A rebuild takes months; no recovery occurs within the 8-week success window.",
+                  "score": 1
+                },
+                {
+                  "criterion": "Diagnostic certainty",
+                  "rationale": "Commits to a solution before the drop is located by stage, segment or channel.",
+                  "score": 1
+                },
+                {
+                  "criterion": "Cash at risk",
+                  "rationale": "Large build cost is committed upfront with no payback estimate; the business case cannot be sized yet.",
+                  "score": 1
+                },
+                {
+                  "criterion": "Feasibility with current capacity",
+                  "rationale": "Engineering capacity was not supplied and a rebuild would exceed a scoped first fix, which is out of scope.",
+                  "score": 1
+                },
+                {
+                  "criterion": "Value if correct",
+                  "rationale": "Could help if friction is structural, but the 22% drop is more likely tied to specific causes than a flawed flow overall.",
+                  "score": 2
+                }
+              ],
+              "weighted_score": 1.15
+            }
+          ],
+          "warnings": []
+        },
+        "key": "options_evaluation",
+        "title": "Options Evaluation"
+      },
+      {
+        "content": "```json\n{\"recommendation\":\"Run a two-week diagnostic and hold incremental low-intent acquisition spend until the checkout drop is located. Traffic grew 20% while completed orders fell about 6%, so added spend is buying less revenue, and the cause is still unconfirmed. Change course if reconciliation shows a dated checkout defect: roll that change back at once and skip the spend hold.\",\"rationale\":[\"Extra traffic is not converting: 20% more sessions produced about 6% fewer completed orders, computed from management figures and assuming conversion equals orders divided by sessions.\",\"Three causes fit the pattern: acquisition mix shift, a dated checkout change, or a tracking artifact. Each needs a different fix, and a two-week test separates them cheaply.\",\"Rebuilding or rolling back checkout before locating the drop risks fixing the wrong stage, while the spend hold costs reach for only two weeks.\"],\"expected_impact\":[\"Financial: restoring conversion to 3.9% lifts completions about 22% on current traffic (computed from 3.9 divided by 3.2).\",\"Customer: removing a located checkout defect reduces friction for users who already intend to order.\",\"Operational: one reconciled order baseline replaces conflicting analytics and finance counts for future decisions.\"],\"financial_implications\":\"No budget ceiling, payback threshold or cost data was supplied, so cost cannot yet be compared with budget. The first tranche is analyst and data-team time only; no media or engineering spend is released. Holding low-intent spend reduces reach for two weeks; its size depends on the unreleased spend plan. Recovering conversion to 3.9% would lift completions about 22% on current traffic. The roughly 6% order decline is computed from management percentages, not verified against order data. The reconciliation is open; trust finance order counts over analytics counts if they differ.\",\"risks_and_mitigations\":[{\"risk\":\"Diagnosis runs past two weeks or gives a mixed answer.\",\"why_it_matters\":\"Delay keeps acquisition spend at risk while the cause stays open.\",\"mitigation\":\"Hold a day-14 decision gate and act on the best-supported hypothesis even if evidence is partial.\"},{\"risk\":\"Holding spend loses share in channels that drive traffic.\",\"why_it_matters\":\"Competitors may capture demand during the hold.\",\"mitigation\":\"Hold only low-intent campaigns; keep high-intent channels running.\"},{\"risk\":\"Rolling back a fee or policy change made for margin reasons.\",\"why_it_matters\":\"Reversal may cost margin or break a planned commercial decision.\",\"mitigation\":\"Confirm intent with finance and pricing owners before any rollback.\"},{\"risk\":\"Tracking reset lowers the reported baseline.\",\"why_it_matters\":\"Stakeholders may read a reset as a performance collapse.\",\"mitigation\":\"Show restated history beside the old definition, with both sources labelled.\"},{\"risk\":\"Payment or checkout errors worsen during diagnosis.\",\"why_it_matters\":\"Each day of failures loses completed orders.\",\"mitigation\":\"Run weekly error monitoring with same-day escalation when rates exceed pre-drop baseline.\"}],\"next_30_days\":[\"Reconcile analytics checkout-complete counts with backend and finance order counts for both quarters.\",\"Overlay the release, fee, minimum-order, promo and payment change log on daily checkout conversion.\",\"Run shift-share decomposition of conversion by channel and campaign for both quarters.\",\"Agree payback threshold, budget ceiling and stage gate with the decision owner.\"],\"next_60_days\":[\"Complete stage-by-stage funnel and platform, app version and new-versus-returning decomposition.\",\"Launch a weekly dashboard for payment, promo, address error and latency rates against pre-drop baseline.\",\"Test one fix on a holdout segment, scoped to the driver the diagnostic locates.\",\"Compare against prior-year same-quarter conversion to test seasonality.\"],\"next_90_days\":[\"Scale the validated fix to all traffic if checkout conversion reaches at least 3.9%.\",\"Decide whether to resume or reallocate acquisition spend against conversion-quality thresholds.\",\"Add checkout conversion and order reconciliation to the growth review KPIs.\",\"Decide whether a broader checkout redesign is needed; default is no unless the data supports it.\"],\"decision_roadmap\":[\"Gate 1, day 3: Released: reconciliation work only. Pass: analytics-to-finance gap explains under 0.5 points of the decline. Stop: gap explains over half the drop; reset the baseline and repair tracking before any spend decision.\",\"Gate 2, day 14: Released: targeted fix for the located driver, within the agreed tranche. Pass: one driver explains at least 70 percent of the decline. Stop: no driver reaches 70 percent; keep the spend hold and escalate to a broader funnel review.\",\"Gate 3, week 8: Released: scale of the validated fix to all traffic. Pass: checkout conversion at least 3.9 percent and cost per completed order up no more than 10 percent. Stop: below 3.9 percent after 8 weeks; pause the fix and reassess options.\",\"Gate 4, day 90: Released: resumed or reallocated acquisition spend. Pass: completed orders grow at least in line with sessions. Stop: orders lag sessions; keep spend held and rebuild the channel plan.\"],\"stakeholder_lens\":[{\"stakeholder\":\"CEO\",\"considerations\":[\"Needs to know whether growth spend is worth buying; the answer comes in two weeks, not after a rebuild.\",\"Wants a clear rule for when acquisition scales again.\"]},{\"stakeholder\":\"CFO\",\"considerations\":[\"Needs a payback threshold and budget ceiling before any spend decision.\",\"Will weigh the reach lost during the spend hold against wasted acquisition spend.\"]},{\"stakeholder\":\"COO\",\"considerations\":[\"Owns checkout operations and error handling; needs the weekly error dashboard and rollback authority.\",\"Will want any rollback of a fee or policy change cleared with pricing owners first.\"]},{\"stakeholder\":\"Data Team\",\"considerations\":[\"Owns the reconciliation; needs the event schema change log and finance order access within three days.\",\"Must confirm whether the conversion definition or tracking changed last quarter.\"]}],\"priority_actions\":[{\"action\":\"Reconcile analytics checkout-complete counts with backend and finance order counts for both quarters.\",\"priority\":\"P1\",\"impact\":\"high\",\"effort\":\"low\",\"owner\":\"Data Team lead\",\"timing\":\"Days 1-3\",\"success_metric\":\"If the analytics-to-finance gap explains under 0.5 points of the 0.9-point drop, proceed; otherwise reset the baseline first.\",\"addresses\":\"Measurement artifact: the 4.1% and 3.2% figures may not be like-for-like.\"},{\"action\":\"Overlay the release, fee, minimum-order, promo and payment change log on daily checkout conversion to find a break date.\",\"priority\":\"P1\",\"impact\":\"high\",\"effort\":\"low\",\"owner\":\"Product lead with Engineering\",\"timing\":\"Days 1-5\",\"success_metric\":\"A conversion break of more than 0.5 points within 3 days of a logged change confirms the dated-change driver.\",\"addresses\":\"Dated checkout change hypothesis, the fastest fix if confirmed.\"},{\"action\":\"Run shift-share decomposition of conversion by channel and campaign for both quarters.\",\"priority\":\"P1\",\"impact\":\"high\",\"effort\":\"medium\",\"owner\":\"Head of Growth\",\"timing\":\"Week 1\",\"success_metric\":\"If mix explains at least 60% of the 0.9-point drop, keep the low-intent hold; below 40% releases it.\",\"addresses\":\"Acquisition mix shift toward lower-intent traffic, the leading root cause.\"},{\"action\":\"Locate the checkout step and segment with the largest drop across cart, address, payment, place-order, platform and app version.\",\"priority\":\"P2\",\"impact\":\"high\",\"effort\":\"medium\",\"owner\":\"Growth analytics\",\"timing\":\"Weeks 1-2\",\"success_metric\":\"One stage or segment explains at least 70% of the decline; this is the gate for choosing the first fix.\",\"addresses\":\"Checkout location and segment concentration, which determine where engineering effort goes.\"},{\"action\":\"Set a weekly error-rate dashboard for payment declines, promo and address errors, and latency against pre-drop baseline.\",\"priority\":\"P2\",\"impact\":\"medium\",\"effort\":\"low\",\"owner\":\"Engineering lead\",\"timing\":\"Week 2 onward\",\"success_metric\":\"Error and failure rates within 10 percent of pre-drop baseline; a breach triggers same-day review.\",\"addresses\":\"Technical failure driver, which can look like customer abandonment.\"},{\"action\":\"Agree payback threshold, budget ceiling and stage gate before any spend release.\",\"priority\":\"P2\",\"impact\":\"medium\",\"effort\":\"low\",\"owner\":\"CFO with Head of Growth\",\"timing\":\"Day 5\",\"success_metric\":\"Signed payback threshold and budget ceiling; no spend released without both.\",\"addresses\":\"Missing economics, which block any pause, hold or continue decision.\"}]}\n```",
+        "data": {
+          "decision_roadmap": [
+            "Gate 1, day 3: Released: reconciliation work only. Pass: analytics-to-finance gap explains under 0.5 points of the decline. Stop: gap explains over half the drop; reset the baseline and repair tracking before any spend decision.",
+            "Gate 2, day 14: Released: targeted fix for the located driver, within the agreed tranche. Pass: one driver explains at least 70 percent of the decline. Stop: no driver reaches 70 percent; keep the spend hold and escalate to a broader funnel review.",
+            "Gate 3, week 8: Released: scale of the validated fix to all traffic. Pass: checkout conversion at least 3.9 percent and cost per completed order up no more than 10 percent. Stop: below 3.9 percent after 8 weeks; pause the fix and reassess options.",
+            "Gate 4, day 90: Released: resumed or reallocated acquisition spend. Pass: completed orders grow at least in line with sessions. Stop: orders lag sessions; keep spend held and rebuild the channel plan."
+          ],
+          "expected_impact": [
+            "Financial: restoring conversion to 3.9% lifts completions about 22% on current traffic (computed from 3.9 divided by 3.2).",
+            "Customer: removing a located checkout defect reduces friction for users who already intend to order.",
+            "Operational: one reconciled order baseline replaces conflicting analytics and finance counts for future decisions."
+          ],
+          "financial_implications": "No budget ceiling, payback threshold or cost data was supplied, so cost cannot yet be compared with budget. The first tranche is analyst and data-team time only; no media or engineering spend is released. Holding low-intent spend reduces reach for two weeks; its size depends on the unreleased spend plan. Recovering conversion to 3.9% would lift completions about 22% on current traffic. The roughly 6% order decline is computed from management percentages, not verified against order data. The reconciliation is open; trust finance order counts over analytics counts if they differ.",
+          "market_customer_competitor_considerations": [],
+          "next_30_days": [
+            "Reconcile analytics checkout-complete counts with backend and finance order counts for both quarters.",
+            "Overlay the release, fee, minimum-order, promo and payment change log on daily checkout conversion.",
+            "Run shift-share decomposition of conversion by channel and campaign for both quarters.",
+            "Agree payback threshold, budget ceiling and stage gate with the decision owner."
+          ],
+          "next_60_days": [
+            "Complete stage-by-stage funnel and platform, app version and new-versus-returning decomposition.",
+            "Launch a weekly dashboard for payment, promo, address error and latency rates against pre-drop baseline.",
+            "Test one fix on a holdout segment, scoped to the driver the diagnostic locates.",
+            "Compare against prior-year same-quarter conversion to test seasonality."
+          ],
+          "next_90_days": [
+            "Scale the validated fix to all traffic if checkout conversion reaches at least 3.9%.",
+            "Decide whether to resume or reallocate acquisition spend against conversion-quality thresholds.",
+            "Add checkout conversion and order reconciliation to the growth review KPIs.",
+            "Decide whether a broader checkout redesign is needed; default is no unless the data supports it."
+          ],
+          "priority_actions": [
+            {
+              "action": "Reconcile analytics checkout-complete counts with backend and finance order counts for both quarters.",
+              "addresses": "Measurement artifact: the 4.1% and 3.2% figures may not be like-for-like.",
+              "effort": "low",
+              "impact": "high",
+              "owner": "Data Team lead",
+              "priority": "P1",
+              "success_metric": "If the analytics-to-finance gap explains under 0.5 points of the 0.9-point drop, proceed; otherwise reset the baseline first.",
+              "timing": "Days 1-3"
+            },
+            {
+              "action": "Overlay the release, fee, minimum-order, promo and payment change log on daily checkout conversion to find a break date.",
+              "addresses": "Dated checkout change hypothesis, the fastest fix if confirmed.",
+              "effort": "low",
+              "impact": "high",
+              "owner": "Product lead with Engineering",
+              "priority": "P1",
+              "success_metric": "A conversion break of more than 0.5 points within 3 days of a logged change confirms the dated-change driver.",
+              "timing": "Days 1-5"
+            },
+            {
+              "action": "Run shift-share decomposition of conversion by channel and campaign for both quarters.",
+              "addresses": "Acquisition mix shift toward lower-intent traffic, the leading root cause.",
+              "effort": "medium",
+              "impact": "high",
+              "owner": "Head of Growth",
+              "priority": "P1",
+              "success_metric": "If mix explains at least 60% of the 0.9-point drop, keep the low-intent hold; below 40% releases it.",
+              "timing": "Week 1"
+            },
+            {
+              "action": "Locate the checkout step and segment with the largest drop across cart, address, payment, place-order, platform and app version.",
+              "addresses": "Checkout location and segment concentration, which determine where engineering effort goes.",
+              "effort": "medium",
+              "impact": "high",
+              "owner": "Growth analytics",
+              "priority": "P2",
+              "success_metric": "One stage or segment explains at least 70% of the decline; this is the gate for choosing the first fix.",
+              "timing": "Weeks 1-2"
+            },
+            {
+              "action": "Set a weekly error-rate dashboard for payment declines, promo and address errors, and latency against pre-drop baseline.",
+              "addresses": "Technical failure driver, which can look like customer abandonment.",
+              "effort": "low",
+              "impact": "medium",
+              "owner": "Engineering lead",
+              "priority": "P2",
+              "success_metric": "Error and failure rates within 10 percent of pre-drop baseline; a breach triggers same-day review.",
+              "timing": "Week 2 onward"
+            },
+            {
+              "action": "Agree payback threshold, budget ceiling and stage gate before any spend release.",
+              "addresses": "Missing economics, which block any pause, hold or continue decision.",
+              "effort": "low",
+              "impact": "medium",
+              "owner": "CFO with Head of Growth",
+              "priority": "P2",
+              "success_metric": "Signed payback threshold and budget ceiling; no spend released without both.",
+              "timing": "Day 5"
+            }
+          ],
+          "rationale": [
+            "Extra traffic is not converting: 20% more sessions produced about 6% fewer completed orders, computed from management figures and assuming conversion equals orders divided by sessions.",
+            "Three causes fit the pattern: acquisition mix shift, a dated checkout change, or a tracking artifact. Each needs a different fix, and a two-week test separates them cheaply.",
+            "Rebuilding or rolling back checkout before locating the drop risks fixing the wrong stage, while the spend hold costs reach for only two weeks."
+          ],
+          "recommendation": "Run a two-week diagnostic and hold incremental low-intent acquisition spend until the checkout drop is located. Traffic grew 20% while completed orders fell about 6%, so added spend is buying less revenue, and the cause is still unconfirmed. Change course if reconciliation shows a dated checkout defect: roll that change back at once and skip the spend hold.",
+          "risks_and_mitigations": [
+            {
+              "mitigation": "Hold a day-14 decision gate and act on the best-supported hypothesis even if evidence is partial.",
+              "risk": "Diagnosis runs past two weeks or gives a mixed answer.",
+              "why_it_matters": "Delay keeps acquisition spend at risk while the cause stays open."
+            },
+            {
+              "mitigation": "Hold only low-intent campaigns; keep high-intent channels running.",
+              "risk": "Holding spend loses share in channels that drive traffic.",
+              "why_it_matters": "Competitors may capture demand during the hold."
+            },
+            {
+              "mitigation": "Confirm intent with finance and pricing owners before any rollback.",
+              "risk": "Rolling back a fee or policy change made for margin reasons.",
+              "why_it_matters": "Reversal may cost margin or break a planned commercial decision."
+            },
+            {
+              "mitigation": "Show restated history beside the old definition, with both sources labelled.",
+              "risk": "Tracking reset lowers the reported baseline.",
+              "why_it_matters": "Stakeholders may read a reset as a performance collapse."
+            },
+            {
+              "mitigation": "Run weekly error monitoring with same-day escalation when rates exceed pre-drop baseline.",
+              "risk": "Payment or checkout errors worsen during diagnosis.",
+              "why_it_matters": "Each day of failures loses completed orders."
+            }
+          ],
+          "stakeholder_lens": [
+            {
+              "considerations": [
+                "Needs to know whether growth spend is worth buying; the answer comes in two weeks, not after a rebuild.",
+                "Wants a clear rule for when acquisition scales again."
+              ],
+              "stakeholder": "CEO"
+            },
+            {
+              "considerations": [
+                "Needs a payback threshold and budget ceiling before any spend decision.",
+                "Will weigh the reach lost during the spend hold against wasted acquisition spend."
+              ],
+              "stakeholder": "CFO"
+            },
+            {
+              "considerations": [
+                "Owns checkout operations and error handling; needs the weekly error dashboard and rollback authority.",
+                "Will want any rollback of a fee or policy change cleared with pricing owners first."
+              ],
+              "stakeholder": "COO"
+            },
+            {
+              "considerations": [
+                "Owns the reconciliation; needs the event schema change log and finance order access within three days.",
+                "Must confirm whether the conversion definition or tracking changed last quarter."
+              ],
+              "stakeholder": "Data Team"
+            }
+          ],
+          "strategic_options": []
+        },
+        "key": "executive_memo",
+        "title": "Executive Memo"
+      }
+    ],
+    "issue_tree": {
+      "branch_logic": "The five branches separate the decision question along its causal path: first whether the measured drop is real (measurement), then whether the traffic entering checkout changed (mix), then whether something changed in the checkout offer or flow (friction and policy), then whether checkout technically failed (reliability), and finally where in the user base the effect sits (segment). Every candidate driver in the root cause analysis, including seasonality and competitor pressure, sits inside one of these branches: seasonality and competitor effects appear as mix or segment shifts that are tested through the prior-year comparison and channel controls, so they are not a separate branch. Collectively exhaustive: any change in the conversion ratio must come from the numerator (orders), the denominator (sessions entering checkout), or how they are measured, and the branches cover those. Mutually exclusive as practical: mix versus within-channel rate, and checkout policy versus technical failure, can overlap in a single event (for example a fee release that also raises errors), so the tests use step-level and error-rate data to attribute the effect to one branch or to both explicitly.",
+      "branches": [
+        {
+          "name": "Measurement and definition validity",
+          "questions": [
+            "Did the conversion metric itself change (tracking, event schema, denominator, attribution window) so that the 4.1% and 3.2% are not comparable?",
+            "Do analytics checkout-complete counts reconcile with backend or finance order counts in both quarters?"
+          ],
+          "sub_branches": [
+            "Analytics SDK or event schema change at checkout steps (missing or duplicated events)",
+            "Denominator definition change (sessions vs cart vs app opens)",
+            "Attribution window or deduplication change",
+            "Gap between analytics and finance order counts moved between quarters"
+          ]
+        },
+        {
+          "name": "Traffic and channel mix quality",
+          "questions": [
+            "Did the 20% traffic growth come from lower-intent channels or audiences, and what is conversion by channel and campaign?",
+            "How much of the 0.9 point drop is a mix effect versus a within-channel rate change?"
+          ],
+          "sub_branches": [
+            "Paid acquisition scaled into cheaper or new audiences with lower checkout intent",
+            "Promo-seeker, price-comparison or referral traffic rising as a share of sessions",
+            "Within-channel conversion change (rate effect) vs channel share change (mix effect) via shift-share decomposition",
+            "New vs returning user mix shift"
+          ]
+        },
+        {
+          "name": "Checkout friction and policy changes",
+          "questions": [
+            "Did any fee, minimum order, promo rule, delivery pricing or checkout UI change go live in the quarter, and does the daily conversion trend break on that date?",
+            "Which checkout step (cart review, address, payment, place order) shows the largest stage-to-stage drop?"
+          ],
+          "sub_branches": [
+            "Delivery, service or small-order fee increase surfaced at checkout",
+            "Minimum order or promo eligibility change",
+            "Release introducing UI, layout or address-validation regression",
+            "Payment method or provider change"
+          ]
+        },
+        {
+          "name": "Payment, error and technical reliability",
+          "questions": [
+            "Did payment failure, promo or address validation error, or checkout latency rise versus baseline?",
+            "Are failures concentrated on one provider, device or region?"
+          ],
+          "sub_branches": [
+            "Payment decline, 3DS or provider timeout rate",
+            "Promo code and address validation error rates",
+            "Checkout page load or API latency",
+            "Failure concentration by provider, device or delivery zone"
+          ]
+        },
+        {
+          "name": "Segment and platform differences",
+          "questions": [
+            "Is the drop concentrated in one platform, app version, device or geography, or is it broad-based?",
+            "Did one segment's behavior change enough to drive the blended rate?"
+          ],
+          "sub_branches": [
+            "iOS vs Android app version issues",
+            "Web vs app conversion difference",
+            "Delivery-zone coverage gaps or geography mix",
+            "Customer cohort conversion trend for new vs returning users"
+          ]
+        }
+      ],
+      "highest_leverage_branches": [
+        "Traffic and channel mix quality: rated high likelihood in the root cause analysis, and the 20% traffic increase with flat-to-lower orders points here first; a mix effect would change the spend decision directly.",
+        "Checkout friction and policy changes: rated high likelihood; a dated step change would be the most actionable fix and is testable within days using the change log.",
+        "Measurement and definition validity: must be cleared first because it can invalidate the 4.1% to 3.2% comparison and therefore every other conclusion; it is a gate, not a driver, but it is fast to test."
+      ],
+      "mece_check": "Overlap found: 'Payment, error and technical reliability' and 'Checkout friction and policy changes' both cover checkout-step failures, for example a release that adds validation errors. Fix: friction and policy covers intentional changes to price, rules or UI; reliability covers unintended failure rates (declines, errors, latency). A change that causes both is tagged to both with the error-rate data deciding the weight. Overlap found: 'Traffic and channel mix' and 'Segment and platform differences' both include new vs returning users. Fix: the new vs returning split sits only in the mix branch, and the segment branch covers platform, device, version and geography. Gap found: the question asks what to do about spend in the meantime, which no branch covered. Fix: the spend decision is a downstream use of the traffic branch result and is recorded as the decision outcome, with the hold or cut options noted in branch_logic and the highest-leverage section rather than a separate branch. Mixed-level issue checked: the seasonality and competitor items were moved from a standalone cause into the mix and segment tests, because they are explanations to test rather than separate structural drivers. Limit: the tree is assumption-led since no uploaded data was reviewed, and the branch ranking should be revisited after the reconciliation and shift-share tests."
+    },
+    "key_business_objective": "Checkout conversion returns to at least 3.9% within 8 weeks of the first fix, with a target set by the decision owner.",
+    "kpi_driver_tree": [],
+    "market_customer_competitor_considerations": [
+      "Market / geography: Not specified",
+      "Customer segment: Not specified"
+    ],
+    "memo_before_revision": null,
+    "options_evaluation": {
+      "criteria": [
+        {
+          "name": "Speed to impact",
+          "rationale": "Checkout conversion recovery is time-sensitive, and wasted acquisition spend accrues each week the drop persists.",
+          "weight_pct": 25.0
+        },
+        {
+          "name": "Diagnostic certainty",
+          "rationale": "Three explanations (mix shift, dated checkout change, tracking artifact) need different fixes, so acting before diagnosis risks misdirected effort.",
+          "weight_pct": 25.0
+        },
+        {
+          "name": "Cash at risk",
+          "rationale": "Incremental acquisition spend is currently buying less revenue, so limiting spend exposure protects unit economics.",
+          "weight_pct": 20.0
+        },
+        {
+          "name": "Feasibility with current capacity",
+          "rationale": "No engineering capacity or budget ceiling was supplied, so options must be scoped to a two-week diagnostic or a small fix.",
+          "weight_pct": 15.0
+        },
+        {
+          "name": "Value if correct",
+          "rationale": "Recovering checkout conversion to 3.9% or higher is the target outcome; value depends on which driver is confirmed.",
+          "weight_pct": 15.0
+        }
+      ],
+      "decisive_tradeoff": "Spend two weeks confirming the cause and holding low-intent spend, or act now on the most likely checkout fix and risk misdirected effort if the drop is mix or measurement.",
+      "leading_option": "Two-week diagnostic and hold on low-intent spend",
+      "margin_over_next": 0.5,
+      "options": [
+        {
+          "description": "Reconcile analytics with finance orders, overlay the change log on daily conversion, run channel-mix and stage/segment decompositions, and hold or cut campaigns with the lowest conversion while the diagnostic runs.",
+          "is_do_nothing": false,
+          "key_risk": "Diagnosis slips past two weeks or yields a mixed picture, delaying the fix while holding spend reduces reach in a growth-dependent channel.",
+          "option": "Two-week diagnostic and hold on low-intent spend",
+          "rank": 1,
+          "scores": [
+            {
+              "criterion": "Speed to impact",
+              "rationale": "Diagnostics complete within two weeks, and holding low-intent spend limits losses from the first week onward.",
+              "score": 4
+            },
+            {
+              "criterion": "Diagnostic certainty",
+              "rationale": "Directly tests all three leading explanations and targets the success criterion of attributing at least 70% of the decline to one or two drivers.",
+              "score": 5
+            },
+            {
+              "criterion": "Cash at risk",
+              "rationale": "Holding incremental low-intent spend caps exposure while the cause is found; no fixed build cost is committed.",
+              "score": 4
+            },
+            {
+              "criterion": "Feasibility with current capacity",
+              "rationale": "Mostly analyst and data work with limited engineering support; budget ceiling and capacity were not supplied, so this is assumed feasible.",
+              "score": 4
+            },
+            {
+              "criterion": "Value if correct",
+              "rationale": "Value is indirect: the diagnostic does not itself lift conversion, but it sets up the right fix and reset baseline.",
+              "score": 3
+            }
+          ],
+          "weighted_score": 4.1
+        },
+        {
+          "description": "After the change-log overlay, roll back or patch a confirmed fee, minimum-order, promo or release change on a controlled share of traffic, with a stage gate on conversion and error rates.",
+          "is_do_nothing": false,
+          "key_risk": "No discrete change is confirmed, or the pilot rollback reverses a fee or policy change that was intended for margin reasons.",
+          "option": "Staged pilot: roll back or fix the most likely checkout change",
+          "rank": 2,
+          "scores": [
+            {
+              "criterion": "Speed to impact",
+              "rationale": "A rollback of a dated change can recover conversion quickly, provided the change is identified early.",
+              "score": 4
+            },
+            {
+              "criterion": "Diagnostic certainty",
+              "rationale": "Depends on a change being found; if no dated change exists, the pilot has no clear target and certainty stays low.",
+              "score": 3
+            },
+            {
+              "criterion": "Cash at risk",
+              "rationale": "Limited traffic share and reversible changes keep downside small; spend ceiling is not yet set.",
+              "score": 4
+            },
+            {
+              "criterion": "Feasibility with current capacity",
+              "rationale": "Requires engineering or pricing-team time that has not been sized; feasibility depends on the change identified.",
+              "score": 3
+            },
+            {
+              "criterion": "Value if correct",
+              "rationale": "A confirmed checkout regression is the highest-value outcome, since restoring conversion recovers orders without added traffic.",
+              "score": 4
+            }
+          ],
+          "weighted_score": 3.6
+        },
+        {
+          "description": "Continue current acquisition spend and checkout operations without new diagnostics or changes until the next quarterly review.",
+          "is_do_nothing": true,
+          "key_risk": "Acquisition spend continues to buy lower-value sessions while a fixable checkout defect or tracking error goes unnoticed.",
+          "option": "Do nothing and keep current acquisition and checkout",
+          "rank": 3,
+          "scores": [
+            {
+              "criterion": "Speed to impact",
+              "rationale": "No action means no recovery; conversion stays near 3.2% and completed orders stay about 6% below the prior baseline.",
+              "score": 1
+            },
+            {
+              "criterion": "Diagnostic certainty",
+              "rationale": "No reconciliation, decomposition or change-log review occurs, so the cause stays unknown.",
+              "score": 1
+            },
+            {
+              "criterion": "Cash at risk",
+              "rationale": "Acquisition spend keeps scaling into lower conversion, so cash exposure grows with each week of traffic growth.",
+              "score": 1
+            },
+            {
+              "criterion": "Feasibility with current capacity",
+              "rationale": "Requires no additional team time or engineering capacity.",
+              "score": 5
+            },
+            {
+              "criterion": "Value if correct",
+              "rationale": "Preserves the status quo, which forgoes any recovery toward 3.9% or higher.",
+              "score": 1
+            }
+          ],
+          "weighted_score": 1.6
+        },
+        {
+          "description": "Commission a broad redesign of checkout flow, payment and address handling before the cause is known.",
+          "is_do_nothing": false,
+          "key_risk": "Large sunk cost for a fix aimed at the wrong stage, while the actual driver (mix shift or tracking) remains untouched.",
+          "option": "Full checkout rebuild now",
+          "rank": 4,
+          "scores": [
+            {
+              "criterion": "Speed to impact",
+              "rationale": "A rebuild takes months; no recovery occurs within the 8-week success window.",
+              "score": 1
+            },
+            {
+              "criterion": "Diagnostic certainty",
+              "rationale": "Commits to a solution before the drop is located by stage, segment or channel.",
+              "score": 1
+            },
+            {
+              "criterion": "Cash at risk",
+              "rationale": "Large build cost is committed upfront with no payback estimate; the business case cannot be sized yet.",
+              "score": 1
+            },
+            {
+              "criterion": "Feasibility with current capacity",
+              "rationale": "Engineering capacity was not supplied and a rebuild would exceed a scoped first fix, which is out of scope.",
+              "score": 1
+            },
+            {
+              "criterion": "Value if correct",
+              "rationale": "Could help if friction is structural, but the 22% drop is more likely tied to specific causes than a flawed flow overall.",
+              "score": 2
+            }
+          ],
+          "weighted_score": 1.15
+        }
+      ],
+      "warnings": []
+    },
+    "problem_framing": {
+      "context_summary": [
+        "Checkout conversion fell from 4.1% to 3.2% over the last quarter, a roughly 22% relative decline (provided by management).",
+        "Traffic grew 20%. If conversion is orders divided by sessions, completed orders fell about 6% (computed from provided figures, not verified against order data).",
+        "Likely causes to test: channel mix shift toward lower-intent traffic, a recent checkout, fee, minimum-order or payment change, a tracking or definition change, and device or segment differences. None is confirmed.",
+        "This framing is based on the provided business context and assumptions only. No uploaded data has been reviewed, so the diagnosis remains assumption-led."
+      ],
+      "decision_question": "Which checkout friction should we fix first, and should we hold incremental traffic-acquisition spend until checkout conversion recovers to at least 3.9%?",
+      "key_unknowns": [
+        "How conversion is defined (sessions to orders, cart to orders, or app opens to orders) and whether the definition or tracking changed last quarter.",
+        "Which checkout steps show the largest drop, and whether the drop is concentrated on a device, platform, or customer segment.",
+        "Whether channel or campaign mix shifted toward cheaper but lower-intent traffic, and the conversion rate by channel.",
+        "Whether any release, delivery fee, service fee, minimum order, promotion, or payment provider change occurred in the quarter.",
+        "Payment failure, address validation, and promo code error rates, and whether they moved in line with the conversion drop.",
+        "Customer cohort behavior: new versus returning users and their conversion trend.",
+        "Budget ceiling, acquisition payback threshold, engineering capacity, and any timing constraints, none of which were supplied.",
+        "Whether competitor promotions or seasonality explain part of the decline."
+      ],
+      "scope": {
+        "decision_owner": "Head of Growth or Product lead (assumed; to be confirmed)",
+        "in_scope": [
+          "Diagnosis of the checkout conversion decline by funnel stage, segment, channel, and period",
+          "Prioritization of checkout fixes such as payment, fees, friction, and error handling",
+          "Decision on whether to pause, hold, or continue incremental acquisition spend during the recovery",
+          "Measurement and tracking reconciliation needed to trust conversion data"
+        ],
+        "out_of_scope": [
+          "Restaurant supply, partner commission, and menu pricing redesign",
+          "Brand campaigns and long-term awareness spend",
+          "New market or city expansion",
+          "Full platform or checkout rebuild beyond a scoped first fix",
+          "Final budget allocation decisions beyond the recovery period"
+        ]
+      },
+      "scq": {
+        "complication": "Checkout conversion fell to 3.2%, a roughly 22% relative drop. Implied completed orders fell about 6% despite more traffic, which means added acquisition spend is buying less revenue. Delaying action risks wasted spend and weaker unit economics.",
+        "question": "Where in the checkout funnel is the drop concentrated, and what should we fix first, with what spend decision in the meantime?",
+        "situation": "Our food delivery app has grown traffic 20% over the last quarter while checkout conversion was historically around 4.1%. Growth has relied on acquisition that converts reliably at the checkout stage."
+      },
+      "success_criteria": [
+        "Checkout conversion returns to at least 3.9% within 8 weeks of the first fix, with a target set by the decision owner.",
+        "Completed orders grow at least in line with sessions again, measured week over week.",
+        "Within 2 weeks, a stage and segment decomposition attributes at least 70% of the conversion decline to one or two named drivers.",
+        "Cost per completed order does not rise more than 10% while the fix is being tested.",
+        "Checkout error rate and payment failure rate are reported weekly and do not worsen versus the pre-drop baseline.",
+        "Tracking and conversion definitions are reconciled with finance-level order data before any spend decision is locked in.",
+        "The first fix has a payback estimate agreed by the decision owner, with a stage gate to continue or stop."
+      ]
+    },
+    "root_cause": {
+      "driver_tree": [
+        {
+          "driver": "Measurement or definition change (tracking, attribution, or conversion definition)",
+          "evidence_for": "A 22% drop with no stated cause and a simultaneous traffic jump is a common signature of a tracking or definition change; no evidence either way has been supplied.",
+          "evidence_needed": "Confirmation of whether any analytics SDK, event schema, or dashboard definition changed in the quarter; reconciliation of checkout-complete events against finance-level order counts.",
+          "likelihood": "medium",
+          "sub_drivers": [
+            "Event tracking change at checkout steps (missing or duplicated events)",
+            "Change in conversion denominator (sessions vs cart vs app opens)",
+            "Attribution window or deduplication change"
+          ],
+          "test": "Reconcile analytics order counts with backend or finance order data for both quarters; if the gap moved, the drop is partly or wholly measurement."
+        },
+        {
+          "driver": "Channel and traffic mix shift toward lower-intent users",
+          "evidence_for": "Traffic grew 20% while orders did not keep pace, which is consistent with acquisition buying lower-intent sessions; the brief notes growth came from acquisition.",
+          "evidence_needed": "Conversion by channel and campaign for both quarters, and the share of sessions from each.",
+          "likelihood": "high",
+          "sub_drivers": [
+            "Paid acquisition scaled into cheaper, lower-intent campaigns or new audiences",
+            "Referral, promo-seeker or price-comparison traffic rising",
+            "Mix effect: each channel stable but its share of traffic changed"
+          ],
+          "test": "Shift-share decomposition of the conversion change into within-channel rate effect and channel-mix effect; if mix explains most of the drop, the problem is acquisition quality, not checkout."
+        },
+        {
+          "driver": "Checkout friction or policy change in the quarter (fees, minimum order, delivery pricing, promo rules, release)",
+          "evidence_for": "A sharp, quarter-wide step change in checkout conversion is typically caused by a discrete change at a specific step; checkout is the stage where price and friction become visible.",
+          "evidence_needed": "Release log, pricing and fee change log, and dated conversion trend showing whether the drop coincides with a specific change date.",
+          "likelihood": "high",
+          "sub_drivers": [
+            "Delivery, service or small-order fee increase revealed at checkout",
+            "Minimum order or promo eligibility change",
+            "Release introducing UI or address-validation regression",
+            "Payment method or provider change"
+          ],
+          "test": "Plot daily checkout conversion against the release and pricing change calendar; a break at a specific date supports this driver, a gradual slide points elsewhere."
+        },
+        {
+          "driver": "Payment, error and technical failure at checkout",
+          "evidence_for": "Checkout is the most technically exposed step; payment and validation failures produce abandonment that looks like conversion loss.",
+          "evidence_needed": "Weekly payment failure, error, and latency rates at checkout versus baseline.",
+          "likelihood": "medium",
+          "sub_drivers": [
+            "Payment failure rate rising (declines, 3DS, provider timeouts)",
+            "Promo code or address validation errors",
+            "Mobile app or web performance degradation at checkout"
+          ],
+          "test": "Compare error and failure rates by step and platform for both quarters; check whether failures concentrate on one device, provider or region."
+        },
+        {
+          "driver": "Device, platform or segment-specific friction",
+          "evidence_for": "Aggregate drops often hide a single segment that broke; the brief gives no segment split, so this cannot be excluded.",
+          "evidence_needed": "Conversion by platform, app version, device, and new vs returning user for both quarters.",
+          "likelihood": "medium",
+          "sub_drivers": [
+            "iOS or Android app version issue",
+            "Web vs app difference",
+            "New vs returning users shifting in mix",
+            "Specific geography or delivery-zone coverage gaps"
+          ],
+          "test": "Segment decomposition of the change; if one platform or version explains most of the drop, prioritize that segment."
+        },
+        {
+          "driver": "Seasonality or competitive pressure",
+          "evidence_for": "Quarter-on-quarter comparisons can reflect seasonality, and competitor promotions can depress intent; neither is evidenced in the brief.",
+          "evidence_needed": "Prior-year same-quarter conversion pattern and competitor pricing or promotion tracking.",
+          "likelihood": "low",
+          "sub_drivers": [
+            "Seasonal demand or weather effects on order intent",
+            "Competitor promotions or free-delivery offers pulling intent away",
+            "Macro or local demand shift"
+          ],
+          "test": "Compare with same-period prior year and with a control of stable-traffic channels; if seasonal pattern matches, reduce weight on this driver."
+        }
+      ],
+      "most_likely_root_causes": [
+        "Acquisition mix shift toward lower-intent traffic: traffic grew 20% while orders did not, which is what cheaper, lower-intent acquisition would produce even with a healthy checkout.",
+        "A discrete checkout change (fee, minimum order, promo rule, or release) that raised friction at the payment or review step, which would show as a step change in the daily trend.",
+        "A measurement or definition change that understates conversion; this must be ruled out before any spend or product decision is locked in."
+      ],
+      "ruled_out_or_unlikely": [
+        "Pure seasonality: a 22% drop in a single quarter is larger than typical seasonal swings in most delivery markets, unless the prior-year pattern shows otherwise (to verify).",
+        "Restaurant supply or menu issues as the primary cause: these affect inventory and selection but would not usually show as a checkout-stage drop; out of scope here.",
+        "Brand or awareness decline: would reduce traffic, not conversion of traffic already at checkout, and traffic grew 20%."
+      ],
+      "symptom": "Checkout conversion fell from 4.1% to 3.2% over the last quarter (about 22% relative decline, roughly 0.9 percentage points), while traffic grew 20%. Implied completed orders fell about 6% (computed from provided figures, assumes conversion = orders / sessions; not verified against order data). Measured quarter over quarter; geography, platform and segment split not supplied. Assumption-led: no uploaded data reviewed.",
+      "validation_plan": [
+        "Day 1-3: Reconcile analytics order counts with backend order data for both quarters to rule in or out a measurement change.",
+        "Day 1-5: Pull the release, pricing, fee, minimum-order and promo change log for the quarter and overlay it on a daily checkout conversion trend to find any break date.",
+        "Week 1: Shift-share decomposition of the conversion change by channel and campaign, separating within-channel rate change from mix change.",
+        "Week 1: Segment cut by platform, app version, device, and new vs returning users to see whether one segment explains most of the drop.",
+        "Week 1-2: Stage-by-stage funnel (cart to address, payment, review, place order) for both quarters to locate the step with the largest drop.",
+        "Week 2: Weekly payment failure, promo error, address validation error, and checkout latency rates versus baseline.",
+        "Week 2: Compare with same quarter prior year to test seasonality and competitor-pressure explanations.",
+        "Decision gate after week 2: if mix explains most of the drop, hold or cut low-intent acquisition; if a checkout change explains it, roll back or fix that change first; if tracking explains it, reset the baseline before any spend decision."
+      ]
+    },
+    "situation_context": [
+      "Business problem: Our food delivery app's checkout conversion dropped from 4.1% to 3.2% over the last quarter while traffic grew 20%. Why might this be happening and what should we do first?",
+      "Geography: Not specified",
+      "Target customers: Not specified",
+      "Budget: Not specified",
+      "Constraints: Not specified",
+      "Checkout conversion fell from 4.1% to 3.2% over the last quarter, a roughly 22% relative decline (provided by management).",
+      "Traffic grew 20%. If conversion is orders divided by sessions, completed orders fell about 6% (computed from provided figures, not verified against order data).",
+      "Likely causes to test: channel mix shift toward lower-intent traffic, a recent checkout, fee, minimum-order or payment change, a tracking or definition change, and device or segment differences. None is confirmed.",
+      "This framing is based on the provided business context and assumptions only. No uploaded data has been reviewed, so the diagnosis remains assumption-led."
+    ],
+    "stakeholder_lens": {
+      "CEO": [
+        "Needs to know whether growth spend is worth buying; the answer comes in two weeks, not after a rebuild.",
+        "Wants a clear rule for when acquisition scales again."
+      ],
+      "CFO": [
+        "Needs a payback threshold and budget ceiling before any spend decision.",
+        "Will weigh the reach lost during the spend hold against wasted acquisition spend."
+      ],
+      "COO": [
+        "Owns checkout operations and error handling; needs the weekly error dashboard and rollback authority.",
+        "Will want any rollback of a fee or policy change cleared with pricing owners first."
+      ],
+      "Data Team": [
+        "Owns the reconciliation; needs the event schema change log and finance order access within three days.",
+        "Must confirm whether the conversion definition or tracking changed last quarter."
+      ]
+    },
+    "strategic_options": [
+      {
+        "confidence_level": "Medium",
+        "decision_implication": "Use the recommendation as the base case for management decision-making.",
+        "description": "Run a two-week diagnostic and hold incremental low-intent acquisition spend until the checkout drop is located. Traffic grew 20% while completed orders fell about 6%, so added spend is buying less revenue, and the cause is still unconfirmed. Change course if reconciliation shows a dated checkout defect: roll that change back at once and skip the spend hold.",
+        "downside": "Depends on validating the core assumptions before scaling.",
+        "expected_impact": "",
+        "investment_required": "",
+        "option": "Proceed with recommended path",
+        "upside": "Captures the opportunity identified in the analysis."
+      },
+      {
+        "confidence_level": "Medium",
+        "decision_implication": "Best fit if confidence is moderate or data gaps remain material.",
+        "description": "Validate demand, economics, and operational feasibility before committing full resources.",
+        "downside": "Delays full-scale impact and may understate long-term potential.",
+        "expected_impact": "",
+        "investment_required": "",
+        "option": "Run a constrained pilot first",
+        "upside": "Reduces downside risk and improves evidence quality."
+      },
+      {
+        "confidence_level": "Medium",
+        "decision_implication": "Best fit if the critic review or financial assumptions show low confidence.",
+        "description": "Pause significant spend until critical data gaps are closed.",
+        "downside": "May miss timing advantages or competitor movement.",
+        "expected_impact": "",
+        "investment_required": "",
+        "option": "Defer major investment",
+        "upside": "Avoids committing capital against weak evidence."
+      }
+    ],
+    "unsupported_figures": {},
+    "usage": {
+      "steps": [
+        {
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cost_usd": 0.000482,
+          "input_tokens": 3826,
+          "latency_seconds": 1.35,
+          "model": "claude-haiku-5-5",
+          "output_tokens": 199,
+          "step_key": "router",
+          "step_title": "Request Routing"
+        },
+        {
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cost_usd": 0.001503,
+          "input_tokens": 4024,
+          "latency_seconds": 12.644,
+          "model": "claude-haiku-5-5",
+          "output_tokens": 2202,
+          "step_key": "problem_framing",
+          "step_title": "Decision Question"
+        },
+        {
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cost_usd": 0.001749,
+          "input_tokens": 5499,
+          "latency_seconds": 15.049,
+          "model": "claude-haiku-5-5",
+          "output_tokens": 2399,
+          "step_key": "root_cause",
+          "step_title": "Root Cause Analysis"
+        },
+        {
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cost_usd": 0.001674,
+          "input_tokens": 7466,
+          "latency_seconds": 10.739,
+          "model": "claude-haiku-5-5",
+          "output_tokens": 1855,
+          "step_key": "issue_tree",
+          "step_title": "MECE Issue Tree"
+        },
+        {
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cost_usd": 0.002548,
+          "input_tokens": 9709,
+          "latency_seconds": 14.718,
+          "model": "claude-haiku-5-5",
+          "output_tokens": 3155,
+          "step_key": "hypotheses",
+          "step_title": "Key Hypotheses"
+        },
+        {
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cost_usd": 0.003378,
+          "input_tokens": 11550,
+          "latency_seconds": 18.888,
+          "model": "claude-haiku-5-5",
+          "output_tokens": 4447,
+          "step_key": "insight_synthesis",
+          "step_title": "Insight Synthesis"
+        },
+        {
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cost_usd": 0.002164,
+          "input_tokens": 10683,
+          "latency_seconds": 10.414,
+          "model": "claude-haiku-5-5",
+          "output_tokens": 2191,
+          "step_key": "options_evaluation",
+          "step_title": "Options Evaluation"
+        },
+        {
+          "cache_creation_input_tokens": 0,
+          "cache_read_input_tokens": 0,
+          "cost_usd": 0.006253,
+          "input_tokens": 18685,
+          "latency_seconds": 38.35,
+          "model": "claude-haiku-5-5",
+          "output_tokens": 8768,
+          "step_key": "executive_memo",
+          "step_title": "Executive Memo"
+        }
+      ]
+    },
+    "web_research": null
+  }
+}

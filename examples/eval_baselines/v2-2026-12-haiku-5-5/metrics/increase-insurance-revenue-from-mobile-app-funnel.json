@@ -1,0 +1,21 @@
+{
+  "name": "Increase Insurance Revenue from Mobile App Funnel",
+  "status": "done",
+  "wall_seconds": 216.32010750006884,
+  "mode": "full",
+  "steps": [
+    "problem_framing",
+    "issue_tree",
+    "hypotheses",
+    "analytics_plan",
+    "analysis_plan",
+    "financial_assumptions",
+    "capacity_model",
+    "experiment_design",
+    "insight_synthesis",
+    "options_evaluation",
+    "executive_memo",
+    "critic"
+  ],
+  "intent": "complex_problem"
+}
