@@ -1,4 +1,4 @@
 -r requirements.txt
-pytest>=8.0.0
+pytest>=9.2.0
 # Reads the rendered PDF in tests/test_pdf_exporter.py
-pypdf>=5.0.0
+pypdf>=7.2.0
