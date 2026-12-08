@@ -32,3 +32,11 @@ updates:
     directory: "/"
     schedule:
       interval: monthly
+    # Base image patches only. A new Python or Node release is a deliberate
+    # move: the lock is compiled for Python 3.11, and CI builds the web app
+    # on Node 22, so those change together, by hand.
+    ignore:
+      - dependency-name: python
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
