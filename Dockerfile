@@ -17,7 +17,7 @@ COPY web/ ./
 RUN npm run build
 
 # --- 2. The API ----------------------------------------------------------------
-FROM python:3.11-slim-bookworm
+FROM python:3.15-slim-bookworm
 
 # Pango, HarfBuzz and libthai render the PDF deck and memo.
 # The report fonts are bundled in assets/report/fonts, so no font packages.
