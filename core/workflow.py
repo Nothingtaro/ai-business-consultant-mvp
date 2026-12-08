@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from collections.abc import Callable, Generator
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime
 from time import perf_counter
@@ -104,10 +104,9 @@ WORKFLOW_STEPS = [
 # The prompt filename (without .md) each step's agent actually loads via
 # `load_prompt_template`. Not always identical to the step key - the
 # analytics_plan step loads "analytics_planner.md" and insight_synthesis loads
-# "insight_synthesizer.md" - so `utils/startup_validation.py` reads this
+# "insight_synthesizer.md" - so `tests/test_prompt_files.py` reads this
 # mapping instead of a hand-maintained, independently-drifting list. Every
 # agent also loads "system.md" first; that entry is added by the caller.
-# See AUDIT_FINDINGS.md finding M3.
 STEP_PROMPT_FILES: dict[str, str] = {
     "problem_framing": "problem_framing",
     "issue_tree": "issue_tree",
@@ -142,23 +141,6 @@ class ResumeMismatchError(RuntimeError):
         self.mismatches = mismatches
 
 
-def checkpoint_mismatches(
-    run_id: str,
-    input_data: BusinessProblemInput,
-    config: AppConfig,
-    data_profile: DataProfile | None = None,
-    analysis_results: list[AnalysisResult] | None = None,
-) -> list[str] | None:
-    """What would stop `run_id`'s checkpoint from being resumed with these
-    arguments. None when there is no checkpoint; an empty list when resuming
-    is safe. Lets the caller decide before calling `run_consulting_workflow`."""
-    state = load_run_state(run_id)
-    if state is None:
-        return None
-    current = build_manifest(config, input_data, data_profile, analysis_results)
-    return resume_mismatches(state.manifest, current)
-
-
 def run_consulting_workflow(
     input_data: BusinessProblemInput,
     config: AppConfig | None = None,
@@ -173,7 +155,7 @@ def run_consulting_workflow(
 
     Each agent receives all prior AgentResult objects. This gives later steps useful context
     such as the framed decision question, issue tree, hypotheses, and recommendation draft.
-    The returned report also keeps those intermediate results for Streamlit display/export.
+    The returned report also keeps those intermediate results for display and export.
 
     Every completed step is checkpointed to `core/run_state.py` under `run_id` as soon
     as it finishes. If a later step raises, the checkpoint on disk still has every step
@@ -444,27 +426,6 @@ def _step_usage(step: WorkflowStep, usage: AgentUsage) -> StepUsage:
         latency_seconds=usage.latency_seconds,
         cost_usd=round(usage.cost_usd, 6),
     )
-
-
-class ConsultingWorkflow:
-    """Compatibility wrapper around the main workflow function."""
-
-    steps = WORKFLOW_STEPS
-
-    def __init__(self, config: AppConfig) -> None:
-        self.config = config
-
-    def run_iter(self, business_input: BusinessProblemInput) -> Generator[AgentResult, None, None]:
-        results: list[AgentResult] = []
-        run_id = new_run_id()
-
-        for step in self.steps:
-            result, _usage = _run_step_with_logging(step, business_input, results, self.config, run_id)
-            results.append(result)
-            yield result
-
-    def run(self, business_input: BusinessProblemInput) -> FinalConsultingReport:
-        return run_consulting_workflow(business_input, self.config)
 
 
 def _build_final_report(

@@ -212,13 +212,6 @@ def _utilisation_at_stop_trigger(
     return (trigger_customers * effective_tickets_per_customer) / buffer
 
 
-def max_supportable_customers(inputs: CapacityDrivers) -> float | None:
-    """Steady-state ceiling - the number most reports want quoted once, so
-    this is exposed as its own function rather than requiring callers to
-    build the full model just to read one field."""
-    return build_capacity_model(inputs).max_supportable_customers_steady_state
-
-
 def wave_plan(target_customers: float, inputs: CapacityDrivers) -> list[CapacityWave]:
     """Simulate a month-by-month rollout to `target_customers`, respecting the
     onboarding-period ceiling every month. A cohort added in month m carries

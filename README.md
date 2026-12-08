@@ -106,7 +106,7 @@ npm install
 npm run dev                       # http://localhost:5173, proxies /api to port 8000
 ```
 
-To serve the workspace from the API process instead, run `npm run build` in `web/` and open http://localhost:8000. The v1 Streamlit app remains as the A/B reference: `streamlit run app.py` ([docs](docs/v1-streamlit-workflow.md)).
+To serve the workspace from the API process instead, run `npm run build` in `web/` and open http://localhost:8000.
 
 ## Testing and evaluation
 
@@ -162,12 +162,16 @@ python scripts/run_v2_eval.py run --set samples --out eval_outputs/v2-samples # 
 | Variable | Default | Description |
 |---|---|---|
 | `ANTHROPIC_API_KEY` | none | Needed for live runs. A visitor can paste their own key instead; the API never stores or logs it. |
-| `ANTHROPIC_MODEL` | `claude-opus-5` | Model for the Streamlit app and the v1 scripts; `.env.example` sets `claude-haiku-5-5`. The React workspace ignores it and defaults to `claude-haiku-5-5`. |
+| `ANTHROPIC_MODEL` | `claude-opus-5` | Model for the v1 chain's scripts; `.env.example` sets `claude-haiku-5-5`. The React workspace ignores it and defaults to `claude-haiku-5-5`. |
 | `ANTHROPIC_MAX_TOKENS` | `32000` | Output ceiling per agent call. A truncated reply is retried once at double, up to 64K. |
 | `MAX_RUN_COST_USD` | `10` | Spend cap per run, checked before every call. `0` turns it off. |
 | `MAX_VISITOR_DAILY_COST_USD` | `1` | Daily spend per visitor on the server's key (UTC day). `0` turns it off. |
 | `MAX_DAILY_COST_USD` | `5` | Daily spend for all visitors on the server's key. `0` turns it off. |
 | `MAX_SERVER_KEY_RUNS_PER_IP_PER_HOUR` | `30` | Runs on the server's key per client IP per rolling hour, held in memory. `0` turns it off. |
+| `MAX_RUNS_PER_IP_PER_HOUR` | `60` | New or resumed runs per client IP per rolling hour, on any key. `0` turns it off. |
+| `MAX_UPLOADS_PER_IP_PER_HOUR` | `30` | Dataset uploads per client IP per rolling hour. `0` turns it off. |
+| `MAX_EXPORTS_PER_IP_PER_HOUR` | `60` | Downloads (memo, deck, PowerPoint, Markdown) per client IP per rolling hour. `0` turns it off. |
+| `MAX_DATASETS_MB` | `512` | Memory all uploaded tables may hold together; the oldest leave first. `0` turns it off. |
 | `TRUST_PROXY_HEADERS` | off | Read the client IP from `X-Forwarded-For`. Set it only behind a proxy that overwrites that header. |
 | `MAX_RUN_SECONDS` | `1800` | A run still going after this long stops at its next safe point; Resume continues it. `0` turns it off. |
 | `ANTHROPIC_FALLBACKS` | `1` | Re-serve a refusal on the fallback model, for models that have one (not Haiku 5.5). |
@@ -175,7 +179,7 @@ python scripts/run_v2_eval.py run --set samples --out eval_outputs/v2-samples # 
 | `PROMPTS_DIR`, `KNOWLEDGE_DIR` | `prompts`, `knowledge` | Override the prompt and knowledge-base directories. |
 | `WEASYPRINT_DLL_DIRECTORIES` | `C:/msys64/ucrt64/bin` | Windows only: where MSYS2's Pango DLLs live. |
 
-The daily caps and the per-IP limit apply only to the server's key. Hosting notes are in [docs/deployment.md](docs/deployment.md).
+The daily caps and `MAX_SERVER_KEY_RUNS_PER_IP_PER_HOUR` apply only to the server's key; the other per-IP limits apply to every request. A request body is capped at 1 MB, and an upload at 20 MB. Hosting notes are in [docs/deployment.md](docs/deployment.md).
 
 ## Project structure
 
@@ -192,8 +196,7 @@ assets/report/  memo and deck templates, style sheets, IBM Plex fonts (OFL)
 scripts/        evaluation, recording and deck preview scripts
 examples/       sample cases, eval sets, baselines and recorded runs
 tests/          offline test suite
-docs/           deployment, evaluation results, v1 workflow, images
-app.py          legacy Streamlit UI (v1 fixed chain)
+docs/           deployment, evaluation results, v1 chain, images
 ```
 
 ## Limitations
@@ -203,7 +206,7 @@ app.py          legacy Streamlit UI (v1 fixed chain)
 - Web research draws on public pages of mixed quality. Each fact shows its source and a confidence level, but no person has checked it. `knowledge/benchmarks/` stays empty until someone curates sourced numbers.
 - The PowerPoint deck sizes each page from an estimate of how much text a line holds, not from a measured layout as the PDF deck does, so its pages can leave more space at the bottom.
 - Runs belong to a browser cookie, not an account. Clearing cookies or switching browsers starts a new history. One API process with one worker serves all runs.
-- Uploaded datasets are held in memory. After a restart, a run that used one cannot resume until the file is uploaded again.
+- Uploaded datasets are held in memory: a visitor keeps their newest three, each for a day. After that, or after a restart, a run that used one cannot resume until the file is uploaded again.
 - The 1-5 judge in the v1-vs-v2 comparison is Haiku 5.5, the model that wrote the reports. Its scores are useful for comparing runs, not as absolute grades.
 
 ## Documentation
@@ -212,7 +215,7 @@ app.py          legacy Streamlit UI (v1 fixed chain)
 |---|---|
 | [docs/evaluation-results.md](docs/evaluation-results.md) | Measured v1 vs v2 results |
 | [docs/deployment.md](docs/deployment.md) | Docker, hosting, Pango, spending caps |
-| [docs/v1-streamlit-workflow.md](docs/v1-streamlit-workflow.md) | The 12-step v1 chain, Streamlit features, demo recording |
+| [docs/v1-fixed-chain.md](docs/v1-fixed-chain.md) | The 12-step v1 chain kept as the A/B reference, and how to record a run |
 
 ## License
 

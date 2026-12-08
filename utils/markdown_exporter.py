@@ -261,18 +261,6 @@ def _priority_actions(report: FinalConsultingReport) -> str:
     )
 
 
-def build_full_report(report: FinalConsultingReport) -> str:
-    return build_markdown_report(report)
-
-
-def safe_filename(name: str = "consulting_report.md") -> str:
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M")
-    stem, extension = _split_filename(name)
-    stem = re.sub(r"[^a-zA-Z0-9_-]+", "_", stem).strip("_").lower() or "consulting_report"
-    extension = re.sub(r"[^a-zA-Z0-9]+", "", extension).lower() or "md"
-    return f"{stem}_{timestamp}.{extension}"
-
-
 def _executive_summary(report: FinalConsultingReport) -> str:
     bullets = []
     if report.problem_framing:
@@ -618,13 +606,6 @@ def _slide_storyline(report: FinalConsultingReport) -> str:
             f"{_bullets(report.deck_outline.decisions_requested)}"
         )
     return "\n\n".join(sections)
-
-
-def _split_filename(name: str) -> tuple[str, str]:
-    if "." not in name:
-        return name, "md"
-    stem, extension = name.rsplit(".", 1)
-    return stem, extension or "md"
 
 
 def _bullets(items: list[str]) -> str:

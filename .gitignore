@@ -2,6 +2,8 @@
 .env
 .env.*
 !.env.example
+*.pem
+*.key
 
 # Virtual environments
 .venv/
@@ -20,12 +22,6 @@ htmlcov/
 build/
 dist/
 *.egg-info/
-
-# Streamlit local state
-.streamlit/
-!.streamlit/
-!.streamlit/config.toml
-.streamlit/secrets.toml
 
 # Logs and local run output
 logs/
@@ -68,3 +64,5 @@ state/
 /docs/tool-calling-plan.md
 /docs/claude-api-notes.md
 .impeccable/
+/reports/
+/research_notes/

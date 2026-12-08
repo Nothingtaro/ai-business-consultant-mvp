@@ -4,7 +4,6 @@ pandas>=2.2.0,<4.0.0
 pydantic>=2.0.0,<3.0.0
 python-pptx>=1.0.2,<2.0.0
 python-dotenv>=1.0.1,<2.0.0
-streamlit>=1.40.0,<2.0.0
 # v2 API for the React workspace (api/main.py)
 fastapi>=0.115.0,<1.0.0
 uvicorn>=0.30.0,<1.0.0
