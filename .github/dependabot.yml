@@ -1,4 +1,8 @@
 # Dependency update pull requests, one grouped PR per ecosystem a month.
+# Python and web packages get minor and patch versions only: a major
+# version (a new SDK, React, TypeScript or Vite) is an upgrade done by hand,
+# because the offline tests replace the model client and cannot catch a
+# changed API.
 # Security updates for known vulnerabilities come separately, as soon as an
 # advisory is published, once Dependabot security updates are turned on in
 # the repository's settings.
@@ -11,6 +15,9 @@ updates:
     groups:
       python:
         patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: npm
     directory: "/web"
@@ -19,6 +26,9 @@ updates:
     groups:
       web:
         patterns: ["*"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: "/"
