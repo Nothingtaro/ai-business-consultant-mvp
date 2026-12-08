@@ -219,6 +219,7 @@ docs/           deployment, evaluation results, v1 chain, images
 |---|---|
 | [docs/evaluation-results.md](docs/evaluation-results.md) | Measured v1 vs v2 results |
 | [docs/deployment.md](docs/deployment.md) | Docker, hosting, Pango, spending caps, reverse proxy, retention |
+| [SECURITY.md](SECURITY.md) | How to report a vulnerability privately |
 | [docs/v1-fixed-chain.md](docs/v1-fixed-chain.md) | The 12-step v1 chain kept as the A/B reference, and how to record a run |
 
 ## License
