@@ -6,7 +6,7 @@ Available analyses:
 
 Use column names exactly as they appear in the Uploaded Data Profile. If the columns you would need do not exist, choose `eda`. Explain the choice in `rationale` in one sentence.
 
-`queries` (optional, at most 4): read-only queries for specific numbers the request asks for that the main analysis would not produce. Leave it empty when the main analysis already answers the request. Each query has an `operation`:
+`queries` (at most 4): read-only queries for specific numbers the request asks for that the main analysis would not produce. Leave it empty when the main analysis already answers the request. Each query has an `operation`:
 - `aggregate`: one total, average, median, count, min or max of `metric_column` (with `aggregation`).
 - `group_aggregate`: the same, per group of `group_column`, highest first; `limit` caps the groups shown.
 - `time_trend`: the same, per `period` (day, week, month, quarter, year) of `date_column`; `limit` is the number of latest periods.
@@ -14,3 +14,5 @@ Use column names exactly as they appear in the Uploaded Data Profile. If the col
 - `distribution`: spread of a numeric `metric_column`, or the most common values of a categorical one.
 
 Any query can keep only rows where `filter_column` equals `filter_value`. With `aggregation` = `count` and no `metric_column`, rows are counted. Use exact column names from the profile; a query naming a missing column is reported back as not run. Python computes every number; you only choose. Say what each query answers in `purpose`.
+
+Fill in every field. Write an empty string for a column or value you do not use (for `eda`, the segment, metric and weight columns are empty). In a query, keep `aggregation` at `sum`, `period` at `month` and `limit` at 10 when they do not matter.

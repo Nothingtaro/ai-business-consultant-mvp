@@ -1,0 +1,10 @@
+{
+  "name": "Data readiness check",
+  "status": "done",
+  "wall_seconds": 15.29430109995883,
+  "mode": "single",
+  "steps": [
+    "data_analyst"
+  ],
+  "intent": "data_analysis"
+}

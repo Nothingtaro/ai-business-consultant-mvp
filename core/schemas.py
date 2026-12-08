@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from core.provenance import SourcedValue
 
@@ -1037,10 +1037,22 @@ class AdvisorAnswer(BaseModel):
     deeper_analysis_reason: str = ""
 
 
+def _every_field_required(schema: dict[str, Any]) -> None:
+    """List every property as required in the JSON schema the API compiles,
+    while the Python defaults stay ("" still means unset in code and tests).
+    Each optional property roughly doubles part of the structured-output
+    grammar: with 15 optional fields the data analyst's choice call took
+    about 66 s to write some 270 tokens. The model now sends the default
+    itself, as the prompt says."""
+    schema["required"] = list(schema.get("properties", {}))
+
+
 class DataQuery(BaseModel):
     """One read-only query Python runs on the uploaded data
     (`tools/query_tools.py`). The model names columns and an operation; it
     never writes code and never supplies a number."""
+
+    model_config = ConfigDict(json_schema_extra=_every_field_required)
 
     operation: Literal["aggregate", "group_aggregate", "time_trend", "correlation", "distribution"]
     metric_column: str = Field(default="", description="Numeric column to aggregate; may be empty when aggregation is count.")
@@ -1058,6 +1070,8 @@ class DataQuery(BaseModel):
 class DataAnalysisChoice(BaseModel):
     """The analysis the data analyst asks Python to run. Column names are
     validated against the uploaded dataframe before anything runs."""
+
+    model_config = ConfigDict(json_schema_extra=_every_field_required)
 
     analysis_type: Literal["eda", "segmentation"]
     segment_column: str = ""

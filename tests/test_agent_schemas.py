@@ -145,3 +145,29 @@ def test_llm_facing_schemas_stay_narrow():
         properties = model.model_json_schema()["properties"].values()
         arrays = [prop for prop in properties if prop.get("type") == "array"]
         assert len(arrays) <= 8, f"{model.__name__} has {len(arrays)} array fields"
+
+
+def _optional_properties(node) -> list[str]:
+    found = []
+    if isinstance(node, dict):
+        if "properties" in node:
+            required = set(node.get("required", []))
+            found += [name for name in node["properties"] if name not in required]
+        for value in node.values():
+            found += _optional_properties(value)
+    elif isinstance(node, list):
+        for value in node:
+            found += _optional_properties(value)
+    return found
+
+
+def test_data_analysis_choice_sends_no_optional_property_to_the_grammar():
+    """Every optional property roughly doubles part of the structured-output
+    grammar; with 15 the choice call took about 66 s. The Python defaults stay,
+    so a field the model leaves at "" still means unset."""
+    from core.schemas import DataAnalysisChoice, DataQuery
+    from utils.llm_client import _output_format
+
+    assert _optional_properties(_output_format(DataAnalysisChoice)["schema"]) == []
+    assert DataQuery(operation="aggregate").metric_column == ""
+    assert DataAnalysisChoice(analysis_type="eda").queries == []

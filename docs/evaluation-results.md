@@ -23,7 +23,7 @@ Recording them cost about $0.48: $0.25 for the six engagements, $0.21 for the ro
 | problem_solving | selective | 8 | 8 (7–9) | $0.0237 ($0.0198–$0.0266) | 129 s (116 s–143 s) |
 | complex_problem | full | 5 | 11 (9–12) | $0.0479 ($0.0402–$0.0550) | 222 s (186 s–269 s) |
 
-22 of 22 runs completed.
+22 of 22 runs completed. Data questions have since been fixed and now take 15 to 19 seconds (see "Reading the results").
 
 ## Runs
 
@@ -91,9 +91,17 @@ Judge: mean 2.17 over 6 reports, on a 1-5 scale where 5 means executive-ready wi
 
 ## Reading the results (added by hand)
 
-**What routing buys.** A chat reply or a general question runs one agent and costs under $0.002, in 4 to 14 seconds. A diagnostic problem runs 7 to 9 agents for about $0.024 in about 2 minutes. A complex decision runs 9 to 12 agents for about $0.05 in 3 to 4.5 minutes. No complex run here wrote a deck: the deck is written when the request asks for slides or the user picks Full mode. The one deck request ran 3 agents in 112 seconds for $0.016.
+**What routing buys.** A chat reply or a general question runs one agent and costs under $0.002, in 4 to 14 seconds. A question about an uploaded table runs one agent for about $0.003, in 15 to 19 seconds since the fix below. A diagnostic problem runs 7 to 9 agents for about $0.024 in about 2 minutes. A complex decision runs 9 to 12 agents for about $0.05 in 3 to 4.5 minutes. No complex run here wrote a deck: the deck is written when the request asks for slides or the user picks Full mode. The one deck request ran 3 agents in 112 seconds for $0.016.
 
-**Data questions are slower than they should be.** A question about an uploaded table costs $0.003 but takes about 78 seconds. The analysis itself runs in Python in milliseconds. The time is in the model call that picks the analysis: 66 seconds for about 270 output tokens, against 12 seconds for the call that writes the 2,100-token interpretation. The picking call's output schema holds a list of query objects with ten optional fields each, which is the likely cause. Making that call faster is the next fix.
+**Data questions were slow, and are now fixed.** In the tables above, a question about an uploaded table costs $0.003 but takes about 78 seconds. The analysis itself runs in Python in milliseconds. The time was in the model call that picks the analysis: 66 seconds for about 270 output tokens, against 12 seconds for the call that writes the interpretation. That call's output schema had 15 optional fields, and each optional field makes the structured-output grammar larger. The schema now lists every field as required and the model sends the defaults itself. The three data cases were run again after the change:
+
+| Case | Before | After | Cost after |
+|---|---:|---:|---:|
+| Data readiness check | 79 s | 15 s | $0.0028 |
+| Premium by region | 77 s | 19 s | $0.0030 |
+| Renewal rate by segment | 79 s | 19 s | $0.0027 |
+
+Each run chose the same analysis on the same columns as before, and the headlines report the same figures. In the readiness check the model added four extra queries. One named no column and was reported back as not run, as designed. These runs are in `examples/eval_baselines/v2-2026-12-data-questions-haiku-5-5/` (`python scripts/run_v2_eval.py summary` on that folder rebuilds the figures); they cost $0.009.
 
 **Routing.** The router chose an acceptable intent for all 25 cases and the expected one for 23, and it never left out a required agent. Twice it added the capacity model where it was not needed, which costs money, not answer quality. It is not deterministic. The car-insurance engagement was routed as a problem-solving request both in the routing check and in its run. The matcha-shop engagement was routed as complex in the routing check and as problem solving in its run. Their problem-solving plans had no critic, so these two memos were neither reviewed nor revised. The regression check reports each as a missing critic review; that is the plan working as designed, not a failed step.
 

@@ -60,14 +60,14 @@ Measured in December 2026 on Claude Haiku 5.5 with the current prompts: 22 reque
 |---|---:|---|---:|---:|---:|
 | Not a consulting request | 2 | Single | 1 | $0.0007 | 5 s |
 | General question | 3 | Single | 1 | $0.0015 | 11 s |
-| Question about an uploaded table | 3 | Single | 1 | $0.0032 | 78 s |
+| Question about an uploaded table | 3 | Single | 1 | $0.0029 | 18 s |
 | Deck from findings | 1 | Selective | 3 | $0.016 | 112 s |
 | Problem solving | 8 | Selective | 7–9 | $0.024 | 129 s |
 | Complex decision | 5 | Full | 9–12 | $0.048 | 222 s |
 
 The router chose an acceptable intent for all 25 routing cases and the expected one for 23, and it never left out a required agent. It is not deterministic: two of the six sample engagements ran as problem-solving plans, which have no critic.
 
-Data questions are slower than their cost suggests. Of the 78 seconds, about 66 go to the model call that picks the analysis, which returns under 300 tokens. That call is the next fix.
+The data-question row was measured again after a fix. These questions used to take about 78 seconds, 66 of them in the model call that picks the analysis. That call's output schema had 15 optional fields, which made its structured-output grammar slow. With every field required, the same three cases take 15 to 19 seconds and choose the same analyses.
 
 Quality is the weak point. A Haiku 5.5 judge with a skeptical-reviewer rubric, where 5 means executive-ready without further work, scored the six sample reports 2.17 on average. Its main complaint, in all six, was figures that disagree between sections: a break-even in the summary that differs from the model's, or a cost basis left unsettled. The engines compute each figure once; the disagreement comes from prose that restates them.
 
