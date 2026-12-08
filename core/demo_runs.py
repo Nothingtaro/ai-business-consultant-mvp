@@ -1,19 +1,18 @@
-"""Demo mode: replay a real run instead of paying for a new one.
+"""Recorded runs: replay a real run instead of paying for a new one.
 
-The deployed app is a public URL. Wiring a live API key behind it means anyone
-who finds the link can spend money, and a quota or an outage takes the demo down
-on the day someone actually looks at it. Password-gating solves the cost problem
-by making the link useless.
+A public deployment with a live API key behind it lets anyone who finds the
+link spend money, and a quota or an outage takes it down on the day someone
+looks. So the workspace offers recorded examples: runs made once, for real,
+through the same pipeline, with their own token, latency and cost figures.
+The API lists and exports them like any run (`/api/demo-runs`); when the server
+has no key, the workspace shows them in the sidebar, and a visitor who wants a
+live run adds their own key in Settings.
 
-So the app boots into demo mode when no key is configured and replays runs that
-were recorded once, for real, through the same pipeline. A visitor sees every
-step execute through the same interface, with the real token, cache, latency and
-cost numbers from the recorded run. Anyone who wants a live run pastes their own
-key in the sidebar.
-
-Recording is not automatic, and deliberately so: a demo run is a claim about what
-the pipeline produces, and it should be a run someone looked at. Use
-`scripts/record_demo_runs.py`.
+Recording is not automatic, and deliberately so: a recorded run is a claim about
+what the pipeline produces, and it should be a run someone looked at. The
+examples in `examples/runs/` are v2 runs copied unchanged from
+`examples/eval_baselines/` (see the README there). `save_demo_run` also writes
+the v1 chain's runs for `scripts/record_demo_runs.py`.
 """
 
 from __future__ import annotations
@@ -83,6 +82,3 @@ def load_demo_runs(directory: Path = DEMO_RUNS_DIR) -> list[DemoRun]:
     runs = [load_demo_run(path) for path in sorted(directory.glob(f"*{RUN_SUFFIX}"))]
     return [run for run in runs if run is not None]
 
-
-def has_demo_runs(directory: Path = DEMO_RUNS_DIR) -> bool:
-    return bool(load_demo_runs(directory))

@@ -2,6 +2,8 @@
 .env
 .env.*
 !.env.example
+*.pem
+*.key
 
 # Virtual environments
 .venv/
@@ -62,3 +64,5 @@ state/
 /docs/tool-calling-plan.md
 /docs/claude-api-notes.md
 .impeccable/
+/reports/
+/research_notes/

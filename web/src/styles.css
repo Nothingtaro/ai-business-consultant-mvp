@@ -115,16 +115,6 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .compose-wrap h1 { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 6px; }
 .compose-wrap .lede { color: var(--ink-2); margin: 0 auto 24px; font-size: 15px; max-width: 58ch; text-align: center; }
 .compose-wrap h1 { text-align: center; }
-.composer { background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--radius-lg); box-shadow: 0 1px 2px rgb(27 28 30 / 0.04); }
-.composer:focus-within { border-color: #a9b8e3; box-shadow: 0 0 0 3px var(--accent-soft); }
-.composer textarea { width: 100%; border: 0; resize: none; padding: 14px 16px 6px; min-height: 104px; font-size: 15px; line-height: 1.55; background: none; outline: none; }
-.composer textarea::placeholder { color: var(--ink-3); }
-.composer-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px 10px; flex-wrap: wrap; }
-.composer-bar .spacer { flex: 1; }
-.seg { display: inline-flex; background: var(--rail); border-radius: var(--radius); padding: 2px; }
-.seg button { border: 0; background: none; padding: 4px 10px; border-radius: 4px; font-size: 12.5px; color: var(--ink-2); cursor: pointer; }
-.seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgb(27 28 30 / 0.12); font-weight: 500; }
-.select { height: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 0 6px; font-size: 12.5px; color: var(--ink-2); }
 .chip { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 8px; border-radius: var(--radius); background: var(--rail); font-size: 12.5px; color: var(--ink-2); }
 .chip button { border: 0; background: none; padding: 0; cursor: pointer; color: var(--ink-3); display: grid; }
 .mode-hint { font-size: 12.5px; color: var(--ink-3); margin: 10px 14px 0; min-height: 19px; }
@@ -218,8 +208,6 @@ details.fold .fold-body { padding: 0 2px 16px 23px; }
 .layer { position: relative; padding-left: 14px; margin-bottom: 8px; }
 .layer::before { content: ""; position: absolute; left: 3px; top: 6px; bottom: -4px; width: 1px; background: var(--line); }
 .layer:last-child::before { display: none; }
-.layer-label { font-size: 11.5px; color: var(--ink-3); margin: 0 0 2px -14px; display: flex; align-items: center; gap: 7px; }
-.layer-label .dot { width: 7px; height: 7px; }
 .agent { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: 13px; }
 .agent .name { flex: 1; color: var(--ink); }
 .agent.queued .name { color: var(--ink-3); }

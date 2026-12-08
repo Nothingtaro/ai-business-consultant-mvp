@@ -1,17 +1,18 @@
 #!/usr/bin/env python
-"""Record the runs that demo mode replays.
+"""Record v1 fixed-chain runs of the sample cases.
 
-This is the one script in the repo that spends money: it runs the full ten-agent
-pipeline for real, once per case, and writes the results to `examples/runs/`.
-Set a spend alert in the Anthropic Console before running it.
+This spends money: it runs the twelve-agent v1 chain for real, once per case.
+Set a spend alert in the Anthropic Console before running it. Pass `--out`:
+the default, `examples/runs/`, holds the recorded v2 examples the workspace
+replays, and the eval harness reads its cases from there.
 
     python scripts/record_demo_runs.py --list
     python scripts/record_demo_runs.py --case "Retail Expansion"
     python scripts/record_demo_runs.py --all --model claude-sonnet-5
 
 The recorded numbers are the run's own: tokens, cache reads, latency and cost per
-agent, exactly as the API reported them. Nothing in demo mode is synthesized, so
-what a visitor sees is what the pipeline did.
+agent, exactly as the API reported them. Nothing is synthesized: a recorded run
+is what the pipeline did.
 """
 
 from __future__ import annotations

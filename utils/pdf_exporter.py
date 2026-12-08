@@ -1001,14 +1001,6 @@ def _weasyprint():
     return weasyprint
 
 
-def pdf_available() -> bool:
-    try:
-        _weasyprint()
-    except PdfUnavailableError:
-        return False
-    return True
-
-
 def _assets_only_fetcher(weasyprint):
     from weasyprint.urls import FatalURLFetchingError, URLFetcher, URLFetcherResponse
 
