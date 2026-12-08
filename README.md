@@ -108,6 +108,8 @@ npm run dev                       # http://localhost:5173, proxies /api to port 
 
 To serve the workspace from the API process instead, run `npm run build` in `web/` and open http://localhost:8000.
 
+`requirements.txt` and `requirements-dev.txt` are locks: exact versions with hashes, for every platform. To change a dependency, edit `requirements.in` or `requirements-dev.in` and rebuild the locks with the `uv pip compile` commands at the top of `requirements.in`.
+
 ## Testing and evaluation
 
 These commands need no API key and spend nothing:

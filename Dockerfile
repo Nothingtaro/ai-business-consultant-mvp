@@ -32,8 +32,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 
 WORKDIR /app
+# requirements.txt is a lock: exact versions with hashes, so a changed or
+# substituted package fails the build.
 COPY requirements.txt ./
-RUN pip install -r requirements.txt
+RUN pip install --require-hashes -r requirements.txt
 
 # The code stays owned by root and read-only to the app; only state/ and logs/
 # are writable. .dockerignore keeps secrets, local data and notes out.
