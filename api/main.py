@@ -1429,15 +1429,16 @@ def _frontend_file(path: str) -> Path | None:
     and `/..%2f..%2f.env` both arrive as `../../.env`, and on Windows `%5c`
     arrives as a separator too. Joining that onto the build folder reached
     every file the process could read: `.env`, `state/workspace.db` (every
-    visitor's runs) and `logs/`. The candidate is therefore resolved and
-    must stay inside the resolved build folder; an absolute path, which
-    pathlib's `/` lets replace the folder outright, fails the same check.
+    visitor's runs) and `logs/`. So the request path is never joined onto a
+    folder: the build's files are listed, and the path only picks one of
+    them by its name. Anything else, `../` or an absolute path included,
+    names no file and gets the page.
     """
     root = WEB_DIST.resolve()
-    candidate = (root / path).resolve()
-    if candidate != root and candidate.is_relative_to(root) and candidate.is_file():
-        return candidate
-    return None
+    if not root.is_dir():
+        return None
+    files = {file.relative_to(root).as_posix(): file for file in root.rglob("*") if file.is_file()}
+    return files.get(path)
 
 
 # Registered whatever the build's state at import, and reading WEB_DIST per
