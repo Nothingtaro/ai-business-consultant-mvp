@@ -55,9 +55,24 @@ Suggested settings for a public demo:
 | `MAX_VISITOR_DAILY_COST_USD` | `1` | One visitor's daily spend on the demo key |
 | `MAX_DAILY_COST_USD` | `5` | Everyone's daily spend on the demo key |
 | `MAX_SERVER_KEY_RUNS_PER_IP_PER_HOUR` | `30` | A new visitor cookie resets the per-visitor cap; this one follows the client IP |
-| `TRUST_PROXY_HEADERS` | `1` only behind a proxy that overwrites `X-Forwarded-For` | Otherwise every visitor shares the proxy's IP, or a client can spoof its own |
+| `FORWARDED_ALLOW_IPS` | the reverse proxy's address or network | Otherwise every visitor shares the proxy's IP; `*` lets a client claim any address |
+| `RUN_RETENTION_DAYS` | `30` or less | What visitors typed and uploaded is deleted with the conversation |
 | `MAX_DATASETS_MB` | about a quarter of the container's memory | Uploaded tables stay in memory until they expire or are pushed out |
 
 While a run on the demo key works, it holds its whole run cap against the daily caps, because its final cost is only known when it ends. The unused part comes back when it finishes. `MAX_RUN_COST_USD` therefore also sets how many runs can work at once: with the values above, two per visitor and ten in all. Left at the default of $10, one run would hold a visitor's whole $1 allowance.
 
-The API also limits what any request costs the server, whoever's key it carries: runs, uploads and downloads per client IP per hour (see the configuration table in the README), a 1 MB cap on request bodies and 20 MB on uploads, and two document renders at a time. Behind a proxy without `TRUST_PROXY_HEADERS=1`, every visitor has the proxy's address, so the per-IP limits apply to all visitors together. Set the proxy's own body limit to about 21 MB, so it refuses oversized uploads before they reach the app.
+The API also limits what any request costs the server, whoever's key it carries: runs, uploads and downloads per client IP per hour (see the configuration table in the README), a 1 MB cap on request bodies and 20 MB on uploads, and two document renders at a time. Set the proxy's own body limit to about 21 MB, so it refuses oversized uploads before they reach the app.
+
+### Behind a reverse proxy
+
+The app never reads `X-Forwarded-For` itself. uvicorn does, and only from a peer listed in `FORWARDED_ALLOW_IPS` (default `127.0.0.1`). From a trusted proxy it takes the client address and the scheme (`X-Forwarded-Proto`), reading the address chain from the right, so an address a client sends ahead of the proxy's entry is never used.
+
+- Set `FORWARDED_ALLOW_IPS` to the proxy's address, or its Docker network such as `172.18.0.0/16`. Never `*`: then any client can claim any address and step around the per-IP limits.
+- Without it, every visitor has the proxy's address, so the per-IP limits apply to all visitors together, and the app sees plain http behind a TLS proxy: the visitor cookie is not marked `Secure` and HSTS is not sent.
+- Terminate TLS at the proxy and have it set `X-Forwarded-Proto`.
+
+The app sets `Content-Security-Policy`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Cache-Control: no-store` on the API, and HSTS over https. A proxy that adds its own copies of these should match or drop them.
+
+### Retention
+
+A conversation is deleted, with its runs and checkpoints, `RUN_RETENTION_DAYS` after its latest message; a conversation with a run still working is kept until it ends. The check runs at most once an hour, when someone opens the workspace or starts a run. Deleted runs' spend on the server's key stays counted for the day's caps. Checkpoints the eval scripts write to the same folder are not touched.

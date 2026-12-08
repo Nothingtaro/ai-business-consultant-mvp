@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import os
 import time
+from collections.abc import Iterable
 from pathlib import Path
 from uuid import uuid4
 
@@ -138,8 +139,13 @@ def purge_stale_run_states(
     max_age_days: float = DEFAULT_RETENTION_DAYS,
     directory: Path | None = None,
     now: float | None = None,
+    keep: Iterable[str] = (),
+    prefix: str = "",
 ) -> int:
-    """Delete checkpoints (and orphaned temp files) older than `max_age_days`.
+    """Delete checkpoints (and orphaned temp files) older than `max_age_days`
+    whose run id starts with `prefix`, except those of the run ids in `keep`:
+    a run that can still be resumed needs its checkpoint, or resuming would
+    pay for its finished steps again.
 
     Returns how many files were removed. Never raises: a cleanup failure must
     not stop the app from starting.
@@ -148,8 +154,11 @@ def purge_stale_run_states(
     if not target_dir.exists():
         return 0
     cutoff = (now if now is not None else time.time()) - max_age_days * 86_400
+    kept = set(keep)
     removed = 0
-    for path in [*target_dir.glob("*.json"), *target_dir.glob("*.json.tmp")]:
+    for path in [*target_dir.glob(f"{prefix}*.json"), *target_dir.glob(f"{prefix}*.json.tmp")]:
+        if path.name.removesuffix(".tmp").removesuffix(".json") in kept:
+            continue
         try:
             if path.stat().st_mtime < cutoff:
                 path.unlink(missing_ok=True)

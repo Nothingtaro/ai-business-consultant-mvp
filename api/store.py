@@ -113,6 +113,14 @@ class RunStore:
             self._db.execute("DELETE FROM runs WHERE id = ?", (run_id,))
             self._db.commit()
 
+    def prune_ledger(self, before: str) -> int:
+        """Delete ledger rows created before `before` (ISO time); the daily
+        caps read only the current day's."""
+        with self._lock:
+            deleted = self._db.execute("DELETE FROM spend_ledger WHERE created_at < ?", (before,)).rowcount
+            self._db.commit()
+        return deleted
+
     def close(self) -> None:
         with self._lock:
             self._db.close()

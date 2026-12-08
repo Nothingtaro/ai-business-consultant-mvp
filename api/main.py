@@ -49,11 +49,12 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from api import guards, store as store_module
+from api.headers import PAGE_CSP, SecurityHeaders
 from api.guards import number_from_env as _number_from_env
 from core.config import MODEL_OPTIONS, AppConfig, budget_from_env
 from core.demo_runs import load_demo_runs, slugify
 from core.orchestrator import FULL_STEPS, USER_MODES, RunCancelledError, RunNeedsInputError, run_orchestrated
-from core.run_state import delete_run_state
+from core.run_state import delete_run_state, purge_stale_run_states
 from core.schemas import (
     BusinessProblemInput,
     DataProfile,
@@ -102,6 +103,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+# Last added runs first, so every response gets these, a 413 or a CORS
+# preflight included (api/headers.py).
+app.add_middleware(SecurityHeaders)
 
 
 # --- In-memory state ----------------------------------------------------------
@@ -338,13 +342,12 @@ MAX_ACTIVE_RUNS_PER_VISITOR = 2
 DEFAULT_MAX_RUN_SECONDS = 1800.0
 
 def client_ip(request: Request) -> str:
-    """The caller's address. `X-Forwarded-For` is honoured only when
-    TRUST_PROXY_HEADERS=1, because any client can send that header: set it
-    only behind a proxy that overwrites it."""
-    if os.getenv("TRUST_PROXY_HEADERS", "").strip().lower() in {"1", "true", "yes", "on"}:
-        forwarded = request.headers.get("x-forwarded-for", "")
-        if forwarded.strip():
-            return forwarded.split(",")[0].strip()
+    """The caller's address, as the server reports it. The app never reads
+    `X-Forwarded-For` itself: any client can send one. Behind a reverse
+    proxy, uvicorn replaces the address from that header only when the
+    proxy's own address is in FORWARDED_ALLOW_IPS, and reads the chain from
+    the right, so an address a client puts in front is never the one used
+    (docs/deployment.md)."""
     return request.client.host if request.client else "unknown"
 
 
@@ -680,6 +683,7 @@ def start_run(
     if body.mode not in USER_MODES:
         raise HTTPException(400, f"mode must be one of {', '.join(USER_MODES)}.")
     _db()
+    _maybe_apply_retention()
     config, uses_server_key = _config_for(body.model, body.api_key)
     message = body.problem.strip()
     thread_prior: list | None = None
@@ -689,13 +693,13 @@ def start_run(
     if thread_prior is not None:
         prior = thread_prior
 
-    run_id = f"R-{secrets.token_hex(3).upper()}"
+    run_id = _new_run_id()
     record = RunRecord(
         id=run_id,
         request={**body.model_dump(exclude={"api_key", "economics", "thread_id"}), "message": message},
         mode=body.mode, model=config.model,
         created_at=_creation_time(),
-        visitor=visitor, uses_server_key=uses_server_key, core_run_id=f"api-{run_id}",
+        visitor=visitor, uses_server_key=uses_server_key, core_run_id=f"{API_RUN_PREFIX}{run_id}",
         # The composed request, so a resume rebuilds exactly the same input.
         rerun_body=body.model_dump(exclude={"api_key", "model", "thread_id"}),
         thread_id=body.thread_id or run_id,
@@ -825,6 +829,7 @@ def _thread_summary(runs: list[RunRecord]) -> dict[str, Any]:
 @app.get("/api/threads")
 def list_threads(visitor: str = Depends(current_visitor)) -> list[dict[str, Any]]:
     _db()
+    _maybe_apply_retention()
     with _lock:
         ids = {r.thread_id or r.id for r in _runs.values() if r.visitor == visitor and not r.deleted}
     threads = [_thread_summary(runs) for runs in (_thread_runs(i, visitor) for i in ids) if runs]
@@ -1001,6 +1006,77 @@ def _forget(record: RunRecord) -> None:
     _db().delete_keeping_spend(record.id, record.visitor, record.created_at, record.cost_usd, record.uses_server_key)
     if record.core_run_id:
         delete_run_state(record.core_run_id)
+
+
+def _new_run_id() -> str:
+    """An id no run in memory has: 48 random bits. Run ids were 24 bits, and
+    the store replaces a row with the same id, so a busy server could draw a
+    live id and overwrite another visitor's run."""
+    while True:
+        run_id = f"R-{secrets.token_hex(6).upper()}"
+        with _lock:
+            if run_id not in _runs:
+                return run_id
+
+
+# --- Retention ----------------------------------------------------------------------
+
+# A conversation (its runs, their checkpoints) is deleted once its latest turn
+# is older than this, so what visitors typed and uploaded is not kept forever.
+# Spend on the server's key moves to the ledger first, like any deletion.
+# RUN_RETENTION_DAYS=0 keeps everything.
+DEFAULT_RUN_RETENTION_DAYS = 30.0
+API_RUN_PREFIX = "api-"
+RETENTION_CHECK_SECONDS = 3600.0
+_retention_checked: float | None = None
+
+
+def _maybe_apply_retention() -> None:
+    """Apply retention at most once an hour. Called from requests every visit
+    makes, so it also runs soon after the server starts."""
+    global _retention_checked
+    now = time.monotonic()
+    with _lock:
+        if _retention_checked is not None and now - _retention_checked < RETENTION_CHECK_SECONDS:
+            return
+        _retention_checked = now
+    try:
+        _apply_retention()
+    except Exception:  # housekeeping: a failure is logged and tried again next hour
+        get_app_logger().exception("retention_failed")
+
+
+def _apply_retention(now: datetime | None = None) -> int:
+    """Delete every conversation whose latest turn is past the retention
+    period and none of whose runs is working, then checkpoints no kept run
+    owns, then ledger rows no daily cap reads. Returns the runs deleted."""
+    days = _number_from_env("RUN_RETENTION_DAYS", DEFAULT_RUN_RETENTION_DAYS)
+    if days <= 0:
+        return 0
+    store = _db()
+    cutoff = ((now or datetime.now(timezone.utc)) - timedelta(days=days)).isoformat(timespec="microseconds")
+    with _lock:
+        threads: dict[str, list[RunRecord]] = {}
+        for record in _runs.values():
+            if not record.deleted:
+                threads.setdefault(record.thread_id or record.id, []).append(record)
+        expired = [record for runs in threads.values()
+                   if max(r.created_at for r in runs) < cutoff and not any(r.status in ACTIVE for r in runs)
+                   for record in runs]
+        for record in expired:
+            record.deleted = True
+            _runs.pop(record.id, None)
+        kept = {r.core_run_id for r in _runs.values() if r.core_run_id}
+    for record in expired:
+        _forget(record)
+    # Only the API's own checkpoints: the eval scripts keep theirs in the same folder.
+    purge_stale_run_states(max_age_days=days, keep=kept, prefix=API_RUN_PREFIX,
+                           now=now.timestamp() if now is not None else None)
+    # The daily caps read today's rows only; never prune today's.
+    store.prune_ledger(before=min(cutoff, _day_start_iso()))
+    if expired:
+        get_app_logger().info("retention_deleted runs=%s days=%s", len(expired), days)
+    return len(expired)
 
 
 def _launch(record: RunRecord, *args: Any, **kwargs: Any) -> None:
@@ -1372,4 +1448,4 @@ def spa(path: str) -> FileResponse:
     if not index.is_file():
         raise HTTPException(404, "Not Found")
     # Anything that is not a file of the build is a client-side route.
-    return FileResponse(_frontend_file(path) or index)
+    return FileResponse(_frontend_file(path) or index, headers={"Content-Security-Policy": PAGE_CSP})

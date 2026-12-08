@@ -68,6 +68,7 @@ def api_client(monkeypatch, tmp_path):
     api_guards.reset()
     api._demo_document.cache_clear()
     api._executing.clear()
+    monkeypatch.setattr(api, "_retention_checked", None)
     yield TestClient(api.app)
     # No run thread may outlive its test: a run ends by writing to this
     # test's database, which is about to close.

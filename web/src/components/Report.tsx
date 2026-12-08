@@ -390,7 +390,9 @@ function WebResearch({ research }: { research: NonNullable<ReportData["web_resea
           <ol className="sources">
             {research.sources.map((s) => (
               <li key={s.id} id={`src-${s.id}`} value={s.id}>
-                <a href={s.url} target="_blank" rel="noopener noreferrer">{s.title || s.url}</a>
+                {isWebUrl(s.url)
+                  ? <a href={s.url} target="_blank" rel="noopener noreferrer">{s.title || s.url}</a>
+                  : <span>{s.title || s.url}</span>}
                 <span className="muted"> · {hostOf(s.url)}{s.page_age ? ` · ${s.page_age}` : ""}</span>
               </li>
             ))}
@@ -400,6 +402,12 @@ function WebResearch({ research }: { research: NonNullable<ReportData["web_resea
       {research.dropped_claims > 0 && <p className="sub">{research.dropped_claims} claim{research.dropped_claims === 1 ? "" : "s"} without a matching source were left out.</p>}
     </Block>
   );
+}
+
+// A source's URL comes from a web page the model read. Only http(s) becomes a
+// link: a javascript: or data: URL would run in this page when clicked.
+function isWebUrl(url: string): boolean {
+  try { return ["http:", "https:"].includes(new URL(url).protocol); } catch { return false; }
 }
 
 function hostOf(url: string): string {
